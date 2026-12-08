@@ -5,9 +5,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
 } from 'motion/react';
 import { cn } from '../../lib/utils';
 
@@ -31,9 +28,8 @@ export interface YouCanScrollProps {
 interface ScrollWordRowProps {
   item: ScrollVerbItem;
   index: number;
-  total: number;
+  activeIndex: number;
   hue: number;
-  scrollProgress: MotionValue<number>;
   isActive: boolean;
   isHovered: boolean;
   reducedMotion: boolean;
@@ -44,48 +40,33 @@ interface ScrollWordRowProps {
 const ScrollWordRow: React.FC<ScrollWordRowProps> = ({
   item,
   index,
-  total,
+  activeIndex,
   hue,
-  scrollProgress,
   isActive,
   isHovered,
   reducedMotion,
   onSelect,
   onHoverChange,
 }) => {
-  const step = total > 1 ? 1 / (total - 1) : 1;
-  const center = index * step;
-
-  const opacity = useTransform(scrollProgress, (latest) => {
-    if (reducedMotion) return 1;
-    const dist = Math.abs(latest - center);
-    if (dist <= step * 0.42) return 1;
-    if (dist >= step * 2.2) return 0.18;
-    const t = (dist - step * 0.42) / (step * 1.78);
-    return 1 - t * 0.82;
-  });
-
-  const scale = useTransform(scrollProgress, (latest) => {
-    if (reducedMotion) return 1;
-    const dist = Math.abs(latest - center);
-    if (dist <= step * 0.42) return 1;
-    if (dist >= step * 2) return 0.96;
-    const t = (dist - step * 0.42) / (step * 1.58);
-    return 1 - t * 0.04;
-  });
-
   const isHighlighted = isActive || isHovered;
+  const distance = Math.abs(index - activeIndex);
+
+  const opacityClass =
+    reducedMotion || isHighlighted
+      ? 'opacity-100'
+      : distance === 1
+        ? 'opacity-45'
+        : distance === 2
+          ? 'opacity-28'
+          : 'opacity-18';
 
   return (
-    <motion.li
-      style={{
-        opacity,
-        scale,
-        ['--word-hue' as string]: hue,
-      }}
+    <li
+      style={{ ['--word-hue' as string]: hue }}
       className={cn(
-        'flex items-center origin-left will-change-transform',
-        isHovered && '!opacity-100 !scale-100',
+        'flex items-center origin-left transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        opacityClass,
+        !reducedMotion && !isHighlighted && distance >= 2 ? 'scale-[0.97]' : 'scale-100',
       )}
     >
       <button
@@ -100,7 +81,7 @@ const ScrollWordRow: React.FC<ScrollWordRowProps> = ({
         onClick={() => onSelect(index)}
         aria-pressed={isActive}
         className={cn(
-          'group block p-0 text-left font-display text-[1.35rem] sm:text-3xl md:text-[2.35rem] lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.16] whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm select-none',
+          'group block p-0 text-left font-display text-[1.65rem] sm:text-3xl md:text-[2.5rem] lg:text-[2.9rem] font-semibold tracking-[-0.025em] leading-[1.16] whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm select-none [-webkit-tap-highlight-color:transparent]',
           isHighlighted
             ? 'text-[oklch(50%_0.22_var(--word-hue))] dark:text-[oklch(76%_0.19_var(--word-hue))]'
             : 'text-zinc-900 dark:text-zinc-100',
@@ -110,7 +91,7 @@ const ScrollWordRow: React.FC<ScrollWordRowProps> = ({
           {item.word}
         </span>
       </button>
-    </motion.li>
+    </li>
   );
 };
 
@@ -130,8 +111,8 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
 
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
-  const [desktopTravel, setDesktopTravel] = React.useState(0);
-  const [mobileWordTravel, setMobileWordTravel] = React.useState(0);
+  const [verbOffsets, setVerbOffsets] = React.useState<number[]>([]);
+  const [captionReserve, setCaptionReserve] = React.useState(0);
   const [isDesktop, setIsDesktop] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
 
@@ -151,8 +132,8 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
     };
   }, []);
 
-  // Measure vertical travel so "I like to" glides smoothly alongside every verb
-  // on both mobile (first-to-last verb baseline) and tablet/desktop.
+  // Measure the exact vertical offset of every single verb <li> relative to the first item
+  // so "I like to" locks pixel-for-pixel onto the active verb's baseline with zero gap or drift.
   React.useEffect(() => {
     const trackEl = trackRef.current;
     const listEl = listRef.current;
@@ -161,19 +142,24 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
 
     let rafId = 0;
     const measure = () => {
-      const nextDesktop = Math.max(
-        0,
-        listEl.offsetHeight - stickyEl.offsetHeight,
-      );
-      setDesktopTravel((prev) => (prev === nextDesktop ? prev : nextDesktop));
+      const children = Array.from(listEl.children) as HTMLElement[];
+      if (children.length === 0) return;
 
-      const firstItem = listEl.firstElementChild as HTMLElement | null;
-      const lastItem = listEl.lastElementChild as HTMLElement | null;
-      const nextMobile =
-        firstItem && lastItem
-          ? Math.max(0, lastItem.offsetTop - firstItem.offsetTop)
-          : 0;
-      setMobileWordTravel((prev) => (prev === nextMobile ? prev : nextMobile));
+      const baseTop = children[0].offsetTop;
+      const nextOffsets = children.map((child) => child.offsetTop - baseTop);
+      const lastItem = children[children.length - 1];
+      const nextReserve = Math.max(
+        0,
+        stickyEl.offsetHeight - lastItem.offsetHeight,
+      );
+
+      setVerbOffsets((prev) =>
+        prev.length === nextOffsets.length &&
+        prev.every((v, i) => v === nextOffsets[i])
+          ? prev
+          : nextOffsets,
+      );
+      setCaptionReserve((prev) => (prev === nextReserve ? prev : nextReserve));
     };
     const scheduleMeasure = () => {
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -197,24 +183,12 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
     };
   }, [items.length]);
 
+  // 1:1 viewport-center scroll tracking: each verb becomes active right as it passes
+  // through the center of the screen, locking "I like to" cleanly onto that exact row.
   const { scrollYProgress } = useScroll({
     target: listRef,
-    offset: ['start 48%', 'end 52%'],
+    offset: ['start 48%', 'end 58%'],
   });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 340,
-    damping: 38,
-    mass: 0.24,
-  });
-
-  const maxTravel = isDesktop ? desktopTravel : mobileWordTravel;
-
-  const prefixY = useTransform(
-    smoothProgress,
-    [0, 1],
-    [0, !reducedMotion ? maxTravel : 0],
-  );
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (items.length <= 1) return;
@@ -227,6 +201,7 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
   const activeItem = items[displayIndex] ?? items[0];
   const hueStep =
     items.length > 1 ? (endHue - startHue) / (items.length - 1) : 0;
+  const targetPrefixY = !reducedMotion ? (verbOffsets[displayIndex] ?? 0) : 0;
 
   return (
     <div className={cn('w-full', className)}>
@@ -251,33 +226,44 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
       {/* Signature Centered Two-Column Scroll-Driven Typography Stage (Mobile + Desktop) */}
       <div
         ref={trackRef}
-        className="relative grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-3.5 sm:gap-8 md:gap-10 lg:gap-16 items-start max-w-[1040px] mx-auto pb-24 md:pb-0"
+        style={{
+          paddingBottom:
+            captionReserve > 0 ? `${captionReserve + 8}px` : undefined,
+        }}
+        className="relative grid grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-3 sm:gap-8 md:gap-10 lg:gap-16 items-start max-w-[1040px] mx-auto"
       >
-        {/* Left Column: Centered left-side prefix gliding smoothly alongside every verb */}
+        {/* Left Column: Prefix locks cleanly onto the exact baseline of the active verb */}
         <div className="text-right">
           <motion.div
             ref={stickyInnerRef}
-            style={{ y: prefixY }}
-            className="space-y-2 sm:space-y-3.5 md:pr-2 will-change-transform"
+            initial={false}
+            animate={{ y: targetPrefixY }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="sm:space-y-3 md:pr-2 will-change-transform"
           >
             <p
               aria-hidden="true"
-              className="font-display text-[1.35rem] sm:text-3xl md:text-[2.35rem] lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.16] whitespace-nowrap text-zinc-950 dark:text-zinc-50 select-none"
+              className="font-display text-[1.65rem] sm:text-3xl md:text-[2.5rem] lg:text-[2.9rem] font-semibold tracking-[-0.025em] leading-[1.16] whitespace-nowrap text-zinc-950 dark:text-zinc-50 select-none"
             >
               {prefix}
             </p>
 
+            {/* Tablet & Desktop inline caption gliding directly under "I like to" */}
             {activeItem && (
               <div
                 aria-live="polite"
-                className="max-w-[165px] sm:max-w-xs md:max-w-sm ml-auto min-h-[3.5rem] sm:min-h-[4rem] space-y-1"
+                className="hidden sm:block max-w-[280px] md:max-w-[340px] ml-auto min-h-[4rem] space-y-1"
               >
                 {activeItem.tag && (
-                  <p className="text-[11px] sm:text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
                     {activeItem.tag}
                   </p>
                 )}
-                <p className="text-[11.5px] sm:text-sm text-zinc-600 dark:text-zinc-300 leading-[1.48] sm:leading-relaxed">
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                   {activeItem.detail}
                 </p>
               </div>
@@ -289,7 +275,7 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
         <ul
           ref={listRef}
           aria-label={prefix}
-          className="flex flex-col gap-3 sm:gap-2.5 md:gap-3 list-none p-0 m-0"
+          className="flex flex-col gap-2.5 sm:gap-2.5 md:gap-3 list-none p-0 m-0"
         >
           {items.map((item, idx) => {
             const hue = (startHue + hueStep * idx) % 360;
@@ -298,9 +284,8 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
                 key={item.word}
                 item={item}
                 index={idx}
-                total={items.length}
+                activeIndex={displayIndex}
                 hue={hue}
-                scrollProgress={smoothProgress}
                 isActive={displayIndex === idx}
                 isHovered={hoveredIndex === idx}
                 reducedMotion={reducedMotion}
@@ -316,6 +301,23 @@ export const YouCanScroll: React.FC<YouCanScrollProps> = ({
           })}
         </ul>
       </div>
+
+      {/* Mobile-only clean full-width active capability readout (comfortable 14px text, zero blank overhang) */}
+      {activeItem && (
+        <div
+          aria-live="polite"
+          className="sm:hidden mt-7 pt-5 border-t border-zinc-950/10 dark:border-white/10 text-center max-w-sm mx-auto min-h-[4.75rem] space-y-1.5"
+        >
+          {activeItem.tag && (
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500 dark:text-zinc-400">
+              {activeItem.tag}
+            </p>
+          )}
+          <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            {activeItem.detail}
+          </p>
+        </div>
+      )}
 
       {outro && (
         <p className="mt-14 sm:mt-16 text-center max-w-xl mx-auto text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">

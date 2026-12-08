@@ -252,7 +252,7 @@ export default function CapabilitiesSection() {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
-    <div className="dark w-full py-14 sm:py-20 lg:py-24 overflow-x-clip">
+    <div className="dark w-full py-12 md:py-20 lg:py-24 overflow-x-clip">
       {/* Centered Editorial Heading */}
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 text-center space-y-2">
         <TextReveal
@@ -275,7 +275,7 @@ export default function CapabilitiesSection() {
       </div>
 
       {/* Triple Unboxed Editorial Counter-Gliding Ribbons */}
-      <div className="mt-10 sm:mt-14 border-y border-zinc-800/80 divide-y divide-zinc-800/80">
+      <div className="mt-8 md:mt-14 border-y border-zinc-800/80 divide-y divide-zinc-800/80">
         <EditorialRibbon
           items={ROW_ONE_TECH}
           direction={1}

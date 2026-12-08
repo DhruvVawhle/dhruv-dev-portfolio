@@ -36,14 +36,14 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
     data-scroll-offset={dataScrollOffset}
     aria-label={ariaLabel}
     className={cx(
-      'relative min-h-[calc(100svh-4rem)] w-full overflow-visible scroll-mt-16',
+      'relative md:min-h-[calc(100svh-4rem)] w-full overflow-visible scroll-mt-16',
       className,
     )}
   >
     <div
       data-flow-inner
       className={cx(
-        'flow-art-container relative flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center shadow-[0_-20px_60px_rgba(0,0,0,0.22)]',
+        'flow-art-container relative flex md:min-h-[calc(100svh-4rem)] w-full flex-col justify-center md:shadow-[0_-20px_60px_rgba(0,0,0,0.22)]',
         innerClassName,
       )}
       style={{ transformOrigin: 'bottom left', ...style }}
@@ -153,14 +153,6 @@ const FlowArt: React.FC<FlowArtProps> = ({
 
       mm.add('(min-width: 768px) and (max-width: 1023px)', () => {
         setupFlow(Math.round(desktopAngle * 0.52), 'top 42%');
-      });
-
-      mm.add('(min-width: 640px) and (max-width: 767px)', () => {
-        setupFlow(Math.round(desktopAngle * 0.24), 'top 55%');
-      });
-
-      mm.add('(max-width: 639px)', () => {
-        setupFlow(desktopAngle, 'top 30%');
       });
 
       // Keep ScrollTrigger coordinates synced whenever sections resize (with equality guard)
