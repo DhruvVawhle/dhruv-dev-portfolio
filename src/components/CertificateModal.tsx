@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ImageOff, ShieldCheck, X } from 'lucide-react';
+import { ImageOff, ShieldCheck, X, ZoomIn, ZoomOut } from 'lucide-react';
 import {
   getCertificateMimeType,
   type CertificateAsset,
@@ -21,9 +21,11 @@ function ImageCodecViewer({ asset }: { asset: ImageCertificateAsset }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
+    setZoomed(false);
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
       setLoaded(true);
@@ -52,33 +54,72 @@ function ImageCodecViewer({ asset }: { asset: ImageCertificateAsset }) {
     : undefined;
 
   return (
-    <div className="relative flex items-center justify-center w-full h-full min-h-[260px]">
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-4 rounded-[10px] bg-zinc-200/70 dark:bg-zinc-800/70 animate-pulse"
-        />
+    <div className="relative w-full h-full min-h-[260px]">
+      <div
+        className={`w-full h-full flex ${
+          zoomed
+            ? 'items-start justify-start overflow-auto p-1'
+            : 'items-center justify-center overflow-hidden'
+        }`}
+      >
+        {!loaded && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-3 sm:inset-4 rounded-[10px] bg-zinc-200/80 dark:bg-zinc-800/80 animate-pulse"
+          />
+        )}
+
+        <picture
+          className={`relative z-[1] flex items-center justify-center ${
+            zoomed ? 'shrink-0' : 'max-w-full max-h-full'
+          }`}
+        >
+          {asset.sources.avif && avifMime ? (
+            <source srcSet={asset.sources.avif} type={avifMime} />
+          ) : null}
+          {asset.sources.webp && webpMime ? (
+            <source srcSet={asset.sources.webp} type={webpMime} />
+          ) : null}
+          <img
+            ref={imgRef}
+            src={asset.sources.fallback}
+            alt={asset.alt}
+            width={asset.width}
+            height={asset.height}
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            onClick={() => setZoomed((prev) => !prev)}
+            className={`object-contain rounded-[10px] bg-white shadow-[0_14px_38px_rgba(0,0,0,0.16)] border border-zinc-200/80 dark:border-zinc-800 transition-all duration-200 [-webkit-tap-highlight-color:transparent] ${
+              zoomed
+                ? 'w-[170vw] sm:w-[135%] max-w-none h-auto cursor-zoom-out'
+                : 'max-w-full max-h-[78dvh] sm:max-h-[68dvh] w-auto h-auto cursor-zoom-in'
+            }`}
+          />
+        </picture>
+      </div>
+
+      {loaded && (
+        <button
+          type="button"
+          onClick={() => setZoomed((prev) => !prev)}
+          aria-label={zoomed ? 'Fit certificate to screen' : 'Zoom in on certificate'}
+          className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-[10px] border border-zinc-200/90 dark:border-zinc-700/90 bg-white/95 dark:bg-zinc-900/95 text-zinc-900 dark:text-zinc-100 shadow-md text-xs font-medium cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-zinc-200"
+        >
+          {zoomed ? (
+            <>
+              <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Fit</span>
+            </>
+          ) : (
+            <>
+              <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Zoom</span>
+            </>
+          )}
+        </button>
       )}
-      <picture className="relative z-[1] flex items-center justify-center max-w-full max-h-full">
-        {asset.sources.avif && avifMime ? (
-          <source srcSet={asset.sources.avif} type={avifMime} />
-        ) : null}
-        {asset.sources.webp && webpMime ? (
-          <source srcSet={asset.sources.webp} type={webpMime} />
-        ) : null}
-        <img
-          ref={imgRef}
-          src={asset.sources.fallback}
-          alt={asset.alt}
-          width={asset.width}
-          height={asset.height}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className="max-w-full max-h-[68dvh] w-auto h-auto object-contain rounded-[10px] shadow-[0_14px_38px_rgba(0,0,0,0.16)] border border-zinc-200/80 dark:border-zinc-800"
-        />
-      </picture>
     </div>
   );
 }
@@ -87,19 +128,35 @@ function PdfDocumentViewer({ asset }: { asset: PdfCertificateAsset }) {
   const viewerSrc = `${asset.url}#toolbar=0&navpanes=0&view=FitH`;
 
   return (
-    <div className="w-full h-[68dvh] min-h-[420px] rounded-[10px] overflow-hidden border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-[0_14px_38px_rgba(0,0,0,0.16)]">
-      <object
-        data={viewerSrc}
-        type="application/pdf"
-        aria-label={asset.alt}
-        className="w-full h-full block"
-      >
-        <iframe
-          src={viewerSrc}
-          title={asset.alt}
-          className="w-full h-full border-0 block"
-        />
-      </object>
+    <div className="w-full h-full flex flex-col gap-2.5">
+      <div className="flex-1 w-full min-h-[380px] sm:h-[68dvh] rounded-[10px] overflow-hidden border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-[0_14px_38px_rgba(0,0,0,0.16)]">
+        <object
+          data={viewerSrc}
+          type="application/pdf"
+          aria-label={asset.alt}
+          className="w-full h-full block"
+        >
+          <iframe
+            src={viewerSrc}
+            title={asset.alt}
+            className="w-full h-full border-0 block"
+          />
+        </object>
+      </div>
+      <div className="sm:hidden flex items-center justify-between gap-2 px-1">
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          Need full pinch-zoom on mobile?
+        </span>
+        <a
+          href={asset.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-[10px] bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-medium whitespace-nowrap"
+        >
+          <span>Open PDF</span>
+          <KineticArrow direction="up-right" size={12} />
+        </a>
+      </div>
     </div>
   );
 }
@@ -157,29 +214,29 @@ export default function CertificateModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-6 overscroll-contain [-webkit-tap-highlight-color:transparent]"
         >
-          {/* Backdrop */}
+          {/* Solid Opaque Mobile Backdrop (prevents any blue bleed-through from behind) */}
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-zinc-950/70 dark:bg-black/82 backdrop-blur-xs"
+            className="fixed inset-0 bg-zinc-950 sm:bg-zinc-950/75 dark:bg-[#09090B] sm:dark:bg-black/84 sm:backdrop-blur-xs"
           />
 
-          {/* Modal Dialog */}
+          {/* Modal Dialog — Near Full-Screen on Mobile, Centered Editorial Modal on Desktop */}
           <motion.div
             initial={
-              reducedMotion ? false : { opacity: 0, scale: 0.97, y: 10 }
+              reducedMotion ? false : { opacity: 0, scale: 0.98, y: 8 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
+            exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98, y: 6 }}
             transition={{
               duration: reducedMotion ? 0 : 0.2,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 w-full max-w-4xl max-h-[94dvh] rounded-[26px] sm:rounded-[30px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] shadow-2xl flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-4xl h-[96dvh] sm:h-auto sm:max-h-[94dvh] rounded-[22px] sm:rounded-[30px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] shadow-2xl flex flex-col overflow-hidden"
           >
-            {/* Header Bar (View-only for certificates & internships; zero download buttons) */}
-            <div className="flex items-start sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#141418]">
+            {/* Header Bar (View-only for certificates & internships; right-anchored close button) */}
+            <div className="flex items-start sm:items-center justify-between gap-3 px-3.5 sm:px-6 py-3 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141418] shrink-0">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                   <span>{certificate.category}</span>
@@ -192,7 +249,7 @@ export default function CertificateModal({
                 </div>
                 <h2
                   id="certificate-modal-title"
-                  className="font-display text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug line-clamp-2 sm:truncate"
+                  className="font-display text-[15px] sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug line-clamp-2 sm:truncate"
                 >
                   {certificate.title}
                 </h2>
@@ -215,7 +272,7 @@ export default function CertificateModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close certificate preview"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 active:scale-[0.96] transition-all cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-zinc-200"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -224,9 +281,9 @@ export default function CertificateModal({
 
             {/* Companion Document Switcher (only when this clicked item has 2 companion files) */}
             {certificate.assets.length > 1 && (
-              <div className="px-4 sm:px-6 py-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex flex-wrap items-center justify-between gap-2">
+              <div className="px-3.5 sm:px-6 py-2.5 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Companion documents for this credential
+                  Companion documents
                 </span>
                 <div
                   role="tablist"
@@ -242,7 +299,7 @@ export default function CertificateModal({
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setAssetIndex(idx)}
-                        className={`px-3 py-1 rounded-[6px] text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                        className={`px-3 py-1.5 sm:py-1 rounded-[6px] text-xs font-medium transition-colors whitespace-nowrap cursor-pointer [-webkit-tap-highlight-color:transparent] ${
                           selected
                             ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
@@ -256,8 +313,8 @@ export default function CertificateModal({
               </div>
             )}
 
-            {/* Document Viewport */}
-            <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 bg-zinc-50/60 dark:bg-[#0B0B0E] flex items-center justify-center">
+            {/* Neutral Unobstructed Document Viewport */}
+            <div className="relative flex-1 min-h-0 overflow-hidden p-2.5 sm:p-5 bg-zinc-100 dark:bg-[#09090B] flex items-center justify-center">
               {activeAsset ? (
                 activeAsset.kind === 'pdf' ? (
                   <PdfDocumentViewer asset={activeAsset} />

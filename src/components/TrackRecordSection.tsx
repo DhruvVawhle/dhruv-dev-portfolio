@@ -126,7 +126,7 @@ function InlineCertificatePreview({
       type="button"
       onClick={onOpen}
       aria-label={`Preview ${title} certificate`}
-      className="group pointer-events-auto relative w-full flex-1 min-h-0 overflow-hidden rounded-[3.2cqw] border border-zinc-900/12 bg-[#EDF1F7] text-left transition-colors duration-200 hover:border-[#0a45ff]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a45ff] cursor-pointer"
+      className="group pointer-events-auto relative w-full flex-1 min-h-0 overflow-hidden rounded-[3.2cqw] border border-zinc-900/12 bg-[#EDF1F7] text-left transition-colors duration-200 hover:border-[#0a45ff]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a45ff] [-webkit-tap-highlight-color:transparent] cursor-pointer"
     >
       <span className="absolute inset-[1.8cqw] flex items-center justify-center">
         {imageFailed ? (

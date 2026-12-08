@@ -161,12 +161,12 @@ export default function CredentialsSection({
               duration={0.74}
               className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed"
             >
-              Registered software copyright and completed technical coursework across AI, cloud, and Python. Click any folder to preview its credentials.
+              Registered software copyright and completed technical coursework across AI, cloud, and Python. Select any folder to preview its credentials.
             </TextReveal>
           </div>
         </div>
 
-        {/* Untransformed Trigger Wrapper -> Enter Zoom -> Exit Recede */}
+        {/* Sculptural 3D Frosted-Glass Folders with ScrollZoom */}
         <div data-zoom-stage-trigger>
           <div data-zoom-stage-enter className="will-change-transform">
             <div

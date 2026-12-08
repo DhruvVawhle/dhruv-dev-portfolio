@@ -228,9 +228,9 @@ export const ScrollZoom: React.FC<ScrollZoomProps> = ({
 
       mm.add('(max-width: 767px)', () => {
         setupZoom({
-          fromScale: Math.min(0.86, desktopFromScale + 0.18),
-          stageEnd: 'top 28%',
-          exitToScale: 0.9,
+          fromScale: 0.88,
+          stageEnd: 'top 24%',
+          exitToScale: 0.92,
           spreadPx: 0,
           isStackedMobile: true,
         });

@@ -128,6 +128,7 @@ export function CardDeal({
     let redealProgress = isDeckSwitch && !reduced ? 0.04 : -1;
     let W = 0;
     let H = 0;
+    let isMobile = false;
     let size = { w: 0, h: 0 };
     let grid: { x: number; y: number }[] = [];
     let overflow = 0;
@@ -150,6 +151,7 @@ export function CardDeal({
       } = settings.current;
 
       const phone = W < 640;
+      isMobile = W < 768;
       const cols = phone ? 1 : Math.min(cfgCols, Math.max(1, n));
       const rows = Math.ceil(n / cols);
       const activeAspect = phone && cfgMobileAspect ? cfgMobileAspect : cfgAspect;
@@ -229,13 +231,18 @@ export function CardDeal({
         if (Math.abs(target - P) < 0.0008) P = target;
       }
 
-      const START = 0.015;
+      const START = isMobile ? 0.01 : 0.015;
       const END = 0.8;
-      const FLIGHT = n > 1 ? (END - START) / (1 + (n - 1) * 0.28) : 0.7;
-      const STEP = FLIGHT * 0.28;
-      const pt = clamp(
-        (P - (START + FLIGHT * 0.75)) / (0.94 - (START + FLIGHT * 0.75)),
-      );
+      const FLIGHT = isMobile
+        ? n > 1
+          ? 0.28
+          : 0.32
+        : n > 1
+          ? (END - START) / (1 + (n - 1) * 0.28)
+          : 0.7;
+      const STEP = isMobile ? 0.14 : FLIGHT * 0.28;
+      const panStart = isMobile ? 0.22 : START + FLIGHT * 0.75;
+      const pt = clamp((P - panStart) / (0.94 - panStart));
       const pan = overflow * smooth(pt);
 
       let landed = 0;
@@ -257,47 +264,56 @@ export function CardDeal({
         // Smooth cubic-out Bezier glide from lower corner into the grid cell
         const e = 1 - (1 - t) ** 1.65;
         const u = 1 - e;
-        const fromX = g.x + s * W * 0.18;
-        const fromY = H / 2 + size.h * 0.65 + H * 0.06;
-        const viaX = g.x + s * W * 0.025;
-        const viaY = g.y + H * 0.24;
+        const fromX = g.x + s * W * (isMobile ? 0.06 : 0.18);
+        const fromY = H / 2 + size.h * (isMobile ? 0.45 : 0.65) + H * 0.06;
+        const viaX = g.x + s * W * (isMobile ? 0.01 : 0.025);
+        const viaY = g.y + H * (isMobile ? 0.14 : 0.24);
 
         const x = u * u * fromX + 2 * u * e * viaX + e * e * g.x;
         const y = u * u * fromY + 2 * u * e * viaY + e * e * g.y;
-        const z = Math.sin(Math.PI * t) * 95;
+        const z = Math.sin(Math.PI * t) * (isMobile ? 28 : 95);
 
         const v = (1 - t) ** 1.55;
-        const rx = 24 * v;
-        const ry = -s * 42 * v ** 1.2;
-        const rz = -s * 24 * v ** 1.15;
-        const sc = 0.88 + 0.12 * e;
+        const tiltScale = isMobile ? 0.35 : 1;
+        const rx = 24 * v * tiltScale;
+        const ry = -s * 42 * v ** 1.2 * tiltScale;
+        const rz = -s * 24 * v ** 1.15 * tiltScale;
+        const sc = (isMobile ? 0.94 : 0.88) + (isMobile ? 0.06 : 0.12) * e;
 
         el.style.visibility = "visible";
-        el.style.pointerEvents = t > 0.65 ? "auto" : "none";
+        el.style.pointerEvents = t > (isMobile ? 0.35 : 0.65) ? "auto" : "none";
         el.style.opacity = String(Math.min(1, t * 4.5).toFixed(3));
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
 
-        // Pure GPU cobalt light sweep (scales from top-right corner while flying, drains smoothly on settle)
+        // Very brief GPU cobalt glint during early flight (desktop/tablet only; clears completely before cards settle)
         const sweep = sweepEls[i];
         if (sweep) {
-          const fill = reduced
-            ? 0
-            : smooth(clamp(t / 0.5)) * (1 - smooth(clamp((run - 0.88) / 0.34)));
-          if (fill <= 0.002) {
+          if (reduced || isMobile) {
             sweep.style.opacity = "0";
           } else {
-            const sweepScale = 0.25 + fill * 1.65;
-            sweep.style.opacity = (fill * 0.92).toFixed(3);
-            sweep.style.transform = `scale3d(${sweepScale.toFixed(3)}, ${sweepScale.toFixed(3)}, 1)`;
+            const fill =
+              smooth(clamp(t / 0.2)) *
+              (1 - smooth(clamp((t - 0.34) / 0.28)));
+            if (fill <= 0.002) {
+              sweep.style.opacity = "0";
+            } else {
+              const sweepScale = 0.22 + fill * 1.15;
+              sweep.style.opacity = (fill * 0.72).toFixed(3);
+              sweep.style.transform = `scale3d(${sweepScale.toFixed(3)}, ${sweepScale.toFixed(3)}, 1)`;
+            }
           }
         }
 
-        // Subtle directional depth shading while tilted (opacity only)
+        // Subtle directional depth shading while tilted (desktop/tablet only)
         const shade = shadeEls[i];
         if (shade) {
-          const face =
-            Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
-          shade.style.opacity = (0.3 * (1 - face * face)).toFixed(3);
+          if (reduced || isMobile) {
+            shade.style.opacity = "0";
+          } else {
+            const face =
+              Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
+            shade.style.opacity = (0.3 * (1 - face * face)).toFixed(3);
+          }
         }
 
         landed += smooth(clamp((t - 0.6) / 0.4)) / n;
@@ -452,11 +468,11 @@ export function CardDeal({
               {/* Single editorial card face */}
               <div className="relative h-full w-full">{card.content}</div>
 
-              {/* GPU cobalt light sweep overlay anchored at top-right corner */}
+              {/* GPU cobalt light sweep overlay anchored at top-right corner (desktop/tablet only) */}
               <div
                 data-sweep
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-[15%] -right-[15%] h-[130%] w-[130%] rounded-full will-change-transform"
+                className="hidden md:block pointer-events-none absolute -top-[15%] -right-[15%] h-[130%] w-[130%] rounded-full will-change-transform"
                 style={{
                   opacity: 0,
                   transformOrigin: "100% 0%",
@@ -464,11 +480,11 @@ export function CardDeal({
                 }}
               />
 
-              {/* Directional depth shading while tilted in flight */}
+              {/* Directional depth shading while tilted in flight (desktop/tablet only) */}
               <span
                 data-shade
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#040a26]"
+                className="hidden md:block pointer-events-none absolute inset-0 bg-[#040a26]"
                 style={{ opacity: 0 }}
               />
             </div>
