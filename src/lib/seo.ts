@@ -8,10 +8,12 @@ import {
 import { CERTIFICATES } from '../data/certificatesData';
 
 export function getSiteUrl(): string {
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const raw =
     process.env.APP_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://dhruvvawhle.vercel.app';
+    (vercelHost ? `https://${vercelHost}` : 'https://dhruvvawhle.vercel.app');
   return raw.replace(/\/+$/, '');
 }
 
