@@ -139,7 +139,7 @@ export default function ProjectReportNote({
       setMailtoHref(buildMailto(trimmedName, trimmedEmail, category, trimmedMessage));
       setStatusMessage(
         result.message ||
-          'Note prepared. Add GMAIL_APP_PASSWORD in Secrets for automatic delivery, or use the mail draft link below.',
+          `Your note is ready to send. Open the pre-filled email below to reach ${PROFILE.name} directly.`,
       );
     } catch {
       setMailtoHref(buildMailto(trimmedName, trimmedEmail, category, trimmedMessage));
@@ -290,9 +290,20 @@ export default function ProjectReportNote({
         </div>
 
         {errorMessage && (
-          <p role="alert" className="text-xs font-medium text-red-600 dark:text-red-400">
-            {errorMessage}
-          </p>
+          <div role="alert" className="space-y-1.5">
+            <p className="text-xs font-medium text-red-600 dark:text-red-400">
+              {errorMessage}
+            </p>
+            {mailtoHref && !delivered && !statusMessage && (
+              <a
+                href={mailtoHref}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
+              >
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Open pre-filled email in your mail app</span>
+              </a>
+            )}
+          </div>
         )}
 
         {statusMessage && (

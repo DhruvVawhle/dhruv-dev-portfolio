@@ -244,6 +244,9 @@ export async function POST(request: NextRequest) {
       PROFILE.email;
 
     if (!smtpPass) {
+      console.warn(
+        '[contact-api] GMAIL_APP_PASSWORD is not configured; returning mailto fallback.',
+      );
       return NextResponse.json<NoteSubmissionResponse>(
         {
           ok: true,
@@ -251,7 +254,7 @@ export async function POST(request: NextRequest) {
           deliveryMode: 'fallback',
           referenceId,
           receivedAt,
-          message: `Note prepared (${referenceId}). Automatic inbox delivery activates once GMAIL_APP_PASSWORD is added in Secrets — your mail app draft is ready below.`,
+          message: `Your note is ready to send. Click below to open it in your email app and reach ${PROFILE.name} directly.`,
         },
         { status: 200 },
       );
@@ -313,7 +316,7 @@ export async function POST(request: NextRequest) {
           ok: false,
           delivered: false,
           error:
-            'Could not connect to Gmail SMTP right now. Verify your Gmail App Password secret or use the mail draft button below.',
+            `Direct delivery is temporarily unavailable. You can email ${PROFILE.email} directly or copy your note below.`,
         },
         { status: 502 },
       );

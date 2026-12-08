@@ -410,12 +410,20 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   </div>
 
                   {activeError && (
-                    <p
-                      role="alert"
-                      className="text-xs font-medium text-red-600 dark:text-red-400"
-                    >
-                      {activeError}
-                    </p>
+                    <div role="alert" className="space-y-1.5">
+                      <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                        {activeError}
+                      </p>
+                      {mailtoFallbackHref && !delivered && !statusMessage && (
+                        <a
+                          href={mailtoFallbackHref}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Open pre-filled email in your mail app</span>
+                        </a>
+                      )}
+                    </div>
                   )}
 
                   {statusMessage && (

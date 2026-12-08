@@ -191,7 +191,7 @@ export default function ContactSection({
       setMailtoFallbackHref(buildMailtoHref(data));
       setStatusMessage(
         result.message ||
-          'Note prepared. Add GMAIL_APP_PASSWORD in Secrets for automatic delivery, or open the draft below.',
+          `Your note is ready to send. Open the pre-filled email below to reach ${PROFILE.name} directly.`,
       );
       return false;
     } catch {
