@@ -94,7 +94,7 @@ export default function ProjectReportNote({
     setIsLaunching(true);
     launchTimerRef.current = window.setTimeout(() => {
       setIsLaunching(false);
-    }, 1020);
+    }, 1200);
 
     setIsSubmitting(true);
     try {

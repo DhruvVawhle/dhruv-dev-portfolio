@@ -4,11 +4,9 @@
 import { cn } from '../../lib/utils';
 import type { Variants } from 'motion/react';
 import {
-  AnimatePresence,
   LazyMotion,
   domMin,
   m,
-  motion,
   useAnimation,
   useReducedMotion,
 } from 'motion/react';
@@ -465,12 +463,19 @@ export interface MenuMorphIconProps {
   className?: string;
 }
 
-/** Smooth 3-bar hamburger icon that morphs cleanly into an X cross when open. */
+/**
+ * Precision two-stage GPU-composited hamburger-to-cross morph:
+ * Open:  3 parallel bars collapse smoothly to center, then scissor into an X.
+ * Close: X un-rotates smoothly to center line, then expands back into 3 parallel bars.
+ */
 function MenuMorphIcon({ open, className }: MenuMorphIconProps) {
   const reduced = useReducedMotion();
-  const barTransition = reduced
-    ? { duration: 0.01 }
-    : { type: 'spring' as const, stiffness: 420, damping: 28, mass: 0.72 };
+  const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const moveDur = reduced ? '0ms' : '200ms';
+  const rotDur = reduced ? '0ms' : '220ms';
+  const moveDelay = reduced ? '0ms' : open ? '0ms' : '125ms';
+  const rotDelay = reduced ? '0ms' : open ? '125ms' : '0ms';
+  const midDelay = reduced ? '0ms' : open ? '0ms' : '135ms';
 
   return (
     <span
@@ -480,32 +485,51 @@ function MenuMorphIcon({ open, className }: MenuMorphIconProps) {
         className,
       )}
     >
-      <motion.span
-        initial={false}
-        animate={open ? { y: 0, rotate: 45 } : { y: -5.5, rotate: 0 }}
-        transition={barTransition}
-        className="absolute h-[1.85px] w-[18px] rounded-full bg-current origin-center will-change-transform"
+      {/* Top bar: outer translates vertically, inner rotates */}
+      <span
+        className="absolute inset-0 flex items-center justify-center will-change-transform"
+        style={{
+          transform: open ? 'translate3d(0, 0, 0)' : 'translate3d(0, -5.5px, 0)',
+          transition: `transform ${moveDur} ${ease} ${moveDelay}`,
+        }}
+      >
+        <span
+          className="block h-[1.75px] w-[18px] rounded-full bg-current will-change-transform"
+          style={{
+            transform: open ? 'rotate(45deg)' : 'rotate(0deg)',
+            transition: `transform ${rotDur} ${ease} ${rotDelay}`,
+          }}
+        />
+      </span>
+
+      {/* Middle bar: smoothly contracts and fades as outer bars converge */}
+      <span
+        className="absolute block h-[1.75px] w-[18px] rounded-full bg-current will-change-transform"
+        style={{
+          transform: open ? 'scaleX(0)' : 'scaleX(1)',
+          opacity: open ? 0 : 1,
+          transition: reduced
+            ? 'none'
+            : `transform 170ms ${ease} ${midDelay}, opacity 140ms ease ${midDelay}`,
+        }}
       />
-      <motion.span
-        initial={false}
-        animate={
-          open
-            ? { opacity: 0, scaleX: 0, x: 4 }
-            : { opacity: 1, scaleX: 1, x: 0 }
-        }
-        transition={
-          reduced
-            ? { duration: 0.01 }
-            : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
-        }
-        className="absolute h-[1.85px] w-[18px] rounded-full bg-current origin-center will-change-transform"
-      />
-      <motion.span
-        initial={false}
-        animate={open ? { y: 0, rotate: -45 } : { y: 5.5, rotate: 0 }}
-        transition={barTransition}
-        className="absolute h-[1.85px] w-[18px] rounded-full bg-current origin-center will-change-transform"
-      />
+
+      {/* Bottom bar: outer translates vertically, inner rotates */}
+      <span
+        className="absolute inset-0 flex items-center justify-center will-change-transform"
+        style={{
+          transform: open ? 'translate3d(0, 0, 0)' : 'translate3d(0, 5.5px, 0)',
+          transition: `transform ${moveDur} ${ease} ${moveDelay}`,
+        }}
+      >
+        <span
+          className="block h-[1.75px] w-[18px] rounded-full bg-current will-change-transform"
+          style={{
+            transform: open ? 'rotate(-45deg)' : 'rotate(0deg)',
+            transition: `transform ${rotDur} ${ease} ${rotDelay}`,
+          }}
+        />
+      </span>
     </span>
   );
 }
@@ -569,74 +593,182 @@ export interface PaperPlaneLaunchOverlayProps {
   active: boolean;
 }
 
+// Continuous cubic-Bezier aerodynamic flight trajectory (in local px from plane origin)
+const FLIGHT_P0 = { x: -12, y: 5 };
+const FLIGHT_P1 = { x: 42, y: -4 };
+const FLIGHT_P2 = { x: 116, y: -24 };
+const FLIGHT_P3 = { x: 208, y: -110 };
+// Natural nose angle of OrigamiPaperPlane SVG (pointing from tail to top-right nose)
+const SVG_NOSE_ANGLE_DEG = -38.9;
+// Launch start offset left of button center so plane takes off from the icon spot
+const ORIGIN_OFFSET_X = -46;
+
+function evalCubicBezier(t: number) {
+  const u = 1 - t;
+  const uu = u * u;
+  const tt = t * t;
+  const x =
+    uu * u * FLIGHT_P0.x +
+    3 * uu * t * FLIGHT_P1.x +
+    3 * u * tt * FLIGHT_P2.x +
+    tt * t * FLIGHT_P3.x;
+  const y =
+    uu * u * FLIGHT_P0.y +
+    3 * uu * t * FLIGHT_P1.y +
+    3 * u * tt * FLIGHT_P2.y +
+    tt * t * FLIGHT_P3.y;
+
+  // Exact analytic derivative for smooth tangent orientation on every display frame
+  const dx =
+    3 * uu * (FLIGHT_P1.x - FLIGHT_P0.x) +
+    6 * u * t * (FLIGHT_P2.x - FLIGHT_P1.x) +
+    3 * tt * (FLIGHT_P3.x - FLIGHT_P2.x);
+  const dy =
+    3 * uu * (FLIGHT_P1.y - FLIGHT_P0.y) +
+    6 * u * t * (FLIGHT_P2.y - FLIGHT_P1.y) +
+    3 * tt * (FLIGHT_P3.y - FLIGHT_P2.y);
+
+  const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI - SVG_NOSE_ANGLE_DEG;
+  return { x, y, angleDeg };
+}
+
 /**
- * Hand-thrown paper airplane flight animation that winds back slightly,
- * launches along a curved aerodynamic arc off the Send button, and leaves
- * a delicate dashed wind trail behind it.
+ * 120fps GPU-composited handmade paper plane launch:
+ * Continuously evaluates a single unbroken cubic-Bezier aerodynamic arc and its
+ * exact tangent angle via requestAnimationFrame, keeping the dashed air-stream
+ * trail locked frame-for-frame behind the plane with zero keyframe hitches.
  */
 function PaperPlaneLaunchOverlay({
   launchId,
   active,
 }: PaperPlaneLaunchOverlayProps) {
   const reduced = useReducedMotion();
+  const planeRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<SVGPathElement>(null);
+  const trailSvgRef = useRef<SVGSVGElement>(null);
 
-  if (reduced) return null;
+  useEffect(() => {
+    if (!active || launchId <= 0 || reduced) return;
+
+    const planeEl = planeRef.current;
+    const trailEl = trailRef.current;
+    const trailSvg = trailSvgRef.current;
+    if (!planeEl || !trailEl || !trailSvg) return;
+
+    const totalLength = trailEl.getTotalLength();
+    trailEl.style.strokeDasharray = `${totalLength}`;
+    trailEl.style.strokeDashoffset = `${totalLength}`;
+    trailSvg.style.opacity = '0';
+
+    const WINDUP_MS = 175;
+    const FLIGHT_MS = 985;
+    const TOTAL_MS = WINDUP_MS + FLIGHT_MS;
+    const startAngle = evalCubicBezier(0).angleDeg;
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+
+      if (elapsed <= WINDUP_MS) {
+        // Phase 1: gentle silky pull-back in the hand before releasing
+        const p = elapsed / WINDUP_MS;
+        const easeInOut = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+        const x = ORIGIN_OFFSET_X + FLIGHT_P0.x * easeInOut;
+        const y = FLIGHT_P0.y * easeInOut;
+        const rot = startAngle * easeInOut;
+        const sc = 0.96 - 0.06 * easeInOut;
+
+        planeEl.style.opacity = '1';
+        planeEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        trailSvg.style.opacity = '0';
+      } else {
+        // Phase 2: unbroken cubic-Bezier glide with exact tangent pitch
+        const raw = Math.min(1, (elapsed - WINDUP_MS) / FLIGHT_MS);
+        // Snappy hand-throw acceleration tapering into a smooth floating glide
+        const s = 1 - (1 - raw) ** 2.15;
+        const { x, y, angleDeg } = evalCubicBezier(s);
+
+        // Subtle wing lift swell right after release, tapering gently into the distance
+        const scaleCurve =
+          raw < 0.25
+            ? 0.9 + (raw / 0.25) * 0.28
+            : 1.18 - ((raw - 0.25) / 0.75) * 0.62;
+        const planeOpacity =
+          raw < 0.76 ? 1 : Math.max(0, 1 - (raw - 0.76) / 0.24);
+
+        planeEl.style.opacity = planeOpacity.toFixed(3);
+        planeEl.style.transform = `translate3d(${(ORIGIN_OFFSET_X + x).toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angleDeg.toFixed(2)}deg) scale(${scaleCurve.toFixed(3)})`;
+
+        // Synchronize the curved air-stream trail right behind the plane's tail
+        const trailProgress = Math.max(0, s - 0.03);
+        const tailFade = Math.sin(Math.PI * raw) * 0.78;
+        trailEl.style.strokeDashoffset = `${(totalLength * (1 - trailProgress)).toFixed(2)}`;
+        trailSvg.style.opacity = Math.max(0, tailFade).toFixed(3);
+      }
+
+      if (elapsed < TOTAL_MS) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        planeEl.style.opacity = '0';
+        trailSvg.style.opacity = '0';
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [active, launchId, reduced]);
+
+  if (reduced || !active || launchId <= 0) return null;
 
   return (
-    <AnimatePresence>
-      {active && launchId > 0 && (
-        <div
-          key={launchId}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 overflow-visible"
-        >
-          {/* Curved dashed wind trail drawing behind the paper plane */}
-          <svg
-            viewBox="0 0 220 120"
-            fill="none"
-            className="absolute left-1/2 bottom-1/2 -translate-x-14 translate-y-5 w-[195px] sm:w-[225px] h-[106px] sm:h-[122px] overflow-visible text-orange-500/80 dark:text-orange-400/80"
-          >
-            <motion.path
-              d="M 16 98 C 46 95, 88 80, 128 52 C 158 31, 182 17, 206 7"
-              stroke="currentColor"
-              strokeWidth="1.75"
+    <div
+      key={launchId}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-30 overflow-visible"
+    >
+      {/* Curved dashed air-stream trail matching the exact cubic-Bezier flight curve */}
+      <svg
+        ref={trailSvgRef}
+        viewBox="0 0 260 150"
+        fill="none"
+        className="absolute left-1/2 top-1/2 -translate-x-[78px] -translate-y-[125px] w-[260px] h-[150px] overflow-visible text-orange-500/80 dark:text-orange-400/80 will-change-opacity"
+        style={{ opacity: 0 }}
+      >
+        <defs>
+          <mask id={`plane-trail-dash-${launchId}`}>
+            <path
+              ref={trailRef}
+              d="M 20 130 C 74 121, 148 101, 240 15"
+              stroke="white"
+              strokeWidth="4"
               strokeLinecap="round"
-              strokeDasharray="4 6"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{
-                pathLength: [0, 0.15, 0.65, 1],
-                opacity: [0, 0.85, 0.65, 0],
-              }}
-              transition={{
-                duration: 0.96,
-                times: [0, 0.2, 0.65, 1],
-                ease: [0.22, 1, 0.36, 1],
-              }}
             />
-          </svg>
+          </mask>
+        </defs>
+        <path
+          d="M 20 130 C 74 121, 148 101, 240 15"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeDasharray="4 6"
+          mask={`url(#plane-trail-dash-${launchId})`}
+        />
+      </svg>
 
-          {/* Launched white origami paper plane with wind-up, throw, bank, and soar */}
-          <motion.div
-            initial={{ x: -38, y: 0, rotate: 0, scale: 0.95, opacity: 1 }}
-            animate={{
-              x: [-38, -50, -8, 48, 108, 168],
-              y: [0, 5, -6, -30, -64, -104],
-              rotate: [0, -18, 12, -3, -12, -20],
-              scale: [0.95, 0.88, 1.24, 1.14, 0.92, 0.56],
-              opacity: [1, 1, 1, 1, 0.9, 0],
-            }}
-            transition={{
-              duration: 0.96,
-              times: [0, 0.14, 0.34, 0.58, 0.82, 1],
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 will-change-transform drop-shadow-[0_6px_12px_rgba(9,9,11,0.28)]"
-          >
-            <OrigamiPaperPlane size={22} paperFill />
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+      {/* GPU-composited folded white origami paper plane */}
+      <div
+        ref={planeRef}
+        className="absolute left-1/2 top-1/2 -ml-[11px] -mt-[11px] will-change-transform drop-shadow-[0_6px_12px_rgba(9,9,11,0.26)]"
+        style={{
+          opacity: 1,
+          transform: `translate3d(${ORIGIN_OFFSET_X}px, 0px, 0)`,
+        }}
+      >
+        <OrigamiPaperPlane size={22} paperFill />
+      </div>
+    </div>
   );
 }
 

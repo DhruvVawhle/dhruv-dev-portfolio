@@ -135,7 +135,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
     setIsLaunching(true);
     launchTimerRef.current = window.setTimeout(() => {
       setIsLaunching(false);
-    }, 1020);
+    }, 1200);
 
     const shouldReset = await onSubmit?.({
       name: name.trim(),

@@ -115,7 +115,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40"
           >
             {/* Dimmed backdrop keeping the Hero/page in place behind the menu */}
@@ -127,10 +127,10 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
             {/* Elevated menu panel floating on top of the page */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-5 py-5 space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
             >
               <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
