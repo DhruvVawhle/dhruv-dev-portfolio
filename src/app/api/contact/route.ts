@@ -374,7 +374,7 @@ export async function POST(request: NextRequest) {
             deliveryMode: 'smtp',
             referenceId,
             receivedAt,
-            message: `Sent directly to ${PROFILE.name}’s inbox (${referenceId}).`,
+            message: 'Message sent! Thanks for reaching out.',
           },
           { status: 200 },
         );
@@ -408,7 +408,7 @@ export async function POST(request: NextRequest) {
           deliveryMode: 'relay',
           referenceId,
           receivedAt,
-          message: `Sent directly to ${PROFILE.name}’s inbox (${referenceId}).`,
+          message: 'Message sent! Thanks for reaching out.',
         },
         { status: 200 },
       );

@@ -178,11 +178,7 @@ export default function ContactSection({
       }
 
       setDelivered(true);
-      setStatusMessage(
-        result.message ||
-          `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
-      );
-      onNotify('Note sent directly to Dhruv’s inbox');
+      setStatusMessage(result.message || 'Message sent! Thanks for reaching out.');
       return true;
     } finally {
       setIsSubmitting(false);

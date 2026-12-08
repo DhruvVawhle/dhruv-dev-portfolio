@@ -1,10 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Check,
   CheckCircle2,
   Copy,
   Loader2,
-  Send,
   X,
 } from 'lucide-react';
 import { PROFILE, type ProjectItem } from '../data/portfolioData';
@@ -13,6 +12,10 @@ import {
   type NoteCategory,
 } from '../lib/contactTypes';
 import { sendPortfolioNote } from '../lib/sendPortfolioNote';
+import {
+  OrigamiPaperPlane,
+  PaperPlaneLaunchOverlay,
+} from './ui/animated-icons';
 
 interface ProjectReportNoteProps {
   project: ProjectItem;
@@ -35,6 +38,9 @@ export default function ProjectReportNote({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [launchId, setLaunchId] = useState(0);
+  const [isLaunching, setIsLaunching] = useState(false);
+  const launchTimerRef = useRef<number | null>(null);
 
   const contextLabel = `${project.title} (${project.category})`;
 
@@ -46,6 +52,12 @@ export default function ProjectReportNote({
     setCategory('Report an Issue');
     setMessage('');
   }, [project.id]);
+
+  useEffect(() => {
+    return () => {
+      if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+    };
+  }, []);
 
   const formatPlainNote = (
     senderName: string,
@@ -77,6 +89,13 @@ export default function ProjectReportNote({
       return;
     }
 
+    if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+    setLaunchId((prev) => prev + 1);
+    setIsLaunching(true);
+    launchTimerRef.current = window.setTimeout(() => {
+      setIsLaunching(false);
+    }, 1020);
+
     setIsSubmitting(true);
     try {
       const result = await sendPortfolioNote({
@@ -98,15 +117,11 @@ export default function ProjectReportNote({
       }
 
       setDelivered(true);
-      setStatusMessage(
-        result.message ||
-          `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
-      );
+      setStatusMessage(result.message || 'Message sent! Thanks for reaching out.');
       setName('');
       setEmail('');
       setMessage('');
       setWebsite('');
-      onNotify?.(`Note about ${project.title} sent to Dhruv’s inbox`);
     } finally {
       setIsSubmitting(false);
     }
@@ -256,7 +271,7 @@ export default function ProjectReportNote({
           </p>
         )}
 
-        {statusMessage && (
+        {statusMessage && !isLaunching && !isSubmitting && (
           <div
             role="status"
             className={
@@ -278,23 +293,31 @@ export default function ProjectReportNote({
         )}
 
         <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed whitespace-nowrap"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+          <div className="relative overflow-visible">
+            <PaperPlaneLaunchOverlay launchId={launchId} active={isLaunching} />
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="group relative inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed whitespace-nowrap active:scale-[0.99] [-webkit-tap-highlight-color:transparent]"
+            >
+              {isLaunching ? (
                 <span>Sending…</span>
-              </>
-            ) : (
-              <>
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Send directly to Dhruv</span>
-              </>
-            )}
-          </button>
+              ) : isSubmitting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                  <span>Sending…</span>
+                </>
+              ) : (
+                <>
+                  <OrigamiPaperPlane
+                    size={15}
+                    className="transition-transform duration-200 ease-out group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:-rotate-12"
+                  />
+                  <span>Send directly to Dhruv</span>
+                </>
+              )}
+            </button>
+          </div>
 
           <button
             type="button"

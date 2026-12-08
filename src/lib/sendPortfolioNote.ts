@@ -66,7 +66,7 @@ async function sendViaBrowserRelay(
         deliveryMode: 'client-relay',
         referenceId: ref,
         receivedAt: new Date().toISOString(),
-        message: `Sent directly to ${PROFILE.name}’s inbox (${ref}).`,
+        message: 'Message sent! Thanks for reaching out.',
       };
     }
 

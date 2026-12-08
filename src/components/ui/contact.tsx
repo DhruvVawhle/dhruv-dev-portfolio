@@ -2,14 +2,18 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { Check, CheckCircle2, Copy, Loader2, Send } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Loader2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import {
   NOTE_CATEGORIES,
   type NoteCategory,
 } from '../../lib/contactTypes';
 import { FOCUS_CONTACT_EVENT } from '../../lib/sendPortfolioNote';
-import { MailIcon } from './animated-icons';
+import {
+  MailIcon,
+  OrigamiPaperPlane,
+  PaperPlaneLaunchOverlay,
+} from './animated-icons';
 import { TextReveal } from './text-reveal';
 
 export interface ContactSocialAction {
@@ -71,6 +75,9 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
   const [localError, setLocalError] = React.useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [highlightForm, setHighlightForm] = React.useState(false);
+  const [launchId, setLaunchId] = React.useState(0);
+  const [isLaunching, setIsLaunching] = React.useState(false);
+  const launchTimerRef = React.useRef<number | null>(null);
 
   const focusNameInput = React.useCallback((delayMs = 0) => {
     const run = () => {
@@ -101,9 +108,15 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
     return () => mq.removeEventListener('change', update);
   }, []);
 
+  React.useEffect(() => {
+    return () => {
+      if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isLaunching) return;
     setLocalError(null);
 
     if (!name.trim() || !email.trim() || !message.trim()) {
@@ -115,6 +128,14 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
       setLocalError('Please enter a valid email address.');
       return;
     }
+
+    // Launch the handmade origami paper plane immediately on throw
+    if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+    setLaunchId((prev) => prev + 1);
+    setIsLaunching(true);
+    launchTimerRef.current = window.setTimeout(() => {
+      setIsLaunching(false);
+    }, 1020);
 
     const shouldReset = await onSubmit?.({
       name: name.trim(),
@@ -445,9 +466,12 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                     </p>
                   )}
 
-                  {statusMessage && (
-                    <div
+                  {statusMessage && !isLaunching && !isSubmitting && (
+                    <motion.div
                       role="status"
+                      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className={cn(
                         'rounded-[10px] sm:rounded-[12px] border px-3.5 py-2.5 text-xs font-medium',
                         delivered
@@ -464,28 +488,58 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         ) : null}
                         <p className="leading-relaxed">{statusMessage}</p>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
 
-                  {/* Full-width Primary Dark CTA + subtle copy fallback */}
+                  {/* Full-width Primary Dark CTA with handmade paper-plane throw animation */}
                   <div className="space-y-2.5 pt-1">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] sm:rounded-[12px] bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-medium transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-white"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                    <div className="relative overflow-visible">
+                      <PaperPlaneLaunchOverlay
+                        launchId={launchId}
+                        active={isLaunching}
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting || isLaunching}
+                        className="group relative w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] sm:rounded-[12px] bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-medium transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-white [-webkit-tap-highlight-color:transparent]"
+                      >
+                        {isLaunching ? (
                           <span>Sending note…</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Send a note</span>
-                        </>
-                      )}
-                    </button>
+                        ) : isSubmitting ? (
+                          <>
+                            <Loader2
+                              className="w-3.5 h-3.5 animate-spin"
+                              aria-hidden="true"
+                            />
+                            <span>Sending note…</span>
+                          </>
+                        ) : (
+                          <>
+                            <motion.span
+                              key={`plane-ready-${launchId}`}
+                              initial={
+                                launchId > 0 && !reducedMotion
+                                  ? { opacity: 0, x: -10, y: 6, scale: 0.85 }
+                                  : false
+                              }
+                              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                              transition={{
+                                duration: 0.28,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="inline-flex items-center justify-center"
+                            >
+                              <OrigamiPaperPlane
+                                size={16}
+                                className="transition-transform duration-200 ease-out group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:-rotate-12"
+                              />
+                            </motion.span>
+                            <span>Send a note</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
 
                     {onCopyDraft && (
                       <button
