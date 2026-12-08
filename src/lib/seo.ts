@@ -97,6 +97,15 @@ export function buildRootMetadata(): Metadata {
         'max-snippet': -1,
       },
     },
+    ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google:
+              process.env.GOOGLE_SITE_VERIFICATION ||
+              process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
     category: 'technology',
   };
 }
