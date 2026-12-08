@@ -1,0 +1,40 @@
+# Dhruv Vawhle — Software Engineer Portfolio
+
+> Software Engineer & AI/ML Developer based in Mumbai, India, specializing in full-stack web applications, applied machine learning, LLM security engineering, and cloud systems.
+
+## Quick Facts
+- **Name:** Dhruv Vawhle
+- **Role:** Full-Stack Web Developer & AI/ML Engineer
+- **Location:** Mumbai, Maharashtra, India (IST / UTC+5:30)
+- **Availability:** Open to software engineering roles, full-stack projects, and applied AI collaborations (Mumbai or remote)
+- **Email:** dhruvawhle@gmail.com
+- **GitHub:** https://github.com/DhruvVawhle
+- **LinkedIn:** https://linkedin.com/in/dhruv-vawhle-277b2b2b8
+- **Resume:** /assets/aistudio/Dhruv_Vawhle_Resume_29-11-2026_155a5042.pdf
+- **Structured JSON API:** /api/profile
+
+## Core Technical Stack
+- **Languages & Frontend:** Python, TypeScript, JavaScript, SQL, HTML5, CSS3, React.js, Next.js, Vite, Tailwind CSS, Framer Motion, WebSockets
+- **Backend, Databases & Cloud:** Node.js, Express.js, Flask, MongoDB, Firebase (Auth & Firestore), MySQL, SQLite, REST APIs, AWS, Google Cloud (GCP), Vercel, Docker
+- **AI/ML & Security:** TensorFlow/Keras, scikit-learn, pandas, NumPy, statsmodels, ARIMA Forecasting, Gemini API, ChatGPT, Claude, Claude Code, Groq LLM, Prompt Injection Defense, OWASP LLM Top 10
+- **Developer Tools:** VS Code, Antigravity, Git, GitHub, Postman
+
+## Featured Engineering Projects
+1. **PromptShield** — Real-time LLM Security & Prompt Injection Firewall (Zero-dependency heuristic scanner under 15ms, 0–100 deterministic risk scoring, ALLOW/WARN/SANITIZE/BLOCK policies, OWASP LLM Top 10 defense). Repo: https://github.com/DhruvVawhle/PromptShield
+2. **KrishiSaathi** — AI-Driven Agricultural Platform with ARIMA Mandi Price Forecasting & Registered Software Copyright (India Copyright Office). Live: https://krishisaathi-web.vercel.app/
+3. **CampusAI** — Smart Campus Kiosk & Multi-Agent RAG Assistant (Frontend & kiosk UX led by Dhruv Vawhle).
+4. **Brain Tumor Detection (XAI)** — Deep Learning MRI Classification with Grad-CAM Explainability. Live: https://brain-tumor-detection-xai.streamlit.app
+5. **CineVault** — Content-Based Movie Recommendation Engine built with Python & Streamlit. Live: https://cinevault-movies.streamlit.app
+6. **MedTalk** — Multilingual Healthcare Voice Assistant Pipeline (STT -> Gemini -> TTS).
+
+## Experience & Hackathons
+- **PRAM Educate** — Technical & Functional Testing Intern (150+ hours On-The-Job training on the PRAM Edu Mobile App, 06 Aug – 05 Oct 2026, PRAM ID Certificate: ST29068)
+- **Compozent** — Web Development Intern (React.js & Node.js features in Agile sprints with PR code reviews)
+- **CodSoft** — Web Development Intern (Responsive web apps and reusable UI components deployed on GitHub Pages)
+- **Analytrix'26 Datathon (TCET)** — Placed Top 15–20 teams building an AI analytical pipeline
+- **Smart India Hackathon (SIH) 2025 — MediMitra** — Led 6-member team building a multilingual WhatsApp healthcare assistant
+- **Edith – AI Agent Buildathon (Technium SLRTCE)** — Built an AI agent and conversational bot in 12 hours
+
+## Credentials & Intellectual Property
+- Registered Software Copyright (Government of India) for KrishiSaathi
+- Technical certifications across Google Cloud (GenAI, Data, AI Security), NxtWave AI, IBM Granite, Claude Code, Edunet AI, Infosys Python, and Cisco Data Science

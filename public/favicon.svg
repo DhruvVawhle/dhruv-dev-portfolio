@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#09090B" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#27272A" stroke-width="1.5" />
+  <g transform="translate(8 8) scale(0.75)">
+    <path
+      fill="#FAFAFA"
+      d="M10.50 6.00 H27.50 A26.00 26.00 0 0 1 27.50 58.00 H22.68 L30.86 48.26 A16.60 16.60 0 0 0 27.50 15.40 H19.90 V40.16 L33.14 24.38 L40.34 30.42 L17.20 58.00 H10.50 Z"
+    />
+  </g>
+</svg>
