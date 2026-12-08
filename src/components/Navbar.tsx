@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { DVMonogram } from './BrandMarkIcons';
 import { ThemeToggleSwitch } from './ui/theme-toggle-switch';
+import { triggerFocusContactForm } from '../lib/sendPortfolioNote';
 
 interface NavbarProps {
   theme: 'light' | 'dark';
@@ -50,7 +51,15 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 py-1 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors duration-150 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-blue-600 dark:after:bg-blue-400 after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm"
+              onClick={
+                link.href === '#contact'
+                  ? (e) => {
+                      e.preventDefault();
+                      triggerFocusContactForm();
+                    }
+                  : undefined
+              }
+              className="whitespace-nowrap shrink-0 py-1 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors duration-150 relative after:content-[''] after:absolute after:left-0 after:-bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-blue-600 dark:after:bg-blue-400 after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm"
             >
               {link.label}
             </a>
@@ -88,7 +97,13 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => {
+                  setMobileOpen(false);
+                  if (link.href === '#contact') {
+                    e.preventDefault();
+                    triggerFocusContactForm();
+                  }
+                }}
                 className="py-3 text-base font-medium text-zinc-800 dark:text-zinc-200 hover:text-blue-600 dark:hover:text-blue-400 border-b border-zinc-100 dark:border-zinc-800/80 last:border-b-0 transition-colors"
               >
                 {link.label}

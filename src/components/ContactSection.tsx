@@ -17,7 +17,11 @@ import ShutterGlyphFooter, {
 } from './ui/shutter-glyph-footer';
 import { KineticArrow } from './ui/animated-icons';
 import { useLenisScroll } from './ui/lenis-scroll';
-import type { NoteSubmissionResponse } from '../lib/contactTypes';
+import {
+  FOCUS_CONTACT_EVENT,
+  sendPortfolioNote,
+  triggerFocusContactForm,
+} from '../lib/sendPortfolioNote';
 
 interface ContactSectionProps {
   onNotify: (message: string) => void;
@@ -37,7 +41,6 @@ export default function ContactSection({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [delivered, setDelivered] = useState(false);
-  const [mailtoFallbackHref, setMailtoFallbackHref] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -122,6 +125,17 @@ export default function ContactSection({
     scrollTo(0, { duration: 1.15, immediate: reducedMotion });
   };
 
+  useEffect(() => {
+    const onFocusContact = () => {
+      const target = sectionRef.current;
+      if (target) {
+        scrollTo(target, { duration: 0.9, immediate: reducedMotion });
+      }
+    };
+    window.addEventListener(FOCUS_CONTACT_EVENT, onFocusContact);
+    return () => window.removeEventListener(FOCUS_CONTACT_EVENT, onFocusContact);
+  }, [reducedMotion, scrollTo]);
+
   const handleCopy = async (
     value: string,
     field: 'email' | 'phone' | 'draft',
@@ -143,63 +157,33 @@ export default function ContactSection({
     return `Hi Dhruv,\n\nCategory: ${data.category}\nContext: Portfolio Contact\n\n${data.message}\n\n— ${data.name || 'Visitor'}${data.email ? ` (${data.email})` : ''}`;
   };
 
-  const buildMailtoHref = (data: ContactFormPayload) => {
-    const subject = encodeURIComponent(
-      `[Portfolio · ${data.category}] Note from ${data.name}`,
-    );
-    const body = encodeURIComponent(formatBody(data));
-    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-  };
-
   const handleFormSubmit = async (data: ContactFormPayload): Promise<boolean> => {
     setErrorMessage(null);
     setStatusMessage(null);
     setDelivered(false);
-    setMailtoFallbackHref(null);
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          contextType: 'portfolio',
-          contextLabel: 'Portfolio Contact',
-        }),
+      const result = await sendPortfolioNote({
+        ...data,
+        contextType: 'portfolio',
+        contextLabel: 'Portfolio Contact',
       });
-      const result = (await response.json()) as NoteSubmissionResponse;
 
-      if (!response.ok || !result.ok) {
+      if (!result.ok || !result.delivered) {
         setErrorMessage(
           result.error || 'Unable to send your note right now. Please try again.',
         );
-        setMailtoFallbackHref(buildMailtoHref(data));
         return false;
       }
 
-      if (result.delivered) {
-        setDelivered(true);
-        setStatusMessage(
-          result.message ||
-            `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
-        );
-        onNotify('Note sent directly to Dhruv’s inbox');
-        return true;
-      }
-
-      setMailtoFallbackHref(buildMailtoHref(data));
+      setDelivered(true);
       setStatusMessage(
         result.message ||
-          `Your note is ready to send. Open the pre-filled email below to reach ${PROFILE.name} directly.`,
+          `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
       );
-      return false;
-    } catch {
-      setMailtoFallbackHref(buildMailtoHref(data));
-      setErrorMessage(
-        'Network unavailable right now. You can open the pre-filled email draft or copy your note below.',
-      );
-      return false;
+      onNotify('Note sent directly to Dhruv’s inbox');
+      return true;
     } finally {
       setIsSubmitting(false);
     }
@@ -280,7 +264,6 @@ export default function ContactSection({
           copiedDraft={copiedField === 'draft'}
           isSubmitting={isSubmitting}
           delivered={delivered}
-          mailtoFallbackHref={mailtoFallbackHref}
           statusMessage={statusMessage}
           errorMessage={errorMessage}
           className="flex-1 flex flex-col justify-center"
@@ -298,6 +281,7 @@ export default function ContactSection({
         githubUrl={PROFILE.links.github}
         linkedinUrl={PROFILE.links.linkedin}
         resumeUrl={PROFILE.links.liveResume}
+        onDirectContact={triggerFocusContactForm}
         onBackToTop={handleBackToTop}
         legalBarRef={legalBarRef}
       />

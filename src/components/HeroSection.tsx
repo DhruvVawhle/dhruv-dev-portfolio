@@ -9,6 +9,7 @@ import { GitHubLogo, LinkedInLogo, MailLogo } from './BrandMarkIcons';
 import { KineticArrow } from './ui/animated-icons';
 import { MaskedLine, TextReveal } from './ui/text-reveal';
 import { ThemeToggleSwitch } from './ui/theme-toggle-switch';
+import { triggerFocusContactForm } from '../lib/sendPortfolioNote';
 
 interface HeroSectionProps {
   theme: 'light' | 'dark';
@@ -567,7 +568,11 @@ export default function HeroSection({
               </a>
               <a
                 href="#contact"
-                aria-label="Send an email or message"
+                aria-label="Send a direct message"
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerFocusContactForm();
+                }}
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-950/25 bg-zinc-950/10 text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 <MailLogo className="w-[18px] h-[18px]" />

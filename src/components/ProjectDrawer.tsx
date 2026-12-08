@@ -116,25 +116,40 @@ export default function ProjectDrawer({
 
             {/* Direct Action Links */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href={project.liveDemo || project.githubRepository}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-sm font-medium transition-colors whitespace-nowrap"
-              >
-                <span>View the project</span>
-                <KineticArrow direction="up-right" size={14} />
-              </a>
-              {project.liveDemo && (
+              {project.id === 'promptshield' ? (
                 <a
                   href={project.githubRepository}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 hover:border-zinc-950 dark:hover:border-zinc-400 text-sm font-medium transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-sm font-medium transition-colors whitespace-nowrap"
                 >
                   <GitHubLogo className="w-4 h-4" />
                   <span>GitHub repo</span>
+                  <KineticArrow direction="up-right" size={14} />
                 </a>
+              ) : (
+                <>
+                  <a
+                    href={project.liveDemo || project.githubRepository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-sm font-medium transition-colors whitespace-nowrap"
+                  >
+                    <span>View the project</span>
+                    <KineticArrow direction="up-right" size={14} />
+                  </a>
+                  {project.liveDemo && (
+                    <a
+                      href={project.githubRepository}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 hover:border-zinc-950 dark:hover:border-zinc-400 text-sm font-medium transition-colors whitespace-nowrap"
+                    >
+                      <GitHubLogo className="w-4 h-4" />
+                      <span>GitHub repo</span>
+                    </a>
+                  )}
+                </>
               )}
               {project.datasetLink && (
                 <a

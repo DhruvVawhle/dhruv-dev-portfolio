@@ -7,6 +7,7 @@ import { cn } from '../../lib/utils';
 import { GitHubLogo, LinkedInLogo, MailLogo } from '../BrandMarkIcons';
 import { KineticArrow } from './animated-icons';
 import { MaskedLine, TextReveal } from './text-reveal';
+import { triggerFocusContactForm } from '../../lib/sendPortfolioNote';
 
 export interface ShutterFooterLink {
   label: string;
@@ -25,6 +26,7 @@ export interface ShutterGlyphFooterProps {
   githubUrl: string;
   linkedinUrl: string;
   resumeUrl?: string;
+  onDirectContact?: () => void;
   onBackToTop?: () => void;
   legalBarRef?: React.Ref<HTMLDivElement>;
   className?: string;
@@ -227,10 +229,18 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
   githubUrl,
   linkedinUrl,
   resumeUrl,
+  onDirectContact,
   onBackToTop,
   legalBarRef,
   className,
 }) => {
+  const handleDirectContact = () => {
+    if (onDirectContact) {
+      onDirectContact();
+    } else {
+      triggerFocusContactForm();
+    }
+  };
   const footerRef = React.useRef<HTMLElement>(null);
   const wordmarkRef = React.useRef<HTMLDivElement>(null);
 
@@ -324,15 +334,16 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
             </div>
 
             <MaskedLine delay={0.14} duration={0.7}>
-              <a
-                href={`mailto:${email}`}
-                className="group inline-flex items-center gap-1.5 w-fit max-w-full text-[13px] font-medium text-zinc-100 hover:text-[#FF5500] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
+              <button
+                type="button"
+                onClick={handleDirectContact}
+                className="group inline-flex items-center gap-1.5 w-fit max-w-full text-[13px] font-medium text-zinc-100 hover:text-[#FF5500] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
               >
                 <MailLogo className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FF5500] transition-colors duration-150 shrink-0" />
                 <span className="border-b border-white/25 group-hover:border-[#FF5500] pb-0.5 transition-colors duration-150 truncate">
                   {email}
                 </span>
-              </a>
+              </button>
             </MaskedLine>
 
             <div className="flex items-center gap-2 pt-0.5">
@@ -423,15 +434,16 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
               </div>
             </div>
 
-            <a
-              href={`mailto:${email}`}
-              className="group inline-flex items-center gap-2 w-fit text-sm lg:text-[15px] font-medium text-zinc-100 hover:text-[#FF5500] whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
+            <button
+              type="button"
+              onClick={handleDirectContact}
+              className="group inline-flex items-center gap-2 w-fit text-sm lg:text-[15px] font-medium text-zinc-100 hover:text-[#FF5500] whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
             >
               <MailLogo className="w-4 h-4 text-zinc-400 group-hover:text-[#FF5500] transition-colors duration-150 shrink-0" />
               <span className="border-b border-white/25 group-hover:border-[#FF5500] pb-0.5 transition-colors duration-150">
                 {email}
               </span>
-            </a>
+            </button>
           </div>
 
           {/* Cell 2: Navigation Index in the center section */}

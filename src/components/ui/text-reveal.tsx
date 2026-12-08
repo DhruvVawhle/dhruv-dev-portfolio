@@ -10,6 +10,8 @@ import React, {
 import { cn } from '../../lib/utils';
 
 const EASE_EDITORIAL = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -202,6 +204,7 @@ export function TextReveal({
 }: TextRevealProps) {
   const hostRef = useRef<HTMLElement | null>(null);
   const probeRef = useRef<HTMLSpanElement | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
   const [lines, setLines] = useState<string[] | null>(null);
 
   const reducedMotion = usePrefersReducedMotion();
@@ -283,11 +286,17 @@ export function TextReveal({
     [children]
   );
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isMounted) return;
     measureLines();
-  }, [measureLines]);
+  }, [isMounted, measureLines]);
 
   useEffect(() => {
+    if (!isMounted) return;
     const host = hostRef.current;
     if (!host) return;
 
@@ -318,7 +327,7 @@ export function TextReveal({
       resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [measureLines]);
+  }, [isMounted, measureLines]);
 
   const activeLines = lines ?? [children];
   const totalSeconds =
@@ -326,6 +335,18 @@ export function TextReveal({
   const isSettled = useSettledAfterReveal(isRevealed, reducedMotion, totalSeconds);
 
   const Tag = as;
+
+  if (!isMounted) {
+    return (
+      <Tag
+        ref={hostRef as never}
+        id={id}
+        className={cn(as === 'span' ? 'relative inline-block' : 'relative', className)}
+      >
+        {children}
+      </Tag>
+    );
+  }
 
   return (
     <Tag

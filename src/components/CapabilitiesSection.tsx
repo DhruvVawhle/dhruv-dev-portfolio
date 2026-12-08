@@ -171,6 +171,10 @@ function EditorialRibbon({
                     src={item.logoUrl}
                     alt=""
                     aria-hidden="true"
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() =>
                       setFailedLogos((prev) => ({

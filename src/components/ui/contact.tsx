@@ -2,12 +2,13 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { Check, CheckCircle2, Copy, ExternalLink, Loader2, Send } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Loader2, Send } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import {
   NOTE_CATEGORIES,
   type NoteCategory,
 } from '../../lib/contactTypes';
+import { FOCUS_CONTACT_EVENT } from '../../lib/sendPortfolioNote';
 import { MailIcon } from './animated-icons';
 import { TextReveal } from './text-reveal';
 
@@ -40,7 +41,6 @@ export interface ContactCardSectionProps {
   copiedDraft?: boolean;
   isSubmitting?: boolean;
   delivered?: boolean;
-  mailtoFallbackHref?: string | null;
   statusMessage?: string | null;
   errorMessage?: string | null;
   className?: string;
@@ -58,11 +58,11 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
   copiedDraft = false,
   isSubmitting = false,
   delivered = false,
-  mailtoFallbackHref = null,
   statusMessage = null,
   errorMessage = null,
   className,
 }) => {
+  const nameInputRef = React.useRef<HTMLInputElement>(null);
   const [name, setName] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [category, setCategory] = React.useState<NoteCategory>('General Inquiry');
@@ -70,6 +70,28 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
   const [website, setWebsite] = React.useState('');
   const [localError, setLocalError] = React.useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [highlightForm, setHighlightForm] = React.useState(false);
+
+  const focusNameInput = React.useCallback((delayMs = 0) => {
+    const run = () => {
+      const input = nameInputRef.current;
+      if (!input) return;
+      input.focus({ preventScroll: true });
+      setHighlightForm(true);
+      window.setTimeout(() => setHighlightForm(false), 1200);
+    };
+    if (delayMs > 0) {
+      window.setTimeout(run, delayMs);
+    } else {
+      run();
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const onFocusRequest = () => focusNameInput(520);
+    window.addEventListener(FOCUS_CONTACT_EVENT, onFocusRequest);
+    return () => window.removeEventListener(FOCUS_CONTACT_EVENT, onFocusRequest);
+  }, [focusNameInput]);
 
   React.useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,13 +265,14 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                       Mail me at
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={`mailto:${contactEmail}`}
-                        className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-zinc-950 dark:text-zinc-50 hover:text-[#E04600] dark:hover:text-[#FF7A33] transition-colors break-all sm:break-normal"
+                      <button
+                        type="button"
+                        onClick={() => focusNameInput(0)}
+                        className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-zinc-950 dark:text-zinc-50 hover:text-[#E04600] dark:hover:text-[#FF7A33] transition-colors break-all sm:break-normal cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
                       >
                         <MailIcon size={17} />
                         <span>{contactEmail}</span>
-                      </a>
+                      </button>
                       {onCopyEmail && (
                         <button
                           type="button"
@@ -340,13 +363,17 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         Your name
                       </label>
                       <input
+                        ref={nameInputRef}
                         id="contact-name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
                         disabled={isSubmitting}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60"
+                        className={cn(
+                          'w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-all disabled:opacity-60',
+                          highlightForm && 'ring-2 ring-[#FF5500]/65 border-[#FF5500] dark:border-[#FF5500]',
+                        )}
                       />
                     </div>
 
@@ -410,27 +437,19 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   </div>
 
                   {activeError && (
-                    <div role="alert" className="space-y-1.5">
-                      <p className="text-xs font-medium text-red-600 dark:text-red-400">
-                        {activeError}
-                      </p>
-                      {mailtoFallbackHref && !delivered && !statusMessage && (
-                        <a
-                          href={mailtoFallbackHref}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Open pre-filled email in your mail app</span>
-                        </a>
-                      )}
-                    </div>
+                    <p
+                      role="alert"
+                      className="text-xs font-medium text-red-600 dark:text-red-400"
+                    >
+                      {activeError}
+                    </p>
                   )}
 
                   {statusMessage && (
                     <div
                       role="status"
                       className={cn(
-                        'rounded-[10px] sm:rounded-[12px] border px-3.5 py-2.5 text-xs font-medium space-y-2',
+                        'rounded-[10px] sm:rounded-[12px] border px-3.5 py-2.5 text-xs font-medium',
                         delivered
                           ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
                           : 'border-orange-200 dark:border-orange-800/70 bg-orange-50/90 dark:bg-orange-950/35 text-zinc-900 dark:text-zinc-100',
@@ -445,15 +464,6 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         ) : null}
                         <p className="leading-relaxed">{statusMessage}</p>
                       </div>
-                      {mailtoFallbackHref && !delivered && (
-                        <a
-                          href={mailtoFallbackHref}
-                          className="inline-flex items-center gap-1.5 font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Open pre-filled email in your mail app</span>
-                        </a>
-                      )}
                     </div>
                   )}
 

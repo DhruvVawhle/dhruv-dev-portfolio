@@ -647,12 +647,13 @@ export default function GlassFolder({
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [entered, setEntered] = React.useState(!appear);
 
+  const [dpr, setDpr] = React.useState(1);
+  React.useEffect(() => {
+    setDpr(Math.max(1, window.devicePixelRatio || 1));
+  }, []);
+
   const k = width / W;
-  const density =
-    Math.min(
-      1.5,
-      Math.max(1, typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1),
-    ) * k;
+  const density = Math.min(1.5, dpr) * k;
 
   // ---- entrance: assemble the first time the folder is on screen ----------
   React.useEffect(() => {

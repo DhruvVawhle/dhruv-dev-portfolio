@@ -3,7 +3,6 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  ExternalLink,
   Loader2,
   Send,
   X,
@@ -12,8 +11,8 @@ import { PROFILE, type ProjectItem } from '../data/portfolioData';
 import {
   NOTE_CATEGORIES,
   type NoteCategory,
-  type NoteSubmissionResponse,
 } from '../lib/contactTypes';
+import { sendPortfolioNote } from '../lib/sendPortfolioNote';
 
 interface ProjectReportNoteProps {
   project: ProjectItem;
@@ -35,7 +34,6 @@ export default function ProjectReportNote({
   const [delivered, setDelivered] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   const contextLabel = `${project.title} (${project.category})`;
@@ -44,7 +42,6 @@ export default function ProjectReportNote({
     setErrorMessage(null);
     setStatusMessage(null);
     setDelivered(false);
-    setMailtoHref(null);
     setCopied(false);
     setCategory('Report an Issue');
     setMessage('');
@@ -58,21 +55,6 @@ export default function ProjectReportNote({
   ) =>
     `Hi Dhruv,\n\nCategory: ${noteCategory}\nProject: ${contextLabel}\n\n${noteMessage}\n\n— ${senderName || 'Visitor'}${senderEmail ? ` (${senderEmail})` : ''}`;
 
-  const buildMailto = (
-    senderName: string,
-    senderEmail: string,
-    noteCategory: NoteCategory,
-    noteMessage: string,
-  ) => {
-    const subject = encodeURIComponent(
-      `[Portfolio · ${noteCategory}] ${project.title} — from ${senderName}`,
-    );
-    const body = encodeURIComponent(
-      formatPlainNote(senderName, senderEmail, noteCategory, noteMessage),
-    );
-    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-  };
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -80,7 +62,6 @@ export default function ProjectReportNote({
     setErrorMessage(null);
     setStatusMessage(null);
     setDelivered(false);
-    setMailtoHref(null);
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -98,54 +79,34 @@ export default function ProjectReportNote({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          category,
-          message: trimmedMessage,
-          contextType: 'project',
-          contextId: project.id,
-          contextLabel,
-          website,
-        }),
+      const result = await sendPortfolioNote({
+        name: trimmedName,
+        email: trimmedEmail,
+        category,
+        message: trimmedMessage,
+        contextType: 'project',
+        contextId: project.id,
+        contextLabel,
+        website,
       });
-      const result = (await response.json()) as NoteSubmissionResponse;
 
-      if (!response.ok || !result.ok) {
+      if (!result.ok || !result.delivered) {
         setErrorMessage(
           result.error || 'Unable to send your note right now. Please try again.',
         );
-        setMailtoHref(buildMailto(trimmedName, trimmedEmail, category, trimmedMessage));
         return;
       }
 
-      if (result.delivered) {
-        setDelivered(true);
-        setStatusMessage(
-          result.message ||
-            `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
-        );
-        setName('');
-        setEmail('');
-        setMessage('');
-        setWebsite('');
-        onNotify?.(`Note about ${project.title} sent to Dhruv’s inbox`);
-        return;
-      }
-
-      setMailtoHref(buildMailto(trimmedName, trimmedEmail, category, trimmedMessage));
+      setDelivered(true);
       setStatusMessage(
         result.message ||
-          `Your note is ready to send. Open the pre-filled email below to reach ${PROFILE.name} directly.`,
+          `Sent directly to ${PROFILE.name}’s inbox${result.referenceId ? ` (${result.referenceId})` : ''}.`,
       );
-    } catch {
-      setMailtoHref(buildMailto(trimmedName, trimmedEmail, category, trimmedMessage));
-      setErrorMessage(
-        'Network unavailable right now. Use the mail draft or copy button below.',
-      );
+      setName('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+      onNotify?.(`Note about ${project.title} sent to Dhruv’s inbox`);
     } finally {
       setIsSubmitting(false);
     }
@@ -290,20 +251,9 @@ export default function ProjectReportNote({
         </div>
 
         {errorMessage && (
-          <div role="alert" className="space-y-1.5">
-            <p className="text-xs font-medium text-red-600 dark:text-red-400">
-              {errorMessage}
-            </p>
-            {mailtoHref && !delivered && !statusMessage && (
-              <a
-                href={mailtoHref}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
-              >
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Open pre-filled email in your mail app</span>
-              </a>
-            )}
-          </div>
+          <p role="alert" className="text-xs font-medium text-red-600 dark:text-red-400">
+            {errorMessage}
+          </p>
         )}
 
         {statusMessage && (
@@ -311,8 +261,8 @@ export default function ProjectReportNote({
             role="status"
             className={
               delivered
-                ? 'rounded-[10px] border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/40 px-3 py-2.5 text-xs font-medium text-emerald-900 dark:text-emerald-200 space-y-1.5'
-                : 'rounded-[10px] border border-orange-200 dark:border-orange-800/70 bg-orange-50/90 dark:bg-orange-950/35 px-3 py-2.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 space-y-2'
+                ? 'rounded-[10px] border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/40 px-3 py-2.5 text-xs font-medium text-emerald-900 dark:text-emerald-200'
+                : 'rounded-[10px] border border-orange-200 dark:border-orange-800/70 bg-orange-50/90 dark:bg-orange-950/35 px-3 py-2.5 text-xs font-medium text-zinc-900 dark:text-zinc-100'
             }
           >
             <div className="flex items-start gap-2">
@@ -324,15 +274,6 @@ export default function ProjectReportNote({
               ) : null}
               <p className="leading-relaxed">{statusMessage}</p>
             </div>
-            {mailtoHref && !delivered && (
-              <a
-                href={mailtoHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#C23D00] dark:text-[#FF8547] hover:underline"
-              >
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Open pre-filled email in your mail app</span>
-              </a>
-            )}
           </div>
         )}
 

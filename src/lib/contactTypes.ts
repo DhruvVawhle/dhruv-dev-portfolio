@@ -28,7 +28,7 @@ export interface NoteSubmissionPayload {
 export interface NoteSubmissionResponse {
   ok: boolean;
   delivered?: boolean;
-  deliveryMode?: 'smtp' | 'fallback';
+  deliveryMode?: 'smtp' | 'relay' | 'client-relay';
   referenceId?: string;
   receivedAt?: string;
   message?: string;
