@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { getMimeTypeForSrc, type PortfolioPhoto } from '../data/photosData';
 import { cn } from '../lib/utils';
+import { Skeleton, type SkeletonTone } from './ui/skeleton';
 
 interface UniversalPhotoProps {
   photo: PortfolioPhoto;
@@ -10,13 +11,14 @@ interface UniversalPhotoProps {
   fit?: 'cover' | 'contain';
   priority?: boolean;
   sizes?: string;
+  skeletonTone?: SkeletonTone;
 }
 
 /**
  * Multi-codec progressive photo renderer.
  * Serves AVIF -> WebP -> JPEG/PNG/GIF/SVG fallback natively via <picture>
  * (including pre-transcoded HEIC/HEIF photos for Chrome, Firefox, Edge, and Safari)
- * with zero-CLS dimensions, instant SSR/LCP visibility, and resilient fallback UI.
+ * with zero-CLS dimensions, instant SSR/LCP visibility, surface-matched shimmer, and resilient fallback UI.
  */
 export default function UniversalPhoto({
   photo,
@@ -25,6 +27,7 @@ export default function UniversalPhoto({
   fit = 'cover',
   priority = false,
   sizes,
+  skeletonTone = 'default',
 }: UniversalPhotoProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -66,10 +69,22 @@ export default function UniversalPhoto({
   return (
     <div
       className={cn(
-        'relative w-full h-full overflow-hidden bg-zinc-200/60 dark:bg-zinc-800/60',
+        'relative w-full h-full overflow-hidden',
+        skeletonTone === 'hero'
+          ? 'bg-zinc-950/15'
+          : skeletonTone === 'editorial'
+            ? 'bg-[#E4E2DA]/70 dark:bg-[#1A1A22]'
+            : 'bg-zinc-200/60 dark:bg-zinc-800/60',
         className,
       )}
     >
+      {!loaded && (
+        <Skeleton
+          tone={skeletonTone}
+          className="absolute inset-0 z-0 rounded-none"
+        />
+      )}
+
       <picture className="block w-full h-full">
         {photo.sources.avif && (
           <source srcSet={photo.sources.avif} type={avifMime} sizes={sizes} />
@@ -97,6 +112,9 @@ export default function UniversalPhoto({
           }
           className={cn(
             'relative z-[1] w-full h-full',
+            !priority &&
+              'transition-opacity duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            !priority && !loaded && 'opacity-0',
             fit === 'cover' ? 'object-cover' : 'object-contain',
             imgClassName,
           )}

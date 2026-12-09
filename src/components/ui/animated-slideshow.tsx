@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { HTMLMotionProps, MotionConfig, motion } from 'motion/react';
 import { cn } from '../../lib/utils';
+import { Skeleton } from './skeleton';
 
 interface TextStaggerHoverProps {
   text: string;
@@ -181,32 +182,78 @@ HoverSliderImageWrap.displayName = 'HoverSliderImageWrap';
 export const HoverSliderImage = React.forwardRef<
   HTMLImageElement,
   HTMLMotionProps<'img'> & HoverSliderImageProps
->(({ index, imageUrl, avifSrc, webpSrc, className, src, ...props }, ref) => {
-  const { activeSlide } = useHoverSliderContext();
-  const imgElement = (
-    <motion.img
-      src={src ?? imageUrl}
-      referrerPolicy="no-referrer"
-      className={cn('inline-block align-middle', className)}
-      transition={{ ease: [0.33, 1, 0.68, 1], duration: 0.75 }}
-      variants={clipPathVariants}
-      initial={index === 0 ? 'visible' : 'hidden'}
-      animate={activeSlide === index ? 'visible' : 'hidden'}
-      ref={ref}
-      {...props}
-    />
-  );
+>(
+  (
+    { index, imageUrl, avifSrc, webpSrc, className, src, onLoad, ...props },
+    ref,
+  ) => {
+    const { activeSlide } = useHoverSliderContext();
+    const localRef = React.useRef<HTMLImageElement | null>(null);
+    const [loaded, setLoaded] = React.useState(false);
 
-  if (avifSrc || webpSrc) {
-    return (
-      <picture className="block size-full">
-        {avifSrc ? <source srcSet={avifSrc} type="image/avif" /> : null}
-        {webpSrc ? <source srcSet={webpSrc} type="image/webp" /> : null}
-        {imgElement}
-      </picture>
+    const resolvedSrc = src ?? imageUrl;
+
+    React.useEffect(() => {
+      const img = localRef.current;
+      if (img && img.complete && img.naturalWidth > 0) {
+        setLoaded(true);
+      } else {
+        setLoaded(false);
+      }
+    }, [resolvedSrc]);
+
+    const setRefs = React.useCallback(
+      (node: HTMLImageElement | null) => {
+        localRef.current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      },
+      [ref],
     );
-  }
 
-  return imgElement;
-});
+    const isActive = activeSlide === index;
+
+    const imgElement = (
+      <motion.img
+        src={resolvedSrc}
+        referrerPolicy="no-referrer"
+        onLoad={(e) => {
+          setLoaded(true);
+          onLoad?.(e);
+        }}
+        className={cn(
+          'relative z-[1] inline-block align-middle transition-opacity duration-200 ease-out',
+          !loaded && 'opacity-0',
+          className,
+        )}
+        transition={{ ease: [0.33, 1, 0.68, 1], duration: 0.75 }}
+        variants={clipPathVariants}
+        initial={index === 0 ? 'visible' : 'hidden'}
+        animate={isActive ? 'visible' : 'hidden'}
+        ref={setRefs}
+        {...props}
+      />
+    );
+
+    return (
+      <div className="size-full">
+        {isActive && !loaded && (
+          <Skeleton className="absolute inset-0 z-0 rounded-none" />
+        )}
+        {avifSrc || webpSrc ? (
+          <picture className="block size-full">
+            {avifSrc ? <source srcSet={avifSrc} type="image/avif" /> : null}
+            {webpSrc ? <source srcSet={webpSrc} type="image/webp" /> : null}
+            {imgElement}
+          </picture>
+        ) : (
+          imgElement
+        )}
+      </div>
+    );
+  },
+);
 HoverSliderImage.displayName = 'HoverSliderImage';

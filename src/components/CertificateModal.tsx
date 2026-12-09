@@ -9,6 +9,7 @@ import {
 } from '../data/certificatesData';
 import { KineticArrow } from './ui/animated-icons';
 import { ZoomButtonGroup } from './ui/button-group';
+import { Skeleton } from './ui/skeleton';
 
 interface CertificateModalProps {
   certificate: CertificateRecord | null;
@@ -550,10 +551,7 @@ function ImageCodecViewer({
         className={`w-full h-full overflow-hidden flex items-center justify-center select-none touch-none [-webkit-tap-highlight-color:transparent] ${cursorClass}`}
       >
         {!loaded && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-3 sm:inset-4 rounded-[10px] bg-zinc-200/80 dark:bg-zinc-800/80 animate-pulse"
-          />
+          <Skeleton className="absolute inset-3 sm:inset-4 rounded-[10px]" />
         )}
 
         <div

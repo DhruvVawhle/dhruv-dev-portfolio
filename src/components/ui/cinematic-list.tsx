@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils';
 import { getProjectImageSources } from '../../data/photosData';
 import { GitHubLogo } from '../BrandMarkIcons';
 import { MaskedLine } from './text-reveal';
+import { Skeleton } from './skeleton';
 
 export interface CinematicItemProps {
   id: string;
@@ -35,6 +36,18 @@ function CinematicListItem({
   onToggleExpand,
   onOpenDetail,
 }: CinematicListItemProps) {
+  const imgRef = React.useRef<HTMLImageElement>(null);
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+
+  React.useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setImageLoaded(true);
+    } else {
+      setImageLoaded(false);
+    }
+  }, [item.src]);
+
   const revealDelay = Math.min(index * 0.05, 0.2);
   const handleCardClick = () => {
     if (!isExpanded) {
@@ -70,6 +83,9 @@ function CinematicListItem({
           isExpanded ? 'opacity-100' : 'opacity-0',
         )}
       >
+        {isExpanded && item.src && !imageLoaded && (
+          <Skeleton tone="dark" className="absolute inset-0 z-0 rounded-none" />
+        )}
         {(() => {
           const sources = getProjectImageSources(item.src);
           if (!sources) return null;
@@ -78,13 +94,16 @@ function CinematicListItem({
               {sources.avif ? <source srcSet={sources.avif} type="image/avif" /> : null}
               {sources.webp ? <source srcSet={sources.webp} type="image/webp" /> : null}
               <img
+                ref={imgRef}
                 src={sources.fallback}
                 alt={item.alt}
                 loading={isExpanded ? 'eager' : 'lazy'}
                 decoding="async"
+                onLoad={() => setImageLoaded(true)}
                 className={cn(
-                  'h-full w-full object-cover object-top transition-transform duration-1000 ease-out',
+                  'relative z-[1] h-full w-full object-cover object-top transition-[transform,opacity] duration-1000 ease-out',
                   isExpanded ? 'scale-100' : 'scale-110',
+                  !imageLoaded && 'opacity-0',
                 )}
               />
             </picture>
@@ -102,7 +121,7 @@ function CinematicListItem({
         )}
 
         {/* Cinematic Gradient Overlay for crisp text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/52 to-black/20" />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/92 via-black/52 to-black/20" />
       </div>
 
       {/* Content Layer */}

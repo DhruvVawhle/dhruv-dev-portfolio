@@ -15,12 +15,38 @@ import SmoothScrollProvider from './components/ui/lenis-scroll';
 import FlowArt, { FlowSection } from './components/ui/story-scroll';
 import { ProjectItem } from './data/portfolioData';
 import { getCertificateById } from './data/certificatesData';
+import {
+  CapabilitiesSectionSkeleton,
+  ContactSectionSkeleton,
+  CredentialsSectionSkeleton,
+  ProjectsSectionSkeleton,
+  TrackRecordSectionSkeleton,
+} from './components/SectionSkeletons';
 
-const ProjectsSection = dynamic(() => import('./components/ProjectsSection'));
-const CapabilitiesSection = dynamic(() => import('./components/CapabilitiesSection'));
-const TrackRecordSection = dynamic(() => import('./components/TrackRecordSection'));
-const CredentialsSection = dynamic(() => import('./components/CredentialsSection'));
-const ContactSection = dynamic(() => import('./components/ContactSection'));
+const ProjectsSection = dynamic(() => import('./components/ProjectsSection'), {
+  loading: () => <ProjectsSectionSkeleton />,
+});
+const CapabilitiesSection = dynamic(
+  () => import('./components/CapabilitiesSection'),
+  {
+    loading: () => <CapabilitiesSectionSkeleton />,
+  },
+);
+const TrackRecordSection = dynamic(
+  () => import('./components/TrackRecordSection'),
+  {
+    loading: () => <TrackRecordSectionSkeleton />,
+  },
+);
+const CredentialsSection = dynamic(
+  () => import('./components/CredentialsSection'),
+  {
+    loading: () => <CredentialsSectionSkeleton />,
+  },
+);
+const ContactSection = dynamic(() => import('./components/ContactSection'), {
+  loading: () => <ContactSectionSkeleton />,
+});
 const ProjectDrawer = dynamic(() => import('./components/ProjectDrawer'), {
   ssr: false,
 });

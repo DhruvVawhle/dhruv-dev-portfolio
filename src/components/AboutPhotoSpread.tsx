@@ -33,6 +33,7 @@ function PhotoTile({
       <UniversalPhoto
         photo={photo}
         priority={priority}
+        skeletonTone="editorial"
         sizes={sizes}
         imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
       />
@@ -101,6 +102,7 @@ function MobilePhotoAccordion({
             >
               <UniversalPhoto
                 photo={photo}
+                skeletonTone="editorial"
                 sizes="100vw"
                 imgClassName={`transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isExpanded ? 'scale-100' : 'scale-[1.05]'

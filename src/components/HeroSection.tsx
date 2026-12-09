@@ -597,6 +597,7 @@ export default function HeroSection({
                   <UniversalPhoto
                     photo={HERO_PHOTO}
                     priority
+                    skeletonTone="hero"
                     sizes="(min-width: 1024px) 390px, (min-width: 640px) 340px, 300px"
                     imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
