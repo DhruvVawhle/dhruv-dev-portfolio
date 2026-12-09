@@ -344,7 +344,7 @@ export default function HeroSection({
             {/* Personal Greeting Line with Glossy 3D Yellow Emoji Waving Hand */}
             <motion.div
               {...lineMotion(0.01)}
-              className="mb-3.5 sm:mb-4 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-1.5 sm:gap-x-2 text-[clamp(1.05rem,2.1vw,1.4rem)] font-display font-semibold tracking-[-0.02em] leading-snug text-zinc-950"
+              className="mb-3.5 sm:mb-4 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-1.5 sm:gap-x-2 text-[clamp(1.05rem,2.1vw,1.4rem)] md:text-[clamp(1.3rem,2.7vw,1.8rem)] font-display font-semibold tracking-[-0.02em] md:tracking-[-0.025em] leading-snug text-zinc-950"
             >
               <span>Hi</span>
               <span
@@ -432,7 +432,7 @@ export default function HeroSection({
                       loading="eager"
                       draggable={false}
                       referrerPolicy="no-referrer"
-                      className="w-[1.52em] h-[1.52em] object-contain"
+                      className="w-[1.52em] h-[1.52em] md:w-[1.35em] md:h-[1.35em] object-contain"
                     />
                   </picture>
                 </motion.span>
@@ -478,7 +478,12 @@ export default function HeroSection({
                   />
                 </motion.svg>
               </span>
-              <span>I’m Dhruv Vawhle</span>
+              <span>
+                I’m{' '}
+                <strong className="font-bold md:font-semibold text-zinc-950">
+                  Dhruv Vawhle
+                </strong>
+              </span>
             </motion.div>
 
             <h1 className="font-display text-[clamp(1.7rem,4.05vw,3.3rem)] font-semibold tracking-[-0.03em] leading-[1.16] text-zinc-950">
@@ -531,7 +536,8 @@ export default function HeroSection({
               immediate
               delay={0.34}
               duration={0.78}
-              className="mt-5 sm:mt-6 text-sm sm:text-[15px] leading-[1.6] text-zinc-950/80 max-w-lg mx-auto lg:mx-0"
+              className="mt-4 sm:mt-5 w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[460px] mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-[13px] leading-[1.6] font-normal text-zinc-950/75"
+              innerClassName="text-balance lg:text-pretty"
             >
               Govt. of India software copyright holder (SW-2026024057) with 6
               shipped systems, 3 internships, and SIH 2025 finalist recognition.
