@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useState, useEffect, useMemo } from 'react';
+import { Github, Linkedin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { DVMonogram } from './BrandMarkIcons';
-import { MenuMorphIcon } from './ui/animated-icons';
+import { CurvedMenu, type CurvedNavItem } from './ui/curved-menu';
 import { ThemeToggleSwitch } from './ui/theme-toggle-switch';
 import { triggerFocusContactForm } from '../lib/sendPortfolioNote';
 
@@ -43,6 +43,76 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
     };
   }, [mobileOpen]);
 
+  const mobileNavItems: CurvedNavItem[] = useMemo(
+    () =>
+      NAV_LINKS.map((link) => ({
+        heading: link.label,
+        href: link.href,
+        onClick:
+          link.href === '#contact'
+            ? (e) => {
+                e.preventDefault();
+                triggerFocusContactForm();
+              }
+            : undefined,
+      })),
+    [],
+  );
+
+  const mobileMenuFooter = (
+    <div className="px-8 sm:px-14 pt-4 pb-6 space-y-4">
+      <div className="flex items-center justify-between gap-4 py-3 border-y border-zinc-950/15 dark:border-zinc-50/15">
+        <div className="flex flex-col">
+          <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-snug">
+            Appearance
+          </span>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            {theme === 'dark' ? 'Dark mode' : 'Light mode'}
+          </span>
+        </div>
+
+        <ThemeToggleSwitch
+          theme={theme}
+          onToggle={onToggleTheme}
+          variant="surface"
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <a
+          href={PROFILE.links.liveResume}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setMobileOpen(false)}
+          className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 text-sm font-medium rounded-full bg-zinc-950 text-white hover:bg-blue-700 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-blue-500 dark:hover:text-white transition-colors whitespace-nowrap"
+        >
+          Resume
+        </a>
+
+        <div className="flex items-center gap-3 text-zinc-800 dark:text-zinc-200">
+          <a
+            href={PROFILE.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            <Linkedin className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href={PROFILE.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+          >
+            <Github className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-[#09090B]/90 backdrop-blur-md">
@@ -57,7 +127,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <DVMonogram className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-200 ease-out group-hover:scale-105" />
           </a>
 
-          {/* Zone 2: Clean Single-Line Nav Links */}
+          {/* Zone 2: Clean Single-Line Nav Links (Desktop only) */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-400"
@@ -81,7 +151,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action (+ Mobile Menu Button on small screens) */}
+          {/* Zone 3: Desktop Primary Action (+ spacer reserving slot for mobile CurvedMenu button) */}
           <div className="flex items-center gap-3 shrink-0">
             <a
               href={PROFILE.links.liveResume}
@@ -92,99 +162,19 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
               Resume
             </a>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-overlay"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-blue-600"
-            >
-              <MenuMorphIcon open={mobileOpen} />
-            </button>
+            <div aria-hidden="true" className="md:hidden w-11 h-11 shrink-0" />
           </div>
         </div>
       </header>
 
-      {/* Accessible Floating Mobile Menu Overlay (sits above Hero/page without shifting layout) */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav-overlay"
-            data-lenis-prevent
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40"
-          >
-            {/* Dimmed backdrop keeping the Hero/page in place behind the menu */}
-            <div
-              aria-hidden="true"
-              onClick={() => setMobileOpen(false)}
-              className="absolute inset-0 bg-zinc-950/35 dark:bg-black/60 backdrop-blur-[2px]"
-            />
-
-            {/* Elevated menu panel floating on top of the page */}
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-5 py-5 space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
-            >
-              <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => {
-                      setMobileOpen(false);
-                      if (link.href === '#contact') {
-                        e.preventDefault();
-                        triggerFocusContactForm();
-                      }
-                    }}
-                    className="py-3 text-base font-medium text-zinc-800 dark:text-zinc-200 hover:text-blue-600 dark:hover:text-blue-400 border-b border-zinc-100 dark:border-zinc-800/80 last:border-b-0 transition-colors [-webkit-tap-highlight-color:transparent]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-
-              {/* Dedicated Appearance Row with Spring-Sliding Theme Switch */}
-              <div className="flex items-center justify-between gap-4 min-h-[48px] py-3 border-y border-zinc-100 dark:border-zinc-800/80">
-                <div className="flex flex-col">
-                  <span className="text-base font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
-                    Appearance
-                  </span>
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                    {theme === 'dark' ? 'Dark mode' : 'Light mode'}
-                  </span>
-                </div>
-
-                <ThemeToggleSwitch
-                  theme={theme}
-                  onToggle={onToggleTheme}
-                  variant="surface"
-                />
-              </div>
-
-              <div className="pt-1">
-                <a
-                  href={PROFILE.links.liveResume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-full bg-zinc-950 text-white hover:bg-blue-700 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-blue-500 dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  Resume
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile-only Curved Menu Header & Elastic SVG Drawer (never rendered on desktop) */}
+      <CurvedMenu
+        className="md:hidden"
+        open={mobileOpen}
+        onOpenChange={setMobileOpen}
+        navItems={mobileNavItems}
+        footer={mobileMenuFooter}
+      />
     </>
   );
 }

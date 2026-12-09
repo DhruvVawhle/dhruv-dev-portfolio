@@ -637,7 +637,7 @@ export const PROJECTS: ProjectItem[] = [
       'Cinema streaming and review-analysis app combining VidSrc/Vidora playback, TMDB search, a Letterboxd-style diary, Groq NLP, three sentiment classifiers (89.78% accuracy, 0.9634 ROC-AUC), LIME token attribution, and 69 automated tests.',
     category: 'NLP & Cinema',
     filterCategory: 'NLP & AI',
-    duration: 'Sep 2026 – Dec 2026',
+    duration: 'Jan 2026 – Dec 2026',
     status: 'Live',
     featured: true,
     image: '/assets/aistudio/image_44d65733.png',
