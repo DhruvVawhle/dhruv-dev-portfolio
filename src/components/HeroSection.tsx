@@ -7,7 +7,7 @@ import TechBrandIcon from './TechBrandIcon';
 import UniversalPhoto from './UniversalPhoto';
 import { GitHubLogo, LinkedInLogo, MailLogo } from './BrandMarkIcons';
 import { KineticArrow } from './ui/animated-icons';
-import { MaskedLine, TextReveal } from './ui/text-reveal';
+import { MaskedLine } from './ui/text-reveal';
 import { ThemeToggleSwitch } from './ui/theme-toggle-switch';
 import { triggerFocusContactForm } from '../lib/sendPortfolioNote';
 
@@ -346,140 +346,148 @@ export default function HeroSection({
               {...lineMotion(0.01)}
               className="mb-3.5 sm:mb-4 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-1.5 sm:gap-x-2 text-[clamp(1.05rem,2.1vw,1.4rem)] font-display font-semibold tracking-[-0.02em] leading-snug text-zinc-950"
             >
-            <span>Hi</span>
-            <span
-              className="relative inline-flex items-center justify-center align-middle px-[0.28em] [perspective:440px] -mt-1 select-none"
-              aria-hidden="true"
-            >
-              {/* Synchronized Left Curved Motion Arcs */}
-              <motion.svg
-                viewBox="0 0 18 24"
-                fill="none"
-                initial={{ opacity: 0.18, x: 0.8, scale: 0.9 }}
-                animate={
-                  reducedMotion
-                    ? { opacity: 0.42, x: 0, scale: 1 }
-                    : {
-                        opacity: [0.18, 0.22, 0.88, 0.24, 0.76, 0.18],
-                        x: [0.8, 0.6, -1.6, 0.5, -1.2, 0.8],
-                        scale: [0.9, 0.92, 1.05, 0.94, 1.03, 0.9],
-                      }
-                }
-                transition={
-                  reducedMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 1.35,
-                        times: [0, 0.2, 0.42, 0.64, 0.84, 1],
-                        ease: 'easeInOut',
-                        repeat: Infinity,
-                      }
-                }
-                className="pointer-events-none absolute -left-[0.06em] -top-[0.06em] w-[0.58em] h-[0.78em] text-zinc-950/90 will-change-transform"
+              <span>Hi</span>
+              <span
+                className="relative inline-flex items-center justify-center align-middle px-[0.28em] [perspective:440px] -mt-1 select-none"
+                aria-hidden="true"
               >
-                <path
-                  d="M14.2 3.4C9.8 6.4 8.2 11.4 9.6 16.4"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M8.8 6.2C5.7 8.8 4.8 12.6 5.9 16.2"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  opacity="0.72"
-                />
-              </motion.svg>
-
-              {/* Glossy 3D Classic Yellow Emoji Hand — Continuous Tilted Wave & Bounce */}
-              <motion.span
-                initial={{ rotate: 0, rotateY: 0, y: 0, scale: 1 }}
-                animate={
-                  reducedMotion
-                    ? { rotate: 0, rotateY: 0, y: 0, scale: 1 }
-                    : {
-                        rotate: [0, 18, -14, 15, -10, 0],
-                        rotateY: [0, -15, 13, -12, 9, 0],
-                        y: [0, -3.5, 0.5, -3, 0.5, 0],
-                        scale: [1, 1.06, 0.99, 1.05, 0.99, 1],
-                      }
-                }
-                transition={
-                  reducedMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 1.35,
-                        times: [0, 0.2, 0.42, 0.64, 0.84, 1],
-                        ease: 'easeInOut',
-                        repeat: Infinity,
-                      }
-                }
-                style={{ transformOrigin: '66% 86%' }}
-                className="inline-block will-change-transform drop-shadow-[0_6px_12px_rgba(30,10,0,0.32)]"
-              >
-                <picture>
-                  <source srcSet="/assets/emoji-waving-hand-3d.webp" type="image/webp" />
-                  <img
-                    src="/assets/emoji-waving-hand-3d.png"
-                    alt=""
-                    width={42}
-                    height={42}
-                    decoding="async"
-                    loading="eager"
-                    draggable={false}
-                    referrerPolicy="no-referrer"
-                    className="w-[1.52em] h-[1.52em] object-contain"
+                {/* Synchronized Left Curved Motion Arcs */}
+                <motion.svg
+                  viewBox="0 0 18 24"
+                  fill="none"
+                  initial={{ opacity: 0.18, x: 0.8, scale: 0.9 }}
+                  animate={
+                    reducedMotion
+                      ? { opacity: 0.42, x: 0, scale: 1 }
+                      : {
+                          opacity: [0.18, 0.22, 0.88, 0.24, 0.76, 0.18],
+                          x: [0.8, 0.6, -1.6, 0.5, -1.2, 0.8],
+                          scale: [0.9, 0.92, 1.05, 0.94, 1.03, 0.9],
+                        }
+                  }
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 1.35,
+                          times: [0, 0.2, 0.42, 0.64, 0.84, 1],
+                          ease: 'easeInOut',
+                          repeat: Infinity,
+                        }
+                  }
+                  className="pointer-events-none absolute -left-[0.06em] -top-[0.06em] w-[0.58em] h-[0.78em] text-zinc-950/90 will-change-transform"
+                >
+                  <path
+                    d="M14.2 3.4C9.8 6.4 8.2 11.4 9.6 16.4"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
                   />
-                </picture>
-              </motion.span>
+                  <path
+                    d="M8.8 6.2C5.7 8.8 4.8 12.6 5.9 16.2"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    opacity="0.72"
+                  />
+                </motion.svg>
 
-              {/* Synchronized Right Curved Motion Arcs */}
-              <motion.svg
-                viewBox="0 0 18 24"
-                fill="none"
-                initial={{ opacity: 0.18, x: -0.8, scale: 0.9 }}
-                animate={
-                  reducedMotion
-                    ? { opacity: 0.42, x: 0, scale: 1 }
-                    : {
-                        opacity: [0.18, 0.88, 0.22, 0.8, 0.2, 0.18],
-                        x: [-0.8, 1.6, -0.5, 1.3, -0.5, -0.8],
-                        scale: [0.9, 1.05, 0.93, 1.03, 0.92, 0.9],
-                      }
-                }
-                transition={
-                  reducedMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 1.35,
-                        times: [0, 0.2, 0.42, 0.64, 0.84, 1],
-                        ease: 'easeInOut',
-                        repeat: Infinity,
-                      }
-                }
-                className="pointer-events-none absolute -right-[0.06em] -top-[0.02em] w-[0.58em] h-[0.78em] text-zinc-950/90 will-change-transform"
-              >
-                <path
-                  d="M3.8 3.6C8.2 6.6 9.8 11.4 8.4 16.4"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M9.2 6.4C12.3 9 13.2 12.8 12.1 16.2"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  opacity="0.72"
-                />
-              </motion.svg>
-            </span>
-            <span>I’m Dhruv Vawhle</span>
-          </motion.div>
+                {/* Glossy 3D Classic Yellow Emoji Hand — Continuous Tilted Wave & Bounce */}
+                <motion.span
+                  initial={{ rotate: 0, rotateY: 0, y: 0, scale: 1 }}
+                  animate={
+                    reducedMotion
+                      ? { rotate: 0, rotateY: 0, y: 0, scale: 1 }
+                      : {
+                          rotate: [0, 18, -14, 15, -10, 0],
+                          rotateY: [0, -15, 13, -12, 9, 0],
+                          y: [0, -3.5, 0.5, -3, 0.5, 0],
+                          scale: [1, 1.06, 0.99, 1.05, 0.99, 1],
+                        }
+                  }
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 1.35,
+                          times: [0, 0.2, 0.42, 0.64, 0.84, 1],
+                          ease: 'easeInOut',
+                          repeat: Infinity,
+                        }
+                  }
+                  style={{ transformOrigin: '66% 86%' }}
+                  className="inline-block will-change-transform drop-shadow-[0_6px_12px_rgba(30,10,0,0.32)]"
+                >
+                  <picture>
+                    <source
+                      srcSet="/assets/emoji-waving-hand-3d.webp"
+                      type="image/webp"
+                    />
+                    <img
+                      src="/assets/emoji-waving-hand-3d.png"
+                      alt=""
+                      width={42}
+                      height={42}
+                      decoding="async"
+                      loading="eager"
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className="w-[1.52em] h-[1.52em] object-contain"
+                    />
+                  </picture>
+                </motion.span>
+
+                {/* Synchronized Right Curved Motion Arcs */}
+                <motion.svg
+                  viewBox="0 0 18 24"
+                  fill="none"
+                  initial={{ opacity: 0.18, x: -0.8, scale: 0.9 }}
+                  animate={
+                    reducedMotion
+                      ? { opacity: 0.42, x: 0, scale: 1 }
+                      : {
+                          opacity: [0.18, 0.88, 0.22, 0.8, 0.2, 0.18],
+                          x: [-0.8, 1.6, -0.5, 1.3, -0.5, -0.8],
+                          scale: [0.9, 1.05, 0.93, 1.03, 0.92, 0.9],
+                        }
+                  }
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 1.35,
+                          times: [0, 0.2, 0.42, 0.64, 0.84, 1],
+                          ease: 'easeInOut',
+                          repeat: Infinity,
+                        }
+                  }
+                  className="pointer-events-none absolute -right-[0.06em] -top-[0.02em] w-[0.58em] h-[0.78em] text-zinc-950/90 will-change-transform"
+                >
+                  <path
+                    d="M3.8 3.6C8.2 6.6 9.8 11.4 8.4 16.4"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M9.2 6.4C12.3 9 13.2 12.8 12.1 16.2"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    opacity="0.72"
+                  />
+                </motion.svg>
+              </span>
+              <span>I’m Dhruv Vawhle</span>
+            </motion.div>
 
             <h1 className="font-display text-[clamp(1.7rem,4.05vw,3.3rem)] font-semibold tracking-[-0.03em] leading-[1.16] text-zinc-950">
-              <MaskedLine immediate delay={0.08} duration={0.82} innerClassName="whitespace-nowrap">
+              <MaskedLine
+                immediate
+                delay={0.08}
+                duration={0.82}
+                innerClassName="whitespace-nowrap"
+              >
                 Building
                 <MobbinIconSlot
                   items={FULLSTACK_SLOT}
@@ -488,7 +496,12 @@ export default function HeroSection({
                 />
                 full-stack
               </MaskedLine>
-              <MaskedLine immediate delay={0.17} duration={0.82} innerClassName="whitespace-nowrap">
+              <MaskedLine
+                immediate
+                delay={0.17}
+                duration={0.82}
+                innerClassName="whitespace-nowrap"
+              >
                 systems,
                 <MobbinIconSlot
                   items={ML_AI_SLOT}
@@ -497,7 +510,12 @@ export default function HeroSection({
                 />
                 applied ML,
               </MaskedLine>
-              <MaskedLine immediate delay={0.26} duration={0.82} innerClassName="whitespace-nowrap">
+              <MaskedLine
+                immediate
+                delay={0.26}
+                duration={0.82}
+                innerClassName="whitespace-nowrap"
+              >
                 and
                 <MobbinIconSlot
                   items={INFRA_SECURITY_SLOT}
@@ -508,21 +526,25 @@ export default function HeroSection({
               </MaskedLine>
             </h1>
 
-            <TextReveal
+            <MaskedLine
               as="p"
               immediate
               delay={0.34}
-              stagger={0.075}
-              duration={0.76}
+              duration={0.78}
               className="mt-5 sm:mt-6 text-sm sm:text-[15px] leading-[1.6] text-zinc-950/80 max-w-lg mx-auto lg:mx-0"
             >
-              Software engineer in Mumbai working on web apps, machine learning, and AI security.
-            </TextReveal>
+              Govt. of India software copyright holder (SW-2026024057) with 6
+              shipped systems, 3 internships, and SIH 2025 finalist recognition.
+            </MaskedLine>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
-              {...lineMotion(0.4)}
-              className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3"
+            <MaskedLine
+              as="div"
+              immediate
+              delay={0.42}
+              duration={0.74}
+              className="mt-7 sm:mt-8"
+              innerClassName="flex flex-wrap items-center justify-center lg:justify-start gap-3 py-0.5"
             >
               <a
                 href="#work"
@@ -541,12 +563,16 @@ export default function HeroSection({
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>Resume</span>
               </a>
-            </motion.div>
+            </MaskedLine>
 
             {/* Circular Brand & Contact Icon Buttons */}
-            <motion.div
-              {...lineMotion(0.46)}
-              className="mt-6 flex items-center justify-center lg:justify-start gap-2.5"
+            <MaskedLine
+              as="div"
+              immediate
+              delay={0.5}
+              duration={0.72}
+              className="mt-6"
+              innerClassName="flex items-center justify-center lg:justify-start gap-2.5 py-0.5"
             >
               <a
                 href={PROFILE.links.github}
@@ -577,7 +603,7 @@ export default function HeroSection({
               >
                 <MailLogo className="w-[18px] h-[18px]" />
               </a>
-            </motion.div>
+            </MaskedLine>
           </div>
 
           {/* Right Column: Framed Editorial Portrait */}
