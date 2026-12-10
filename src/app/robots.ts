@@ -21,9 +21,11 @@ export default function robots(): MetadataRoute.Robots {
           'PerplexityBot',
           'Applebot-Extended',
         ],
-        allow: ['/', '/llms.txt', '/api/profile'],
+        allow: ['/', '/projects/', '/llms.txt', '/api/profile'],
+        disallow: ['/api/contact'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { getSiteUrl } from '../lib/seo';
+import { PROJECTS } from '../data/portfolioData';
+import { getSiteUrl, SITE_LAST_MODIFIED } from '../lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date();
+  const lastModified = new Date(SITE_LAST_MODIFIED);
 
   return [
     {
@@ -12,17 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1.0,
     },
-    {
-      url: `${siteUrl}/llms.txt`,
+    ...PROJECTS.map((project) => ({
+      url: `${siteUrl}/projects/${project.id}`,
       lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/api/profile`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
   ];
 }

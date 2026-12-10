@@ -80,6 +80,15 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
   }, [locked]);
 
   React.useEffect(() => {
+    const isCrawler =
+      typeof navigator !== 'undefined' &&
+      /bot|crawl|spider|googlebot|bingbot|applebot|duckduckbot|yandex|slurp|baiduspider|oai-searchbot|gptbot|claudebot|perplexitybot/i.test(
+        navigator.userAgent || '',
+      );
+    if (isCrawler) {
+      setReducedMotion(true);
+      return;
+    }
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReducedMotion(mq.matches);
     update();

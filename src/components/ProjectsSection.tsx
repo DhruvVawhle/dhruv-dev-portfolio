@@ -153,6 +153,7 @@ export default function ProjectsSection({
         fallbackVisual: project.image ? undefined : <SwaraVaaniWaveform />,
         liveDemo: project.liveDemo,
         githubUrl: project.githubRepository,
+        href: `/projects/${project.id}`,
       })),
     [filteredProjects],
   );
@@ -297,12 +298,23 @@ export default function ProjectsSection({
                   const indexLabel = String(index + 1).padStart(2, '0');
 
                   return (
-                    <button
+                    <a
                       key={project.id}
-                      type="button"
+                      href={`/projects/${project.id}`}
                       onPointerEnter={() => setActiveSlide(index)}
                       onFocus={() => setActiveSlide(index)}
-                      onClick={() => onSelectProject(project)}
+                      onClick={(e) => {
+                        if (
+                          !e.metaKey &&
+                          !e.ctrlKey &&
+                          !e.shiftKey &&
+                          !e.altKey &&
+                          e.button === 0
+                        ) {
+                          e.preventDefault();
+                          onSelectProject(project);
+                        }
+                      }}
                       className="group w-full text-left py-6 flex items-start justify-between gap-3 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                     >
                       <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
@@ -370,7 +382,7 @@ export default function ProjectsSection({
                           }`}
                         />
                       </div>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -445,16 +457,27 @@ export default function ProjectsSection({
                   </p>
 
                   <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(currentProject)}
+                    <a
+                      href={`/projects/${currentProject.id}`}
+                      onClick={(e) => {
+                        if (
+                          !e.metaKey &&
+                          !e.ctrlKey &&
+                          !e.shiftKey &&
+                          !e.altKey &&
+                          e.button === 0
+                        ) {
+                          e.preventDefault();
+                          onSelectProject(currentProject);
+                        }
+                      }}
                       className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 dark:text-zinc-50 hover:text-blue-700 dark:hover:text-blue-400 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm"
                     >
                       <span className="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-4 group-hover:decoration-current transition-colors">
                         View the project
                       </span>
                       <KineticArrow direction="right" size={15} />
-                    </button>
+                    </a>
 
                     <div className="flex items-center gap-2">
                       {currentProject.liveDemo && (

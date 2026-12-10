@@ -115,7 +115,13 @@ export function CardDeal({
     const footfade = pane.querySelector<HTMLElement>("[data-footfade]");
     const intro = pane.querySelector<HTMLElement>("[data-intro]");
 
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCrawler =
+      typeof navigator !== "undefined" &&
+      /bot|crawl|spider|googlebot|bingbot|applebot|duckduckbot|yandex|slurp|baiduspider|oai-searchbot|gptbot|claudebot|perplexitybot/i.test(
+        navigator.userAgent || "",
+      );
+    const reduced =
+      isCrawler || matchMedia("(prefers-reduced-motion: reduce)").matches;
     const n = cardEls.length;
     let raf = 0;
     let then = performance.now();
@@ -467,8 +473,6 @@ export function CardDeal({
               className="absolute top-0 left-0 overflow-hidden will-change-transform [backface-visibility:hidden] shadow-[0_24px_60px_rgba(2,6,28,0.42)]"
               style={{
                 borderRadius: "var(--radius)",
-                opacity: 0,
-                visibility: "hidden",
               }}
             >
               {/* Single editorial card face */}

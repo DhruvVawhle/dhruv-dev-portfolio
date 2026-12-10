@@ -13,11 +13,24 @@ const EASE_EDITORIAL = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
+const CRAWLER_UA_RE =
+  /bot|crawl|spider|googlebot|bingbot|applebot|duckduckbot|yandex|slurp|baiduspider|oai-searchbot|gptbot|claudebot|perplexitybot/i;
+
+function isSearchCrawler(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return CRAWLER_UA_RE.test(navigator.userAgent || '');
+}
+
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
+    if (typeof window === 'undefined') return;
+    if (isSearchCrawler()) {
+      setReduced(true);
+      return;
+    }
+    if (!window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
     const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
@@ -442,6 +455,7 @@ export function MaskedLine({
   rootMargin = '0px 0px -4% 0px',
 }: MaskedLineProps) {
   const ref = useRef<HTMLElement | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const isRevealed = useRevealTrigger(ref, {
     immediate,
@@ -455,25 +469,30 @@ export function MaskedLine({
     delay + duration
   );
 
+  useIsomorphicLayoutEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const Tag = as;
+  const applyMaskAnimation = isMounted && !reducedMotion;
 
   return (
     <Tag
       ref={ref as never}
       className={cn(
         'block pb-[0.14em] -mb-[0.14em] pt-[0.04em] -mt-[0.04em]',
-        isSettled ? 'overflow-visible' : 'overflow-hidden',
+        !applyMaskAnimation || isSettled ? 'overflow-visible' : 'overflow-hidden',
         className
       )}
     >
       <span
         className={cn(
           'block',
-          !isSettled && !reducedMotion && 'will-change-transform',
+          applyMaskAnimation && !isSettled && 'will-change-transform',
           innerClassName
         )}
         style={
-          reducedMotion
+          !applyMaskAnimation
             ? undefined
             : {
                 transform: isRevealed

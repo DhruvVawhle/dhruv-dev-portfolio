@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import {
-  EXPERIENCES,
-  HACKATHONS,
   PROFILE,
   PROJECTS,
+  type ProjectItem,
 } from '../data/portfolioData';
 import { CERTIFICATES } from '../data/certificatesData';
+
+export const SITE_LAST_MODIFIED = '2026-12-10T00:00:00.000Z';
 
 export function getSiteUrl(): string {
   const vercelHost =
@@ -23,6 +24,7 @@ export const SITE_DESCRIPTION =
 
 export function buildRootMetadata(): Metadata {
   const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/`;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -32,7 +34,7 @@ export function buildRootMetadata(): Metadata {
     },
     description: SITE_DESCRIPTION,
     applicationName: 'Dhruv Vawhle Portfolio',
-    authors: [{ name: PROFILE.name, url: siteUrl }],
+    authors: [{ name: PROFILE.name, url: canonicalUrl }],
     creator: PROFILE.name,
     publisher: PROFILE.name,
     keywords: [
@@ -48,10 +50,7 @@ export function buildRootMetadata(): Metadata {
       'Applied Machine Learning',
     ],
     alternates: {
-      canonical: '/',
-      types: {
-        'text/plain': [{ url: '/llms.txt', title: 'LLM Profile' }],
-      },
+      canonical: canonicalUrl,
     },
     icons: {
       icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
@@ -61,7 +60,7 @@ export function buildRootMetadata(): Metadata {
     openGraph: {
       type: 'website',
       locale: 'en_IN',
-      url: siteUrl,
+      url: canonicalUrl,
       siteName: 'Dhruv Vawhle — Software Engineer Portfolio',
       title: SITE_TITLE,
       description: SITE_DESCRIPTION,
@@ -97,7 +96,8 @@ export function buildRootMetadata(): Metadata {
         'max-snippet': -1,
       },
     },
-    ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ...(process.env.GOOGLE_SITE_VERIFICATION ||
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? {
           verification: {
             google:
@@ -110,15 +110,105 @@ export function buildRootMetadata(): Metadata {
   };
 }
 
+export function buildProjectMetadata(project: ProjectItem): Metadata {
+  const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/projects/${project.id}`;
+  const description = `${project.shortSummary} Built by ${PROFILE.name} with ${project.technologies.slice(0, 4).join(', ')}.`;
+  const ogImage =
+    project.image || '/assets/images/hero_editorial_workspace_1796328699580.jpg';
+
+  return {
+    title: `${project.title} — ${project.subtitle}`,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: 'article',
+      locale: 'en_IN',
+      url: canonicalUrl,
+      siteName: 'Dhruv Vawhle — Software Engineer Portfolio',
+      title: `${project.title} — ${project.subtitle} | Dhruv Vawhle`,
+      description,
+      images: [
+        {
+          url: ogImage,
+          alt: project.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} — ${project.subtitle}`,
+      description,
+      images: [{ url: ogImage, alt: project.imageAlt }],
+    },
+  };
+}
+
+export function buildProjectStructuredData(project: ProjectItem) {
+  const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/projects/${project.id}`;
+  const personId = `${siteUrl}/#person`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${siteUrl}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Work',
+            item: `${siteUrl}/#work`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: project.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${canonicalUrl}#software`,
+        name: project.title,
+        alternateName: project.subtitle,
+        description: project.description,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        codeRepository: project.githubRepository,
+        ...(project.liveDemo ? { sameAs: project.liveDemo } : {}),
+        ...(project.image ? { image: `${siteUrl}${project.image}` } : {}),
+        programmingLanguage: project.technologies,
+        applicationCategory: project.category,
+        dateModified: SITE_LAST_MODIFIED,
+        author: {
+          '@type': 'Person',
+          '@id': personId,
+          name: PROFILE.name,
+          url: `${siteUrl}/`,
+        },
+      },
+    ],
+  };
+}
+
 /**
- * Unified Schema.org JSON-LD Knowledge Graph for SEO, GEO, and AEO:
- * - Person (entity authority, Mumbai geo-location, skills, credentials, sameAs)
- * - WebSite & ProfilePage (linked to mainEntity)
- * - ItemList of SoftwareSourceCode / CreativeWork (all 6 projects)
- * - FAQPage (concise direct answers optimized for Answer & Generative Engines)
+ * Schema.org JSON-LD Knowledge Graph strictly aligned with visible page content:
+ * - WebSite, ProfilePage, Person, and ItemList of SoftwareSourceCode case studies.
  */
 export function buildStructuredDataGraph() {
   const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/`;
 
   const personId = `${siteUrl}/#person`;
   const websiteId = `${siteUrl}/#website`;
@@ -130,7 +220,7 @@ export function buildStructuredDataGraph() {
       {
         '@type': 'WebSite',
         '@id': websiteId,
-        url: siteUrl,
+        url: canonicalUrl,
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
         inLanguage: 'en-IN',
@@ -139,9 +229,11 @@ export function buildStructuredDataGraph() {
       {
         '@type': 'ProfilePage',
         '@id': profilePageId,
-        url: siteUrl,
+        url: canonicalUrl,
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
+        dateCreated: '2025-11-01T00:00:00.000Z',
+        dateModified: SITE_LAST_MODIFIED,
         isPartOf: { '@id': websiteId },
         mainEntity: { '@id': personId },
         about: { '@id': personId },
@@ -151,7 +243,7 @@ export function buildStructuredDataGraph() {
         '@type': 'Person',
         '@id': personId,
         name: PROFILE.name,
-        url: siteUrl,
+        url: canonicalUrl,
         image: `${siteUrl}/assets/photos/dhruv-portrait.jpg`,
         email: `mailto:${PROFILE.email}`,
         jobTitle: 'Full-Stack Web Developer & AI/ML Engineer',
@@ -209,56 +301,19 @@ export function buildStructuredDataGraph() {
         itemListElement: PROJECTS.map((project, index) => ({
           '@type': 'ListItem',
           position: index + 1,
+          url: `${siteUrl}/projects/${project.id}`,
           item: {
             '@type': 'SoftwareSourceCode',
             name: project.title,
             alternateName: project.subtitle,
             description: project.shortSummary,
+            url: `${siteUrl}/projects/${project.id}`,
             codeRepository: project.githubRepository,
-            ...(project.liveDemo ? { url: project.liveDemo } : {}),
             programmingLanguage: project.technologies.slice(0, 6),
             author: { '@id': personId },
             applicationCategory: project.category,
           },
         })),
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${siteUrl}/#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Who is Dhruv Vawhle and what does he specialize in?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Dhruv Vawhle is a Full-Stack Web Developer and AI/ML Engineer based in Mumbai, India. He builds production web applications with React, Next.js, TypeScript, Node.js, and Python alongside applied machine learning models and LLM security systems.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What are Dhruv Vawhle’s flagship engineering projects?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Dhruv has built ${PROJECTS.length} featured projects including PromptShield (an OWASP LLM Top 10 prompt injection firewall), KrishiSaathi (a government-copyrighted AI agriculture platform with ARIMA mandi price forecasting), CampusAI (a smart campus kiosk and multi-agent RAG assistant), Brain Tumor Detection with Grad-CAM explainability, CineVault, and MedTalk.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What internship and hackathon experience does Dhruv Vawhle have?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Dhruv completed ${EXPERIENCES.length} internships at PRAM Educate (Mobile QA Testing), Compozent (React & Node.js Web Development), and CodSoft (Web Development), and competed in ${HACKATHONS.length} hackathons including placing Top 15–20 at TCET Analytrix’26 Datathon, leading a 6-member Smart India Hackathon 2025 team for MediMitra, and building an AI agent at Technium SLRTCE.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is Dhruv Vawhle available for software engineering roles or collaborations?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. Dhruv Vawhle is available for software engineering roles, full-stack development, and applied AI collaborations in Mumbai or remote, and can be reached at ${PROFILE.email}.`,
-            },
-          },
-        ],
       },
     ],
   };

@@ -19,6 +19,7 @@ export interface CinematicItemProps {
   fallbackVisual?: React.ReactNode;
   liveDemo?: string | null;
   githubUrl?: string;
+  href?: string;
 }
 
 interface CinematicListItemProps {
@@ -202,15 +203,38 @@ function CinematicListItem({
           )}
 
           <div className="mt-3.5 pl-[3.125rem] flex items-center justify-between gap-3">
-            <button
-              type="button"
-              tabIndex={isExpanded ? 0 : -1}
-              onClick={onOpenDetail}
-              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.32)] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <span>View the project</span>
-              <MoveRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+            {item.href ? (
+              <a
+                href={item.href}
+                tabIndex={isExpanded ? 0 : -1}
+                onClick={(e) => {
+                  if (
+                    !e.metaKey &&
+                    !e.ctrlKey &&
+                    !e.shiftKey &&
+                    !e.altKey &&
+                    e.button === 0
+                  ) {
+                    e.preventDefault();
+                    onOpenDetail();
+                  }
+                }}
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.32)] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>View the project</span>
+                <MoveRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                tabIndex={isExpanded ? 0 : -1}
+                onClick={onOpenDetail}
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.32)] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>View the project</span>
+                <MoveRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
 
             <div className="flex items-center gap-2">
               {item.liveDemo && (

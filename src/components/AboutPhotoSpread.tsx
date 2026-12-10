@@ -19,15 +19,7 @@ function PhotoTile({
   sizes,
 }: PhotoTileProps) {
   return (
-    <motion.figure
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.65,
-        delay: index * 0.08,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <figure
       className={`group relative block w-full ${aspectClass} rounded-2xl overflow-hidden border border-zinc-950/10 dark:border-white/10 bg-zinc-200/70 dark:bg-zinc-900`}
     >
       <UniversalPhoto
@@ -37,7 +29,7 @@ function PhotoTile({
         sizes={sizes}
         imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
       />
-    </motion.figure>
+    </figure>
   );
 }
 
@@ -57,11 +49,7 @@ function MobilePhotoAccordion({
   };
 
   return (
-    <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
+    <div
       className="sm:hidden flex flex-col isolate"
       role="region"
       aria-label="Personal photo card accordion"
@@ -126,7 +114,7 @@ function MobilePhotoAccordion({
           </motion.div>
         );
       })}
-    </motion.div>
+    </div>
   );
 }
 
