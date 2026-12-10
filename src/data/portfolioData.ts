@@ -851,7 +851,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Technical & Functional Testing Intern',
     employmentType: 'Internship',
     duration: 'Aug 2026 – Oct 2026',
-    location: 'Itanagar, India',
+    location: 'Tanuku, Andhra Pradesh, India',
     technologies: [
       'Technical Testing',
       'Functional Testing',
