@@ -20,40 +20,56 @@ interface LogoSlotItem {
   id: string;
   label: string;
   techName: string;
+  logoUrl?: string;
   tileBg: string;
-  iconScale?: string;
+  fullBleed?: boolean;
 }
+
+const TECH_ICON = '/assets/tech-icons';
 
 const FULLSTACK_SLOT: LogoSlotItem[] = [
   {
     id: 'react',
     label: 'React.js',
     techName: 'React.js',
+    logoUrl: `${TECH_ICON}/react.svg`,
     tileBg: 'bg-[#0F172A]',
   },
   {
     id: 'nextjs',
     label: 'Next.js',
     techName: 'Next.js',
-    tileBg: 'bg-zinc-950 dark',
+    logoUrl: `${TECH_ICON}/nextjs.svg`,
+    tileBg: 'bg-white',
   },
   {
     id: 'typescript',
     label: 'TypeScript',
     techName: 'TypeScript',
+    logoUrl: `${TECH_ICON}/typescript.svg`,
     tileBg: 'bg-[#3178C6]',
-    iconScale: 'w-[76%] h-[76%]',
+    fullBleed: true,
+  },
+  {
+    id: 'javascript',
+    label: 'JavaScript',
+    techName: 'JavaScript',
+    logoUrl: `${TECH_ICON}/javascript.svg`,
+    tileBg: 'bg-[#F7DF1E]',
+    fullBleed: true,
   },
   {
     id: 'vite',
     label: 'Vite',
     techName: 'Vite',
+    logoUrl: `${TECH_ICON}/vitejs.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'tailwind',
     label: 'Tailwind CSS',
     techName: 'Tailwind CSS',
+    logoUrl: `${TECH_ICON}/tailwindcss.svg`,
     tileBg: 'bg-[#0B1120]',
   },
   {
@@ -63,16 +79,46 @@ const FULLSTACK_SLOT: LogoSlotItem[] = [
     tileBg: 'bg-[#121216] dark',
   },
   {
+    id: 'html5',
+    label: 'HTML5',
+    techName: 'HTML5',
+    logoUrl: `${TECH_ICON}/html5.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'css3',
+    label: 'CSS3',
+    techName: 'CSS3',
+    logoUrl: `${TECH_ICON}/css3.svg`,
+    tileBg: 'bg-white',
+  },
+  {
     id: 'nodejs',
     label: 'Node.js',
     techName: 'Node.js',
+    logoUrl: `${TECH_ICON}/nodejs.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'express',
     label: 'Express.js',
     techName: 'Express.js',
+    logoUrl: `${TECH_ICON}/express.svg`,
     tileBg: 'bg-white',
+  },
+  {
+    id: 'flask',
+    label: 'Flask',
+    techName: 'Flask',
+    logoUrl: `${TECH_ICON}/flask.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'razorpay',
+    label: 'Razorpay',
+    techName: 'Razorpay',
+    logoUrl: `${TECH_ICON}/razorpay.svg`,
+    tileBg: 'bg-[#072654]',
   },
 ];
 
@@ -81,43 +127,79 @@ const ML_AI_SLOT: LogoSlotItem[] = [
     id: 'python',
     label: 'Python',
     techName: 'Python',
+    logoUrl: `${TECH_ICON}/python.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'claude',
+    label: 'Claude',
+    techName: 'Claude',
+    logoUrl: `${TECH_ICON}/claude.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'claude-code',
+    label: 'Claude Code',
+    techName: 'Claude Code',
+    logoUrl: `${TECH_ICON}/claudecode.svg`,
+    tileBg: 'bg-[#18181B]',
+  },
+  {
+    id: 'chatgpt',
+    label: 'ChatGPT',
+    techName: 'ChatGPT',
+    logoUrl: `${TECH_ICON}/openai.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'gemini',
+    label: 'Gemini API',
+    techName: 'Gemini API',
+    logoUrl: `${TECH_ICON}/gemini.svg`,
+    tileBg: 'bg-[#09090B]',
+  },
+  {
+    id: 'groq',
+    label: 'Groq',
+    techName: 'Groq',
+    logoUrl: `${TECH_ICON}/groq.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'tensorflow',
     label: 'TensorFlow & Keras',
     techName: 'TensorFlow/Keras',
+    logoUrl: `${TECH_ICON}/tensorflow.svg`,
     tileBg: 'bg-white',
+  },
+  {
+    id: 'keras',
+    label: 'Keras',
+    techName: 'TensorFlow/Keras',
+    logoUrl: `${TECH_ICON}/keras.svg`,
+    tileBg: 'bg-[#D00000]',
+    fullBleed: true,
   },
   {
     id: 'sklearn',
     label: 'scikit-learn',
     techName: 'scikit-learn',
+    logoUrl: `${TECH_ICON}/scikitlearn.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'pandas',
     label: 'pandas',
     techName: 'pandas',
-    tileBg: 'bg-[#130754] dark',
+    logoUrl: `${TECH_ICON}/pandas.svg`,
+    tileBg: 'bg-white',
   },
   {
     id: 'numpy',
     label: 'NumPy',
     techName: 'NumPy',
+    logoUrl: `${TECH_ICON}/numpy.svg`,
     tileBg: 'bg-[#0B1324]',
-  },
-  {
-    id: 'gemini',
-    label: 'Gemini API',
-    techName: 'Gemini API',
-    tileBg: 'bg-[#09090B] dark',
-  },
-  {
-    id: 'groq',
-    label: 'Groq',
-    techName: 'Groq',
-    tileBg: 'bg-white',
   },
 ];
 
@@ -126,18 +208,41 @@ const INFRA_SECURITY_SLOT: LogoSlotItem[] = [
     id: 'firebase',
     label: 'Firebase',
     techName: 'Firebase',
+    logoUrl: `${TECH_ICON}/firebase.svg`,
     tileBg: 'bg-[#141418]',
+  },
+  {
+    id: 'owasp',
+    label: 'OWASP LLM Top 10',
+    techName: 'OWASP LLM Top 10',
+    logoUrl: `${TECH_ICON}/owasp.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'prompt-defense',
+    label: 'Prompt Injection Defense',
+    techName: 'Prompt Injection Defense',
+    tileBg: 'bg-[#18181B] dark',
   },
   {
     id: 'mongodb',
     label: 'MongoDB',
     techName: 'MongoDB',
+    logoUrl: `${TECH_ICON}/mongodb.svg`,
     tileBg: 'bg-[#001E2B]',
   },
   {
     id: 'mysql',
     label: 'MySQL',
     techName: 'MySQL',
+    logoUrl: `${TECH_ICON}/mysql.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'sqlite',
+    label: 'SQLite',
+    techName: 'SQLite',
+    logoUrl: `${TECH_ICON}/sqlite.svg`,
     tileBg: 'bg-white',
   },
   {
@@ -150,25 +255,57 @@ const INFRA_SECURITY_SLOT: LogoSlotItem[] = [
     id: 'gcp',
     label: 'Google Cloud',
     techName: 'Google Cloud',
+    logoUrl: `${TECH_ICON}/googlecloud.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'vercel',
+    label: 'Vercel',
+    techName: 'Vercel',
+    logoUrl: `${TECH_ICON}/vercel.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'docker',
     label: 'Docker',
     techName: 'Docker',
+    logoUrl: `${TECH_ICON}/docker.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'vscode',
+    label: 'VS Code',
+    techName: 'VS Code',
+    logoUrl: `${TECH_ICON}/vscode.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'antigravity',
+    label: 'Antigravity',
+    techName: 'Antigravity',
+    logoUrl: `${TECH_ICON}/antigravity.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'git',
+    label: 'Git',
+    techName: 'Git',
+    logoUrl: `${TECH_ICON}/git.svg`,
+    tileBg: 'bg-white',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    techName: 'GitHub',
+    logoUrl: `${TECH_ICON}/github.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'postman',
     label: 'Postman',
     techName: 'Postman',
+    logoUrl: `${TECH_ICON}/postman.svg`,
     tileBg: 'bg-white',
-  },
-  {
-    id: 'prompt-defense',
-    label: 'Prompt Injection Defense',
-    techName: 'Prompt Injection Defense',
-    tileBg: 'bg-[#18181B] dark',
   },
 ];
 
@@ -189,6 +326,7 @@ function MobbinIconSlot({
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const el = slotRef.current;
@@ -219,6 +357,7 @@ function MobbinIconSlot({
   }, [initialDelayMs, intervalMs, isVisible, items.length, paused, reducedMotion]);
 
   const current = items[index] ?? items[0];
+  const useOfficialLogo = Boolean(current.logoUrl && !failedUrls[current.id]);
 
   return (
     <span
@@ -250,10 +389,28 @@ function MobbinIconSlot({
             transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <TechBrandIcon
-              name={current.techName}
-              className={current.iconScale ?? 'w-[66%] h-[66%]'}
-            />
+            {useOfficialLogo && current.logoUrl ? (
+              <img
+                src={current.logoUrl}
+                alt={current.label}
+                width={36}
+                height={36}
+                decoding="async"
+                onError={() =>
+                  setFailedUrls((prev) => ({ ...prev, [current.id]: true }))
+                }
+                className={
+                  current.fullBleed
+                    ? 'w-full h-full object-cover'
+                    : 'w-[66%] h-[66%] object-contain'
+                }
+              />
+            ) : (
+              <TechBrandIcon
+                name={current.techName}
+                className="w-[64%] h-[64%]"
+              />
+            )}
           </motion.span>
         </AnimatePresence>
       </button>
@@ -321,10 +478,11 @@ export default function HeroSection({
               className="mb-3.5 sm:mb-4 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-1.5 sm:gap-x-2 text-[clamp(1.05rem,2.1vw,1.4rem)] md:text-[clamp(1.3rem,2.7vw,1.8rem)] font-display font-semibold tracking-[-0.02em] md:tracking-[-0.025em] leading-snug text-zinc-950"
             >
               <span>Hi</span>
-              <span
-                className="relative inline-flex items-center justify-center align-middle px-[0.28em] [perspective:440px] -mt-1 select-none"
-                aria-hidden="true"
-              >
+              <span className="inline-flex items-center">
+                <span
+                  className="relative inline-flex items-center justify-center align-middle px-[0.28em] [perspective:440px] -mt-1 select-none"
+                  aria-hidden="true"
+                >
                 {/* Synchronized Left Curved Motion Arcs */}
                 <motion.svg
                   viewBox="0 0 18 24"
@@ -451,6 +609,8 @@ export default function HeroSection({
                     opacity="0.72"
                   />
                 </motion.svg>
+                </span>
+                <span>,</span>
               </span>
               <span>
                 I’m{' '}
