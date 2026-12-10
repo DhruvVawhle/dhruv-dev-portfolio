@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -15,25 +15,20 @@ import { TextReveal } from './ui/text-reveal';
 interface RibbonTechItem {
   name: string;
   iconKey: string;
-  logoUrl?: string;
-  invertOnDark?: boolean;
 }
-
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
-const LOBEICON = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons';
 
 // Ribbon 1 (Left -> Right): Languages & Frontend
 const ROW_ONE_TECH: RibbonTechItem[] = [
-  { name: 'Python', iconKey: 'Python', logoUrl: `${DEVICON}/python/python-original.svg` },
-  { name: 'JavaScript', iconKey: 'JavaScript', logoUrl: `${DEVICON}/javascript/javascript-original.svg` },
-  { name: 'TypeScript', iconKey: 'TypeScript', logoUrl: `${DEVICON}/typescript/typescript-original.svg` },
+  { name: 'Python', iconKey: 'Python' },
+  { name: 'JavaScript', iconKey: 'JavaScript' },
+  { name: 'TypeScript', iconKey: 'TypeScript' },
   { name: 'SQL', iconKey: 'SQL' },
-  { name: 'HTML', iconKey: 'HTML5', logoUrl: `${DEVICON}/html5/html5-original.svg` },
-  { name: 'CSS', iconKey: 'CSS3', logoUrl: `${DEVICON}/css3/css3-original.svg` },
-  { name: 'React.js', iconKey: 'React.js', logoUrl: `${DEVICON}/react/react-original.svg` },
-  { name: 'Next.js', iconKey: 'Next.js', logoUrl: `${DEVICON}/nextjs/nextjs-original.svg`, invertOnDark: true },
-  { name: 'Vite', iconKey: 'Vite', logoUrl: `${DEVICON}/vitejs/vitejs-original.svg` },
-  { name: 'Tailwind CSS', iconKey: 'Tailwind CSS', logoUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg` },
+  { name: 'HTML', iconKey: 'HTML5' },
+  { name: 'CSS', iconKey: 'CSS3' },
+  { name: 'React.js', iconKey: 'React.js' },
+  { name: 'Next.js', iconKey: 'Next.js' },
+  { name: 'Vite', iconKey: 'Vite' },
+  { name: 'Tailwind CSS', iconKey: 'Tailwind CSS' },
   { name: 'Framer Motion', iconKey: 'Framer Motion' },
   { name: 'Web Speech API', iconKey: 'Web Speech API' },
   { name: 'WebSockets', iconKey: 'WebSockets' },
@@ -41,40 +36,40 @@ const ROW_ONE_TECH: RibbonTechItem[] = [
 
 // Ribbon 2 (Right -> Left): Databases, Backend, APIs, Cloud & IDEs
 const ROW_TWO_TECH: RibbonTechItem[] = [
-  { name: 'MongoDB', iconKey: 'MongoDB', logoUrl: `${DEVICON}/mongodb/mongodb-original.svg` },
-  { name: 'Firebase Auth & Firestore', iconKey: 'Firebase', logoUrl: `${DEVICON}/firebase/firebase-original.svg` },
-  { name: 'MySQL', iconKey: 'MySQL', logoUrl: `${DEVICON}/mysql/mysql-original.svg` },
-  { name: 'SQLite', iconKey: 'SQLite', logoUrl: `${DEVICON}/sqlite/sqlite-original.svg` },
+  { name: 'MongoDB', iconKey: 'MongoDB' },
+  { name: 'Firebase Auth & Firestore', iconKey: 'Firebase' },
+  { name: 'MySQL', iconKey: 'MySQL' },
+  { name: 'SQLite', iconKey: 'SQLite' },
   { name: 'MERN Stack', iconKey: 'MERN Stack' },
-  { name: 'Node.js', iconKey: 'Node.js', logoUrl: `${DEVICON}/nodejs/nodejs-original.svg` },
-  { name: 'Express.js', iconKey: 'Express.js', logoUrl: `${DEVICON}/express/express-original.svg`, invertOnDark: true },
-  { name: 'Flask', iconKey: 'Flask', logoUrl: `${DEVICON}/flask/flask-original.svg`, invertOnDark: true },
+  { name: 'Node.js', iconKey: 'Node.js' },
+  { name: 'Express.js', iconKey: 'Express.js' },
+  { name: 'Flask', iconKey: 'Flask' },
   { name: 'REST APIs', iconKey: 'REST APIs' },
   { name: 'Microservices', iconKey: 'Microservices' },
   { name: 'Razorpay', iconKey: 'Razorpay' },
   { name: 'GST e-Invoicing', iconKey: 'GST e-Invoicing' },
   { name: 'AWS', iconKey: 'AWS' },
-  { name: 'Google Cloud (GCP)', iconKey: 'Google Cloud', logoUrl: `${DEVICON}/googlecloud/googlecloud-original.svg` },
-  { name: 'Vercel', iconKey: 'Vercel', logoUrl: `${DEVICON}/vercel/vercel-original.svg`, invertOnDark: true },
-  { name: 'Docker', iconKey: 'Docker', logoUrl: `${DEVICON}/docker/docker-original.svg` },
-  { name: 'VS Code', iconKey: 'VS Code', logoUrl: `${DEVICON}/vscode/vscode-original.svg` },
-  { name: 'Antigravity', iconKey: 'Antigravity', logoUrl: `${LOBEICON}/antigravity-color.svg` },
-  { name: 'Git', iconKey: 'Git', logoUrl: `${DEVICON}/git/git-original.svg` },
-  { name: 'GitHub', iconKey: 'GitHub', logoUrl: `${DEVICON}/github/github-original.svg`, invertOnDark: true },
+  { name: 'Google Cloud (GCP)', iconKey: 'Google Cloud' },
+  { name: 'Vercel', iconKey: 'Vercel' },
+  { name: 'Docker', iconKey: 'Docker' },
+  { name: 'VS Code', iconKey: 'VS Code' },
+  { name: 'Antigravity', iconKey: 'Antigravity' },
+  { name: 'Git', iconKey: 'Git' },
+  { name: 'GitHub', iconKey: 'GitHub' },
 ];
 
 // Ribbon 3 (Left -> Right): AI/ML, AI Security & Testing Practices
 const ROW_THREE_TECH: RibbonTechItem[] = [
-  { name: 'pandas', iconKey: 'pandas', logoUrl: `${DEVICON}/pandas/pandas-original.svg`, invertOnDark: true },
-  { name: 'NumPy', iconKey: 'NumPy', logoUrl: `${DEVICON}/numpy/numpy-original.svg` },
+  { name: 'pandas', iconKey: 'pandas' },
+  { name: 'NumPy', iconKey: 'NumPy' },
   { name: 'statsmodels', iconKey: 'statsmodels' },
-  { name: 'scikit-learn', iconKey: 'scikit-learn', logoUrl: `${DEVICON}/scikitlearn/scikitlearn-original.svg` },
-  { name: 'TensorFlow / Keras', iconKey: 'TensorFlow/Keras', logoUrl: `${DEVICON}/tensorflow/tensorflow-original.svg` },
+  { name: 'scikit-learn', iconKey: 'scikit-learn' },
+  { name: 'TensorFlow / Keras', iconKey: 'TensorFlow/Keras' },
   { name: 'ARIMA Forecasting', iconKey: 'ARIMA Forecasting' },
   { name: 'Gemini API', iconKey: 'Gemini API' },
-  { name: 'ChatGPT', iconKey: 'ChatGPT', logoUrl: `${LOBEICON}/openai.svg`, invertOnDark: true },
-  { name: 'Claude', iconKey: 'Claude', logoUrl: `${LOBEICON}/claude-color.svg` },
-  { name: 'Claude Code', iconKey: 'Claude Code', logoUrl: `${LOBEICON}/claudecode-color.svg` },
+  { name: 'ChatGPT', iconKey: 'ChatGPT' },
+  { name: 'Claude', iconKey: 'Claude' },
+  { name: 'Claude Code', iconKey: 'Claude Code' },
   { name: 'Groq LLM', iconKey: 'Groq' },
   { name: 'Prompt Injection Defense', iconKey: 'Prompt Injection Defense' },
   { name: 'OWASP LLM Top 10', iconKey: 'OWASP LLM Top 10' },
@@ -84,7 +79,7 @@ const ROW_THREE_TECH: RibbonTechItem[] = [
   { name: 'Exploratory & Functional Testing', iconKey: 'Exploratory & Functional Testing' },
   { name: 'Bug Reporting', iconKey: 'Bug Reporting' },
   { name: 'Test Case Design', iconKey: 'Test Case Design' },
-  { name: 'Postman', iconKey: 'Postman', logoUrl: `${DEVICON}/postman/postman-original.svg` },
+  { name: 'Postman', iconKey: 'Postman' },
   { name: 'Agile', iconKey: 'Agile' },
 ];
 
@@ -101,10 +96,27 @@ function EditorialRibbon({
   baseSpeedPercentPerSec = 1.45,
   reducedMotion,
 }: EditorialRibbonProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredName, setHoveredName] = useState<string | null>(null);
-  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
   const isHoveredRef = useRef(false);
+  const isVisibleRef = useRef(false);
   const speedScaleRef = useRef(1);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      isVisibleRef.current = true;
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { rootMargin: '160px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
@@ -119,7 +131,7 @@ function EditorialRibbon({
   const x = useTransform(xPercent, (v) => `${v}%`);
 
   useAnimationFrame((_, rawDelta) => {
-    if (reducedMotion) return;
+    if (reducedMotion || !isVisibleRef.current) return;
 
     const delta = Math.min(rawDelta, 48);
     const targetScale = isHoveredRef.current ? 0 : 1;
@@ -147,7 +159,6 @@ function EditorialRibbon({
       {items.map((item) => {
         const isItemHovered = hoveredName === item.name;
         const isDimmed = hoveredName !== null && !isItemHovered;
-        const showRemote = Boolean(item.logoUrl && !failedLogos[item.name]);
 
         return (
           <div
@@ -165,34 +176,14 @@ function EditorialRibbon({
             }`}
           >
             <div className="relative flex items-center gap-3 sm:gap-4 px-4 sm:px-7 lg:px-9 py-4 sm:py-5 lg:py-6 cursor-default">
-              <span className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110">
-                {showRemote && item.logoUrl ? (
-                  <img
-                    src={item.logoUrl}
-                    alt=""
-                    aria-hidden="true"
-                    width={24}
-                    height={24}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setFailedLogos((prev) => ({
-                        ...prev,
-                        [item.name]: true,
-                      }))
-                    }
-                    className={`w-full h-full object-contain transition-all duration-200 ${
-                      item.invertOnDark ? 'invert brightness-200' : ''
-                    } ${
-                      isItemHovered
-                        ? 'opacity-100 saturate-100'
-                        : 'opacity-85 saturate-[0.9]'
-                    }`}
-                  />
-                ) : (
-                  <TechBrandIcon name={item.iconKey} className="w-full h-full" />
-                )}
+              <span
+                className={`inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-all duration-200 ease-out group-hover:scale-110 ${
+                  isItemHovered
+                    ? 'opacity-100 saturate-100'
+                    : 'opacity-90 saturate-[0.95]'
+                }`}
+              >
+                <TechBrandIcon name={item.iconKey} className="w-full h-full" />
               </span>
 
               <span
@@ -232,6 +223,7 @@ function EditorialRibbon({
 
   return (
     <div
+      ref={containerRef}
       className="w-full overflow-hidden select-none"
       style={{
         maskImage:

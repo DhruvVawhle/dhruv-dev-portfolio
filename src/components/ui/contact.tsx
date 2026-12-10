@@ -172,18 +172,8 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
         <div className="absolute inset-0 bg-gradient-to-br from-[#CBCBD0] via-[#E5DDD5] to-[#F7D774] dark:from-[#121217] dark:via-[#1F1512] dark:to-[#2B170A]" />
 
         {/* Large primary warm sculptural orange sphere (upper-left) */}
-        <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : {
-                  x: [0, 18, -10, 0],
-                  y: [0, -14, 10, 0],
-                  scale: [1, 1.03, 0.98, 1],
-                }
-          }
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-[18%] -left-[14%] w-[68vw] max-w-[820px] aspect-square rounded-full"
+        <div
+          className="contact-orb-1 absolute -top-[18%] -left-[14%] w-[68vw] max-w-[820px] aspect-square rounded-full"
           style={{
             background:
               'radial-gradient(circle at 28% 26%, #FFF176 0%, #FFB020 28%, #FF6200 62%, #D93800 88%, rgba(160,34,0,0.85) 100%)',
@@ -193,17 +183,8 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
         />
 
         {/* Lower-left sweeping golden-amber sculptural horizon curve */}
-        <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : {
-                  x: [0, -14, 12, 0],
-                  y: [0, 10, -8, 0],
-                }
-          }
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-[38%] -left-[12%] w-[78vw] max-w-[960px] aspect-[1.25/1] rounded-[50%]"
+        <div
+          className="contact-orb-2 absolute -bottom-[38%] -left-[12%] w-[78vw] max-w-[960px] aspect-[1.25/1] rounded-[50%]"
           style={{
             background:
               'radial-gradient(ellipse at 35% 22%, #FFF380 0%, #FFC933 38%, #FF9E1B 74%, #E86A00 100%)',
@@ -213,17 +194,8 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
         />
 
         {/* Center-right warm coral-orange curved sculptural ridge */}
-        <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : {
-                  x: [0, 12, -12, 0],
-                  y: [0, -10, 8, 0],
-                }
-          }
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-[26%] right-[4%] w-[56vw] max-w-[700px] aspect-square rounded-full"
+        <div
+          className="contact-orb-3 absolute -bottom-[26%] right-[4%] w-[56vw] max-w-[700px] aspect-square rounded-full"
           style={{
             background:
               'radial-gradient(circle at 38% 30%, #FFAE34 0%, #FF6B1A 52%, #E04800 85%, #9B2800 100%)',
@@ -254,7 +226,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
               delay={0.12}
               stagger={0.075}
               duration={0.74}
-              className="text-sm sm:text-[15px] text-zinc-950/75 dark:text-zinc-200/85 max-w-md leading-relaxed"
+              className="text-sm sm:text-[15px] text-zinc-950/90 dark:text-zinc-200/90 max-w-md leading-relaxed"
             >
               Available for software engineering roles, full-stack work, and applied AI collaborations in Mumbai or remote.
             </TextReveal>
@@ -282,7 +254,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   </TextReveal>
 
                   <div className="space-y-1.5">
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
                       Mail me at
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -318,7 +290,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
 
                   {socialLinks.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                      <span className="text-xs text-zinc-400 dark:text-zinc-500 mr-1">
+                      <span className="text-xs text-zinc-600 dark:text-zinc-400 mr-1">
                         or
                       </span>
                       {socialLinks.map((social) => {
@@ -371,7 +343,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                     />
                   </div>
 
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
                     Leave a brief note or report directly to my inbox
                   </p>
 
@@ -392,7 +364,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         placeholder="Your name"
                         disabled={isSubmitting}
                         className={cn(
-                          'w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-all disabled:opacity-60',
+                          'w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-all disabled:opacity-60',
                           highlightForm && 'ring-2 ring-[#FF5500]/65 border-[#FF5500] dark:border-[#FF5500]',
                         )}
                       />
@@ -412,7 +384,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
                         disabled={isSubmitting}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -453,7 +425,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Briefly describe your project idea, feedback, role, or issue..."
                       disabled={isSubmitting}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors resize-y disabled:opacity-60"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors resize-y disabled:opacity-60"
                     />
                   </div>
 
@@ -552,7 +524,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                             message: message.trim(),
                           })
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors cursor-pointer"
                       >
                         {copiedDraft ? (
                           <>

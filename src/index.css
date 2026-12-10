@@ -120,6 +120,58 @@
   pointer-events: none;
 }
 
+/* Pure GPU-composited ambient drift for contact section background spheres (0ms JS cost) */
+@keyframes contact-orb-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(18px, -14px, 0) scale(1.03);
+  }
+  66% {
+    transform: translate3d(-10px, 10px, 0) scale(0.98);
+  }
+}
+
+@keyframes contact-orb-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-14px, 10px, 0);
+  }
+  66% {
+    transform: translate3d(12px, -8px, 0);
+  }
+}
+
+@keyframes contact-orb-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(12px, -10px, 0);
+  }
+  66% {
+    transform: translate3d(-12px, 8px, 0);
+  }
+}
+
+.contact-orb-1 {
+  animation: contact-orb-1 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.contact-orb-2 {
+  animation: contact-orb-2 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.contact-orb-3 {
+  animation: contact-orb-3 18s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Official Lenis smooth scroll base rules */
 html.lenis,
 html.lenis body {

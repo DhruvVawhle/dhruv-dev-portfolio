@@ -58,19 +58,9 @@ function CinematicListItem({
   };
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-expanded={isExpanded}
-      onClick={handleCardClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleCardClick();
-        }
-      }}
+    <article
       className={cn(
-        'group relative flex w-full cursor-pointer flex-col overflow-hidden border-b border-zinc-200 dark:border-zinc-800 select-none text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600',
+        'group relative flex w-full flex-col overflow-hidden border-b border-zinc-200 dark:border-zinc-800 select-none text-left',
         // Quartz ease height transition: fast start, smooth settle
         'transition-[height] duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]',
         isExpanded ? 'h-[350px] justify-end' : 'h-[92px] justify-center',
@@ -97,7 +87,10 @@ function CinematicListItem({
                 ref={imgRef}
                 src={sources.fallback}
                 alt={item.alt}
-                loading={isExpanded ? 'eager' : 'lazy'}
+                width={1280}
+                height={800}
+                loading="lazy"
+                fetchPriority="low"
                 decoding="async"
                 onLoad={() => setImageLoaded(true)}
                 className={cn(
@@ -131,9 +124,14 @@ function CinematicListItem({
           isExpanded ? 'pb-5 pt-4' : 'py-3',
         )}
       >
-        {/* Top / Main Row: Index, Title, Metadata & Circular Action Button */}
-        <div className="flex w-full items-start justify-between gap-3">
-          <div className="flex items-start gap-3.5 min-w-0">
+        {/* Top / Main Row Button: Index, Title, Metadata & Decorative Expand Cue */}
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          onClick={handleCardClick}
+          className="flex w-full items-start justify-between gap-3 text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+        >
+          <span className="flex items-start gap-3.5 min-w-0">
             <MaskedLine delay={revealDelay} duration={0.7}>
               <span
                 className={cn(
@@ -147,7 +145,7 @@ function CinematicListItem({
               </span>
             </MaskedLine>
 
-            <div className="flex flex-col min-w-0">
+            <span className="flex flex-col min-w-0">
               <MaskedLine delay={revealDelay + 0.04} duration={0.72}>
                 <h3
                   className={cn(
@@ -173,27 +171,23 @@ function CinematicListItem({
                   {item.location}
                 </span>
               </MaskedLine>
-            </div>
-          </div>
+            </span>
+          </span>
 
-          {/* Preview Expand Button — shown only while collapsed so expanded cards have a single View button */}
+          {/* Visual Expand Indicator — decorative inside header button to prevent nested buttons */}
           {!isExpanded && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleExpand();
-              }}
-              aria-label={`Preview ${item.title}`}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300 transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300 transition-colors duration-300"
             >
-              <MoveRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+              <MoveRight className="h-4 w-4" />
+            </span>
           )}
-        </div>
+        </button>
 
-        {/* Expanded Editorial Caption & Single Primary Action */}
+        {/* Expanded Editorial Caption & Sibling Primary Actions */}
         <div
+          aria-hidden={!isExpanded}
           className={cn(
             'overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]',
             isExpanded
@@ -210,10 +204,8 @@ function CinematicListItem({
           <div className="mt-3.5 pl-[3.125rem] flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenDetail();
-              }}
+              tabIndex={isExpanded ? 0 : -1}
+              onClick={onOpenDetail}
               className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.32)] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>View the project</span>
@@ -226,11 +218,11 @@ function CinematicListItem({
                   href={item.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                  tabIndex={isExpanded ? 0 : -1}
                   aria-label={`Open ${item.title} live demo`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm active:bg-white active:text-black transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm active:bg-white active:text-black transition-colors"
                 >
-                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Globe className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               {item.githubUrl && (
@@ -238,9 +230,9 @@ function CinematicListItem({
                   href={item.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                  tabIndex={isExpanded ? 0 : -1}
                   aria-label={`View ${item.title} on GitHub`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm active:bg-white active:text-black transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm active:bg-white active:text-black transition-colors"
                 >
                   <GitHubLogo className="h-4 w-4" />
                 </a>
@@ -249,7 +241,7 @@ function CinematicListItem({
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

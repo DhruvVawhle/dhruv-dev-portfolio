@@ -219,6 +219,8 @@ export const HoverSliderImage = React.forwardRef<
     const imgElement = (
       <motion.img
         src={resolvedSrc}
+        width={1280}
+        height={800}
         referrerPolicy="no-referrer"
         onLoad={(e) => {
           setLoaded(true);

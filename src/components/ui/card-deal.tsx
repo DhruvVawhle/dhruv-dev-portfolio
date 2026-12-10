@@ -452,6 +452,12 @@ export function CardDeal({
           }}
         />
 
+        {overlay && (
+          <div className="pointer-events-none absolute inset-0 z-30">
+            {overlay}
+          </div>
+        )}
+
         {/* Pure GPU 3D card stage */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-0 w-0 [transform-style:preserve-3d]">
           {cards.map((card, i) => (
@@ -490,12 +496,6 @@ export function CardDeal({
             </div>
           ))}
         </div>
-
-        {overlay && (
-          <div className="pointer-events-none absolute inset-0 z-30">
-            {overlay}
-          </div>
-        )}
 
         <ul className="sr-only">
           {cards.map((c, i) => (

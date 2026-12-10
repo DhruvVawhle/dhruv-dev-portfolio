@@ -236,7 +236,7 @@ export default function ProjectsSection({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects or stack..."
               aria-label="Search projects or technologies"
-              className="w-full pl-11 pr-10 py-2.5 text-sm rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 focus:bg-white dark:focus:bg-[#111114] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-400 focus:ring-4 focus:ring-zinc-950/5 dark:focus:ring-white/5 transition-all"
+              className="w-full pl-11 pr-10 py-2.5 text-sm rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 focus:bg-white dark:focus:bg-[#111114] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-400 focus:ring-4 focus:ring-zinc-950/5 dark:focus:ring-white/5 transition-all"
             />
             {query && (
               <button
@@ -399,8 +399,8 @@ export default function ProjectsSection({
                               ? `size-full object-contain ${project.imageBg === 'dark' ? 'bg-black' : 'bg-white'}`
                               : 'size-full object-cover'
                           }
-                          loading={index === 0 || safeSlideIndex === index ? 'eager' : 'lazy'}
-                          fetchPriority={index === 0 ? 'auto' : 'low'}
+                          loading="lazy"
+                          fetchPriority="low"
                           decoding="async"
                         />
                       ) : (

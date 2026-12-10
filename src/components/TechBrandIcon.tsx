@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 interface TechBrandIconProps {
   name: string;
   className?: string;
@@ -7,6 +9,7 @@ export default function TechBrandIcon({
   name,
   className = 'w-6 h-6',
 }: TechBrandIconProps) {
+  const uid = useId();
   switch (name) {
     case 'Python':
       return (
@@ -389,14 +392,14 @@ export default function TechBrandIcon({
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={`gemini-grad-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#4285F4" />
               <stop offset="60%" stopColor="#6366F1" />
               <stop offset="100%" stopColor="#38BDF8" />
             </linearGradient>
           </defs>
           <path
-            fill="url(#gemini-grad)"
+            fill={`url(#gemini-grad-${uid})`}
             d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10z"
           />
         </svg>
@@ -457,7 +460,7 @@ export default function TechBrandIcon({
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="antigravity-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <linearGradient id={`antigravity-grad-${uid}`} x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#00B95C" />
               <stop offset="35%" stopColor="#FFE432" />
               <stop offset="68%" stopColor="#FC413D" />
@@ -465,7 +468,7 @@ export default function TechBrandIcon({
             </linearGradient>
           </defs>
           <path
-            fill="url(#antigravity-grad)"
+            fill={`url(#antigravity-grad-${uid})`}
             d="M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z"
           />
         </svg>

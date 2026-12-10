@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { preconnect, preload } from 'react-dom';
+import { preload } from 'react-dom';
 import '../index.css';
 import { buildRootMetadata, buildStructuredDataGraph } from '../lib/seo';
 
@@ -38,7 +38,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     type: 'image/avif',
     fetchPriority: 'high',
   });
-  preconnect('https://cdn.jsdelivr.net', { crossOrigin: 'anonymous' });
   const structuredData = buildStructuredDataGraph();
 
   return (

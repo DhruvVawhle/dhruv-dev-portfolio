@@ -384,23 +384,23 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
           {/* Right: Navigation Section on the right side */}
           <div className="flex flex-col justify-between items-end text-right shrink-0 pl-4 border-l border-white/10">
             <MaskedLine delay={0.05} duration={0.68}>
-              <p className="text-[11px] font-medium text-zinc-500">Navigation</p>
+              <p className="text-[11px] font-medium text-zinc-400">Navigation</p>
             </MaskedLine>
-            <ul className="flex flex-col items-end gap-0.5 list-none p-0 m-0">
+            <ul className="flex flex-col items-end gap-1 list-none p-0 m-0">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   {link.onClick ? (
                     <button
                       type="button"
                       onClick={link.onClick}
-                      className="inline-flex items-center justify-end min-h-[30px] text-sm font-medium text-zinc-200 active:text-[#FF5500] whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
+                      className="inline-flex items-center justify-end min-h-[38px] text-sm font-medium text-zinc-200 active:text-[#FF5500] whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
                     >
                       {link.label}
                     </button>
                   ) : (
                     <a
                       href={link.href}
-                      className="inline-flex items-center justify-end min-h-[30px] text-sm font-medium text-zinc-200 active:text-[#FF5500] whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
+                      className="inline-flex items-center justify-end min-h-[38px] text-sm font-medium text-zinc-200 active:text-[#FF5500] whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
                     >
                       {link.label}
                     </a>
@@ -448,7 +448,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
 
           {/* Cell 2: Navigation Index in the center section */}
           <div className="py-6 px-6 lg:px-10 flex flex-col justify-between gap-4">
-            <p className="text-xs font-medium text-zinc-500">Navigation</p>
+            <p className="text-xs font-medium text-zinc-400">Navigation</p>
             <ul className="grid grid-cols-2 lg:flex lg:items-center lg:justify-between gap-x-6 gap-y-2.5 list-none p-0 m-0">
               {navLinks.map((link) => (
                 <li key={link.label}>
@@ -475,7 +475,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
 
           {/* Cell 3: Direct Connect Icon Links on the right side */}
           <div className="py-6 pl-6 lg:pl-10 flex flex-col justify-between gap-4">
-            <p className="text-xs font-medium text-zinc-500">Connect</p>
+            <p className="text-xs font-medium text-zinc-400">Connect</p>
             <div className="flex items-center gap-2.5">
               <a
                 href={githubUrl}
@@ -516,12 +516,12 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
       {/* Edge-to-Edge Monumental Wordmark with Interactive Shutter Glyph */}
       <div
         ref={wordmarkRef}
+        role="group"
+        aria-label={`${wordmarkLeft} ${wordmarkRight} interactive shutter wordmark`}
         className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 mt-6 sm:mt-10 lg:mt-12"
       >
         <svg
           viewBox="0 0 1260 174"
-          role="img"
-          aria-label={`${wordmarkLeft} ${wordmarkRight} interactive shutter wordmark`}
           className="w-full h-auto text-white overflow-visible"
         >
           {/* Left Wordmark Segment */}
@@ -530,6 +530,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
             y="146"
             textAnchor="end"
             fill="currentColor"
+            aria-hidden="true"
             className="font-display font-bold tracking-[-0.04em]"
             style={{ fontSize: '142px' }}
           >
@@ -555,6 +556,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
             y="146"
             textAnchor="start"
             fill="currentColor"
+            aria-hidden="true"
             className="font-display font-bold tracking-[-0.04em]"
             style={{ fontSize: '142px' }}
           >
@@ -566,7 +568,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
       {/* Quiet Bottom Legal Bar — inline Back to top on mobile, left-anchored copyright on tablet/desktop */}
       <div
         ref={legalBarRef}
-        className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-4 sm:mt-6 pt-3 flex items-center justify-between gap-3 sm:justify-start text-left text-[11px] sm:text-xs text-zinc-500"
+        className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-4 sm:mt-6 pt-3 flex items-center justify-between gap-3 sm:justify-start text-left text-[11px] sm:text-xs text-zinc-400"
       >
         <span className="leading-snug">
           © 2026 {copyrightName}. All rights reserved.

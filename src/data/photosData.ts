@@ -71,6 +71,18 @@ export function getProjectImageSources(src?: string): {
       fallback: src,
     };
   }
+  if (src === '/assets/aistudio/image_f46a12b3.png') {
+    return {
+      webp: '/assets/images/campusai-preview.webp',
+      fallback: src,
+    };
+  }
+  if (src === '/assets/aistudio/image_712f958e.png') {
+    return {
+      webp: '/assets/images/braintumor-preview.webp',
+      fallback: src,
+    };
+  }
   if (src.startsWith('/assets/images/') && src.endsWith('.jpg')) {
     const base = src.slice(0, -4);
     return {

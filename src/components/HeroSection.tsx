@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
@@ -20,48 +20,40 @@ interface LogoSlotItem {
   id: string;
   label: string;
   techName: string;
-  logoUrl?: string;
   tileBg: string;
-  fullBleed?: boolean;
+  iconScale?: string;
 }
-
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
 const FULLSTACK_SLOT: LogoSlotItem[] = [
   {
     id: 'react',
     label: 'React.js',
     techName: 'React.js',
-    logoUrl: `${DEVICON}/react/react-original.svg`,
     tileBg: 'bg-[#0F172A]',
   },
   {
     id: 'nextjs',
     label: 'Next.js',
     techName: 'Next.js',
-    logoUrl: `${DEVICON}/nextjs/nextjs-original.svg`,
-    tileBg: 'bg-white',
+    tileBg: 'bg-zinc-950 dark',
   },
   {
     id: 'typescript',
     label: 'TypeScript',
     techName: 'TypeScript',
-    logoUrl: `${DEVICON}/typescript/typescript-original.svg`,
     tileBg: 'bg-[#3178C6]',
-    fullBleed: true,
+    iconScale: 'w-[76%] h-[76%]',
   },
   {
     id: 'vite',
     label: 'Vite',
     techName: 'Vite',
-    logoUrl: `${DEVICON}/vitejs/vitejs-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'tailwind',
     label: 'Tailwind CSS',
     techName: 'Tailwind CSS',
-    logoUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
     tileBg: 'bg-[#0B1120]',
   },
   {
@@ -74,14 +66,12 @@ const FULLSTACK_SLOT: LogoSlotItem[] = [
     id: 'nodejs',
     label: 'Node.js',
     techName: 'Node.js',
-    logoUrl: `${DEVICON}/nodejs/nodejs-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'express',
     label: 'Express.js',
     techName: 'Express.js',
-    logoUrl: `${DEVICON}/express/express-original.svg`,
     tileBg: 'bg-white',
   },
 ];
@@ -91,35 +81,30 @@ const ML_AI_SLOT: LogoSlotItem[] = [
     id: 'python',
     label: 'Python',
     techName: 'Python',
-    logoUrl: `${DEVICON}/python/python-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'tensorflow',
     label: 'TensorFlow & Keras',
     techName: 'TensorFlow/Keras',
-    logoUrl: `${DEVICON}/tensorflow/tensorflow-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'sklearn',
     label: 'scikit-learn',
     techName: 'scikit-learn',
-    logoUrl: `${DEVICON}/scikitlearn/scikitlearn-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'pandas',
     label: 'pandas',
     techName: 'pandas',
-    logoUrl: `${DEVICON}/pandas/pandas-original.svg`,
-    tileBg: 'bg-white',
+    tileBg: 'bg-[#130754] dark',
   },
   {
     id: 'numpy',
     label: 'NumPy',
     techName: 'NumPy',
-    logoUrl: `${DEVICON}/numpy/numpy-original.svg`,
     tileBg: 'bg-[#0B1324]',
   },
   {
@@ -141,21 +126,18 @@ const INFRA_SECURITY_SLOT: LogoSlotItem[] = [
     id: 'firebase',
     label: 'Firebase',
     techName: 'Firebase',
-    logoUrl: `${DEVICON}/firebase/firebase-original.svg`,
     tileBg: 'bg-[#141418]',
   },
   {
     id: 'mongodb',
     label: 'MongoDB',
     techName: 'MongoDB',
-    logoUrl: `${DEVICON}/mongodb/mongodb-original.svg`,
     tileBg: 'bg-[#001E2B]',
   },
   {
     id: 'mysql',
     label: 'MySQL',
     techName: 'MySQL',
-    logoUrl: `${DEVICON}/mysql/mysql-original.svg`,
     tileBg: 'bg-white',
   },
   {
@@ -168,21 +150,18 @@ const INFRA_SECURITY_SLOT: LogoSlotItem[] = [
     id: 'gcp',
     label: 'Google Cloud',
     techName: 'Google Cloud',
-    logoUrl: `${DEVICON}/googlecloud/googlecloud-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'docker',
     label: 'Docker',
     techName: 'Docker',
-    logoUrl: `${DEVICON}/docker/docker-original.svg`,
     tileBg: 'bg-white',
   },
   {
     id: 'postman',
     label: 'Postman',
     techName: 'Postman',
-    logoUrl: `${DEVICON}/postman/postman-original.svg`,
     tileBg: 'bg-white',
   },
   {
@@ -206,12 +185,24 @@ function MobbinIconSlot({
   intervalMs = 2800,
   reducedMotion,
 }: MobbinIconSlotProps) {
+  const slotRef = useRef<HTMLSpanElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    if (reducedMotion || paused || items.length <= 1) return;
+    const el = slotRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '80px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || paused || !isVisible || items.length <= 1) return;
 
     let intervalId: number | undefined;
     const timeoutId = window.setTimeout(() => {
@@ -225,13 +216,13 @@ function MobbinIconSlot({
       window.clearTimeout(timeoutId);
       if (intervalId !== undefined) window.clearInterval(intervalId);
     };
-  }, [initialDelayMs, intervalMs, items.length, paused, reducedMotion]);
+  }, [initialDelayMs, intervalMs, isVisible, items.length, paused, reducedMotion]);
 
   const current = items[index] ?? items[0];
-  const useRemoteLogo = Boolean(current.logoUrl && !failedUrls[current.id]);
 
   return (
     <span
+      ref={slotRef}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative inline-flex align-middle mx-1.5 sm:mx-2.5 lg:mx-3 -translate-y-[0.06em]"
@@ -259,27 +250,10 @@ function MobbinIconSlot({
             transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 flex items-center justify-center"
           >
-            {useRemoteLogo && current.logoUrl ? (
-              <img
-                src={current.logoUrl}
-                alt={current.label}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={() =>
-                  setFailedUrls((prev) => ({ ...prev, [current.id]: true }))
-                }
-                className={
-                  current.fullBleed
-                    ? 'w-full h-full object-cover'
-                    : 'w-[66%] h-[66%] object-contain'
-                }
-              />
-            ) : (
-              <TechBrandIcon
-                name={current.techName}
-                className="w-[64%] h-[64%]"
-              />
-            )}
+            <TechBrandIcon
+              name={current.techName}
+              className={current.iconScale ?? 'w-[66%] h-[66%]'}
+            />
           </motion.span>
         </AnimatePresence>
       </button>
@@ -320,10 +294,10 @@ export default function HeroSection({
         {/* Clean Utility Strip: Role & Location + Desktop Light/Dark Switch */}
         <div className="flex flex-wrap items-center justify-center md:justify-between gap-4 mb-8 sm:mb-12 lg:mb-14">
           <MaskedLine immediate delay={0.02} duration={0.72}>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-zinc-950/75 text-center md:text-left">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-zinc-950/90 text-center md:text-left">
               <span className="font-semibold text-zinc-950">{PROFILE.role}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-medium text-zinc-950/85">
+              <span className="font-medium text-zinc-950/95">
                 {PROFILE.location}
               </span>
             </div>
@@ -536,7 +510,7 @@ export default function HeroSection({
               immediate
               delay={0.34}
               duration={0.78}
-              className="mt-4 sm:mt-5 w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[460px] mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-[13px] leading-[1.6] font-normal text-zinc-950/75"
+              className="mt-4 sm:mt-5 w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[460px] mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-[13px] leading-[1.6] font-normal text-zinc-950/90"
               innerClassName="text-balance lg:text-pretty"
             >
               Govt. of India software copyright holder (SW-2026024057) with 6

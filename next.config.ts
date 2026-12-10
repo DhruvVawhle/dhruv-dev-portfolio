@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'motion'],
+    optimizePackageImports: ['lucide-react', 'motion', 'gsap'],
   },
   async headers() {
     return [
@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=604800, stale-while-revalidate=2592000',
+            value: 'public, max-age=31536000, stale-while-revalidate=31536000',
           },
         ],
       },

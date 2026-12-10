@@ -137,29 +137,29 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
     [reducedMotion],
   );
 
-  // Initialize Lenis synced 1:1 with GSAP Ticker, ScrollTrigger, and dynamic document height
+  // Initialize Lenis synced 1:1 with GSAP Ticker, ScrollTrigger, and dynamic document height.
+  // On mobile touch devices, skip Lenis rAF overhead and rely on native touch scroll + passive listener.
   React.useEffect(() => {
     if (reducedMotion) return;
 
+    const isMobileTouch = window.matchMedia(
+      '(pointer: coarse) and (max-width: 767px)',
+    ).matches;
     const isMobileViewport = window.matchMedia('(max-width: 639px)').matches;
 
-    const lenis = new Lenis({
-      lerp: isMobileViewport ? 0.09 : 0.11,
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: isMobileViewport ? 0.78 : 1.0,
-      touchMultiplier: isMobileViewport ? 1.0 : 1.4,
-      autoRaf: false,
-    });
-
-    lenisRef.current = lenis;
+    let lenis: Lenis | null = null;
+    let onGsapTick: ((time: number) => void) | null = null;
+    let onNativeScroll: (() => void) | null = null;
+    let nativeScrollRaf = 0;
 
     const velocityEls = Array.from(
       document.querySelectorAll<HTMLElement>('[data-scroll-velocity]'),
     );
-    const skewSetters = velocityEls.map((el) =>
-      gsap.quickTo(el, 'skewY', { duration: 0.3, ease: 'power3.out' }),
-    );
+    const skewSetters = isMobileTouch
+      ? []
+      : velocityEls.map((el) =>
+          gsap.quickTo(el, 'skewY', { duration: 0.3, ease: 'power3.out' }),
+        );
 
     let resetTimer: number | undefined;
 
@@ -179,7 +179,7 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
       progress: number;
       velocity: number;
     }) => {
-      if (lenis.isScrolling === 'native') {
+      if (lenis?.isScrolling === 'native') {
         keyboardTargetRef.current = null;
       }
 
@@ -207,15 +207,59 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
       }
     };
 
-    lenis.on('scroll', onLenisScroll);
-    lenis.on('virtual-scroll', onVirtualScroll);
+    if (!isMobileTouch) {
+      lenis = new Lenis({
+        lerp: isMobileViewport ? 0.09 : 0.11,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: isMobileViewport ? 0.78 : 1.0,
+        touchMultiplier: isMobileViewport ? 1.0 : 1.4,
+        autoRaf: false,
+      });
 
-    const onGsapTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      lenisRef.current = lenis;
+      lenis.on('scroll', onLenisScroll);
+      lenis.on('virtual-scroll', onVirtualScroll);
 
-    gsap.ticker.add(onGsapTick);
-    gsap.ticker.lagSmoothing(0);
+      onGsapTick = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      gsap.ticker.add(onGsapTick);
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      let prevScroll = window.scrollY;
+      const syncNativeScroll = () => {
+        nativeScrollRaf = 0;
+        const scroll = window.scrollY;
+        const limit = Math.max(
+          1,
+          document.documentElement.scrollHeight -
+            (window.innerHeight || document.documentElement.clientHeight),
+        );
+        const progress = Math.max(0, Math.min(1, scroll / limit));
+        const velocity = scroll - prevScroll;
+        prevScroll = scroll;
+
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${progress})`;
+        }
+
+        if (listenersRef.current.size > 0) {
+          listenersRef.current.forEach((fn) =>
+            fn({ scroll, limit, progress, velocity }),
+          );
+        }
+      };
+
+      onNativeScroll = () => {
+        if (!nativeScrollRaf) {
+          nativeScrollRaf = window.requestAnimationFrame(syncNativeScroll);
+        }
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      syncNativeScroll();
+    }
 
     // Keep Lenis bounds and ScrollTrigger coordinates synced whenever sections resize
     // (e.g. CardDeal height updates, tab switches, project filters, or lazy images)
@@ -226,7 +270,7 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
       if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       resizeRaf = window.requestAnimationFrame(() => {
         const nextHeight = document.documentElement.scrollHeight;
-        lenis.resize();
+        lenis?.resize();
         if (Math.abs(nextHeight - lastScrollHeight) > 2) {
           lastScrollHeight = nextHeight;
           if (window.matchMedia('(max-width: 639px)').matches) {
@@ -327,15 +371,17 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
     });
 
     const refreshTimer = window.setTimeout(() => {
-      lenis.resize();
+      lenis?.resize();
       ScrollTrigger.refresh();
     }, 120);
 
     return () => {
       window.clearTimeout(refreshTimer);
       if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      if (nativeScrollRaf) window.cancelAnimationFrame(nativeScrollRaf);
       if (mobileRefreshTimer) window.clearTimeout(mobileRefreshTimer);
       if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+      if (onNativeScroll) window.removeEventListener('scroll', onNativeScroll);
       bodyResizeObserver.disconnect();
       window.removeEventListener('resize', scheduleSync);
       window.removeEventListener('portfolio:layout-change', scheduleSync);
@@ -348,10 +394,12 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
         el.style.willChange = '';
       });
       ctx.revert();
-      gsap.ticker.remove(onGsapTick);
-      lenis.off('scroll', onLenisScroll);
-      lenis.off('virtual-scroll', onVirtualScroll);
-      lenis.destroy();
+      if (onGsapTick) gsap.ticker.remove(onGsapTick);
+      if (lenis) {
+        lenis.off('scroll', onLenisScroll);
+        lenis.off('virtual-scroll', onVirtualScroll);
+        lenis.destroy();
+      }
       lenisRef.current = null;
     };
   }, [reducedMotion]);
