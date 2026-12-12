@@ -53,15 +53,23 @@ export function buildRootMetadata(): Metadata {
       canonical: canonicalUrl,
     },
     icons: {
-      icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-      shortcut: '/favicon.svg',
-      apple: [{ url: '/assets/photos/dhruv-portrait.jpg', type: 'image/jpeg' }],
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+        { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: [
+        { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      ],
     },
     openGraph: {
       type: 'website',
       locale: 'en_IN',
       url: canonicalUrl,
-      siteName: 'Dhruv Vawhle — Software Engineer Portfolio',
+      siteName: PROFILE.name,
       title: SITE_TITLE,
       description: SITE_DESCRIPTION,
       images: [
@@ -127,7 +135,7 @@ export function buildProjectMetadata(project: ProjectItem): Metadata {
       type: 'article',
       locale: 'en_IN',
       url: canonicalUrl,
-      siteName: 'Dhruv Vawhle — Software Engineer Portfolio',
+      siteName: PROFILE.name,
       title: `${project.title} — ${project.subtitle} | Dhruv Vawhle`,
       description,
       images: [
@@ -221,7 +229,8 @@ export function buildStructuredDataGraph() {
         '@type': 'WebSite',
         '@id': websiteId,
         url: canonicalUrl,
-        name: SITE_TITLE,
+        name: PROFILE.name,
+        alternateName: ['Dhruv Vawhle Portfolio', 'dhruvvawhle.vercel.app'],
         description: SITE_DESCRIPTION,
         inLanguage: 'en-IN',
         publisher: { '@id': personId },

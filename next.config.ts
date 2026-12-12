@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'motion', 'gsap'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/resume.pdf',
+        destination: '/assets/aistudio/Dhruv_Vawhle_Resume_29-11-2026_155a5042.pdf',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
