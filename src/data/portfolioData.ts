@@ -135,7 +135,7 @@ export const PROFILE = {
   links: {
     linkedin: 'https://linkedin.com/in/dhruv-vawhle-277b2b2b8',
     github: 'https://github.com/DhruvVawhle',
-    liveResume: '/assets/aistudio/Dhruv_Vawhle_Resume_29-11-2026_155a5042.pdf',
+    liveResume: '/assets/aistudio/Dhruv_Vawhle_Resume_13-12-2026_62c9d484.pdf',
     livePortfolio: 'https://dhruvvawhle.vercel.app',
   },
   education: {

@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/resume.pdf',
-        destination: '/assets/aistudio/Dhruv_Vawhle_Resume_29-11-2026_155a5042.pdf',
+        destination: '/assets/aistudio/Dhruv_Vawhle_Resume_13-12-2026_62c9d484.pdf',
         permanent: true,
       },
     ];

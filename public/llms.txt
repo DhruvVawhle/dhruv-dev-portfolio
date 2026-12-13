@@ -10,7 +10,7 @@
 - **Email:** dhruvawhle@gmail.com
 - **GitHub:** https://github.com/DhruvVawhle
 - **LinkedIn:** https://linkedin.com/in/dhruv-vawhle-277b2b2b8
-- **Resume:** /assets/aistudio/Dhruv_Vawhle_Resume_29-11-2026_155a5042.pdf
+- **Resume:** /assets/aistudio/Dhruv_Vawhle_Resume_13-12-2026_62c9d484.pdf
 - **Structured JSON API:** /api/profile
 
 ## Core Technical Stack
