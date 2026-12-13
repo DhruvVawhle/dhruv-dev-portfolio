@@ -195,7 +195,7 @@ export const PROJECTS: ProjectItem[] = [
       'Upstash Redis',
     ],
     githubRepository: 'https://github.com/DhruvVawhle/PromptShield',
-    liveDemo: null,
+    liveDemo: 'https://promptshield-guard.vercel.app/',
     highlights: [
       'Runs a zero-dependency heuristic scanner in under 15ms with root stemming (-ing, -ed, -ation, -ment) and Unicode, Base64, and Hex decoding.',
       'Scores prompts on a deterministic 0–100 risk scale and enforces ALLOW, WARN, SANITIZE, or BLOCK policies per route.',

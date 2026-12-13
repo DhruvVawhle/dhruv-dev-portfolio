@@ -20,7 +20,7 @@
 - **Developer Tools:** VS Code, Antigravity, Git, GitHub, Postman
 
 ## Featured Engineering Projects
-1. **PromptShield** — Real-time LLM Security & Prompt Injection Firewall (Zero-dependency heuristic scanner under 15ms, 0–100 deterministic risk scoring, ALLOW/WARN/SANITIZE/BLOCK policies, OWASP LLM Top 10 defense). Repo: https://github.com/DhruvVawhle/PromptShield
+1. **PromptShield** — Real-time LLM Security & Prompt Injection Firewall (Zero-dependency heuristic scanner under 15ms, 0–100 deterministic risk scoring, ALLOW/WARN/SANITIZE/BLOCK policies, OWASP LLM Top 10 defense). Live: https://promptshield-guard.vercel.app/ | Repo: https://github.com/DhruvVawhle/PromptShield
 2. **KrishiSaathi** — AI-Driven Agricultural Platform with ARIMA Mandi Price Forecasting & Registered Software Copyright (India Copyright Office). Live: https://krishisaathi-web.vercel.app/
 3. **CampusAI** — Smart Campus Kiosk & Multi-Agent RAG Assistant (Frontend & kiosk UX led by Dhruv Vawhle).
 4. **Brain Tumor Detection (XAI)** — Deep Learning MRI Classification with Grad-CAM Explainability. Live: https://brain-tumor-detection-xai.streamlit.app
