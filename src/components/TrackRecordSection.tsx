@@ -7,6 +7,7 @@ import {
 } from '../data/certificatesData';
 import { CardDeal, type DealCard } from './ui/card-deal';
 import { TextReveal } from './ui/text-reveal';
+import { getProjectTechIcon } from '../lib/projectTechIcons';
 
 type PracticeTab = 'internships' | 'hackathons';
 
@@ -176,6 +177,65 @@ function resolvePrimaryImageAsset(
   return imageAsset ?? null;
 }
 
+function PracticeStackList({
+  title,
+  stackLine,
+  compact = false,
+}: {
+  title: string;
+  stackLine: string;
+  compact?: boolean;
+}) {
+  const items = stackLine
+    .split('·')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return (
+    <ul
+      aria-label={`Technologies and skills for ${title}`}
+      className={`flex flex-wrap items-center ${
+        compact
+          ? 'gap-x-[2.6cqw] gap-y-[1.25cqw]'
+          : 'gap-x-[2.9cqw] gap-y-[1.5cqw]'
+      }`}
+    >
+      {items.map((tech) => {
+        const iconMeta = getProjectTechIcon(tech);
+        return (
+          <li
+            key={tech}
+            className={`inline-flex items-center gap-[1.15cqw] font-medium leading-[1.2] text-zinc-800 whitespace-nowrap ${
+              compact ? 'text-[2.85cqw]' : 'text-[3.05cqw]'
+            }`}
+          >
+            {iconMeta?.logoUrl ? (
+              <img
+                src={iconMeta.logoUrl}
+                alt=""
+                aria-hidden="true"
+                width={16}
+                height={16}
+                loading="lazy"
+                decoding="async"
+                className={`${
+                  compact ? 'h-[3.25cqw] w-[3.25cqw]' : 'h-[3.5cqw] w-[3.5cqw]'
+                } object-contain shrink-0`}
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="h-[1.05cqw] w-[1.05cqw] rounded-full bg-zinc-400 shrink-0"
+              />
+            )}
+            <span>{tech}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function buildDealCards(
   records: PracticeCardRecord[],
   onSelectCertificate: (certificateId: string) => void,
@@ -225,9 +285,11 @@ function buildDealCards(
               <p className="text-[3.35cqw] leading-[1.42] text-zinc-900">
                 {item.summary}
               </p>
-              <p className="text-[3.05cqw] font-medium leading-[1.32] text-zinc-700">
-                {item.stackLine}
-              </p>
+              <PracticeStackList
+                title={item.title}
+                stackLine={item.stackLine}
+                compact
+              />
             </div>
           </div>
         </div>
@@ -264,9 +326,7 @@ function buildDealCards(
               <p className="text-[3.6cqw] leading-[1.45] text-zinc-900">
                 {item.summary}
               </p>
-              <p className="text-[3.15cqw] font-medium leading-[1.32] text-zinc-700">
-                {item.stackLine}
-              </p>
+              <PracticeStackList title={item.title} stackLine={item.stackLine} />
             </div>
           </div>
         </div>

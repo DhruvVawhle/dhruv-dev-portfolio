@@ -202,7 +202,7 @@ export default function CredentialsSection({
                         indexLabel={folder.indexLabel}
                         label={folder.label}
                         credits={folder.credits}
-                        meta=""
+                        meta={`${folder.records.length} ${folder.records.length === 1 ? 'file' : 'files'}`}
                         clickOnly
                         open={isOpen}
                         onOpenChange={(nextOpen) => {

@@ -14,6 +14,14 @@ export function getProjectTechIcon(tech: string): TechIconMeta | null {
     return { logoUrl: `${TECH_ICON_BASE}/typescript.svg` };
   if (key.includes('javascript'))
     return { logoUrl: `${TECH_ICON_BASE}/javascript.svg` };
+  if (key.includes('html'))
+    return { logoUrl: `${TECH_ICON_BASE}/html5.svg` };
+  if (key.includes('css'))
+    return { logoUrl: `${TECH_ICON_BASE}/css3.svg` };
+  if (key.includes('github'))
+    return { logoUrl: `${TECH_ICON_BASE}/github.svg`, invertOnDark: true };
+  if (/\bgit\b/.test(key))
+    return { logoUrl: `${TECH_ICON_BASE}/git.svg` };
   if (key.includes('tailwind'))
     return { logoUrl: `${TECH_ICON_BASE}/tailwindcss.svg` };
   if (key.includes('react'))
@@ -40,6 +48,16 @@ export function getProjectTechIcon(tech: string): TechIconMeta | null {
     return { logoUrl: `${TECH_ICON_BASE}/streamlit.svg` };
   if (key.includes('scikit'))
     return { logoUrl: `${TECH_ICON_BASE}/scikitlearn.svg` };
+  if (key.includes('pandas'))
+    return { logoUrl: `${TECH_ICON_BASE}/pandas.svg`, invertOnDark: true };
+  if (key.includes('matplotlib'))
+    return { logoUrl: `${TECH_ICON_BASE}/matplotlib.svg` };
+  if (key.includes('seaborn'))
+    return { logoUrl: `${TECH_ICON_BASE}/seaborn.svg` };
+  if (key.includes('whatsapp'))
+    return { logoUrl: `${TECH_ICON_BASE}/whatsapp.svg` };
+  if (/\bn8n\b/.test(key))
+    return { logoUrl: `${TECH_ICON_BASE}/n8n.svg` };
   if (key.includes('python'))
     return { logoUrl: `${TECH_ICON_BASE}/python.svg` };
   if (key.includes('groq'))

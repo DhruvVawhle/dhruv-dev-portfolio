@@ -184,7 +184,35 @@ export default function ProjectsSection({
 
         {/* Rounded Pill Category Toggle & Search Input */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-200/90 dark:border-zinc-800/90">
-          <div className="max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Mobile (< 640px): All categories visible cleanly in 2 centered rows (no clipping or side-scroll) */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by domain"
+            className="sm:hidden flex flex-wrap items-center justify-center gap-2"
+          >
+            {CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`inline-flex items-center justify-center min-h-[38px] px-3.5 py-2 text-xs font-medium rounded-full border transition-all duration-200 whitespace-nowrap cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-white ${
+                    isActive
+                      ? 'bg-zinc-950 border-zinc-950 text-white dark:bg-zinc-50 dark:border-zinc-50 dark:text-zinc-950 shadow-[0_3px_10px_rgba(0,0,0,0.14)]'
+                      : 'bg-zinc-100/90 border-zinc-200/90 text-zinc-700 dark:bg-zinc-900/90 dark:border-zinc-800 dark:text-zinc-300'
+                  }`}
+                >
+                  <span>{category}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Tablet & Desktop (>= 640px): Single-row sliding-pill toggle bar */}
+          <div className="hidden sm:block max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div
               ref={tabListRef}
               role="tablist"

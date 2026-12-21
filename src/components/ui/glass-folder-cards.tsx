@@ -1189,8 +1189,12 @@ const GF_CSS = `
 .gf-root:not([data-click-only="true"]):hover,
 .gf-root:not([data-click-only="true"]):focus-within { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
 .gf-root[data-open] { z-index: 30; --gf-hinge: -24deg; --gf-lift: -96px; --gf-spread: 38px; --gf-fan: 4.5deg; --gf-stack: 32px; }
-.gf-root[data-click-only="true"] { --gf-hinge: 0deg; --gf-lift: 96px; --gf-spread: 0px; --gf-fan: 0deg; --gf-stack: 0px; }
+.gf-root[data-click-only="true"] { --gf-hinge: -9deg; --gf-lift: -32px; --gf-spread: 14px; --gf-fan: 2.2deg; --gf-stack: 9px; }
+.gf-root[data-click-only="true"]:not([data-open]):hover { --gf-hinge: -14deg; --gf-lift: -50px; --gf-spread: 20px; --gf-fan: 3deg; --gf-stack: 18px; }
 .gf-root[data-click-only="true"][data-open] { --gf-hinge: -22deg; --gf-lift: -84px; --gf-spread: 26px; --gf-fan: 3.2deg; --gf-stack: 38px; }
+@media (max-width: 639px) {
+  .gf-root[data-click-only="true"][data-open] { --gf-hinge: -20deg; --gf-lift: -78px; --gf-spread: 12px; --gf-fan: 1.6deg; --gf-stack: 36px; }
+}
 
 .gf-stage {
   position: absolute;
@@ -1302,13 +1306,13 @@ canvas.gf-art[data-ready] { opacity: 1; filter: none; }
     visibility 0s;
 }
 .gf-root[data-click-only="true"]:not([data-open]) .gf-sheet {
-  opacity: 0;
-  visibility: hidden;
+  opacity: 1;
+  visibility: visible;
   pointer-events: none;
   transition:
-    transform .45s var(--gf-ease),
-    opacity .22s var(--gf-ease),
-    visibility 0s .24s;
+    transform .58s var(--gf-spring) calc(var(--gf-depth) * 30ms),
+    box-shadow .35s var(--gf-ease),
+    translate .9s var(--gf-ease);
 }
 .gf-root[data-click-only="true"][data-open] .gf-sheet {
   opacity: 1;

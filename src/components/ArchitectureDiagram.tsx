@@ -106,8 +106,11 @@ export default function ArchitectureDiagram({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
-        <span>
+        <span className="hidden sm:inline">
           Select any node or step below to trace its data path.
+        </span>
+        <span className="sm:hidden">
+          Tap any step below to highlight its connections.
         </span>
         <span className="font-mono text-zinc-600 dark:text-zinc-400">
           {String(positionedNodes.length).padStart(2, '0')} nodes ·{' '}
@@ -115,10 +118,10 @@ export default function ArchitectureDiagram({
         </span>
       </div>
 
-      {/* Unified Blueprint Frame (Balanced SVG Topology + Full Numbered Node Breakdown) */}
+      {/* Unified Blueprint Frame (Balanced SVG Topology on tablet/desktop + Native Vertical Pipeline on mobile) */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-50 dark:bg-[#0D0D10]">
-        {/* Interactive System Flow Diagram */}
-        <div className="overflow-x-auto border-b border-zinc-200 dark:border-zinc-800">
+        {/* Interactive System Flow Diagram (tablet & desktop only — avoids clipped horizontal scroll on phones) */}
+        <div className="hidden sm:block overflow-x-auto border-b border-zinc-200 dark:border-zinc-800">
           <svg
             viewBox={`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`}
             role="img"

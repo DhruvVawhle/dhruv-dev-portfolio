@@ -145,13 +145,13 @@ export default async function ProjectCaseStudyPage({
             </p>
 
             {/* Primary Action Links */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-1">
               {project.liveDemo && (
                 <a
                   href={project.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] sm:min-h-0 px-4 py-2.5 rounded-xl sm:rounded-lg bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white text-sm font-semibold sm:font-medium transition-colors"
                 >
                   <Globe className="w-4 h-4" aria-hidden="true" />
                   <span>Open live deployment</span>
@@ -162,7 +162,7 @@ export default async function ProjectCaseStudyPage({
                 href={project.githubRepository}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 rounded-xl sm:rounded-lg text-sm font-medium transition-colors ${
                   project.liveDemo
                     ? 'border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 hover:border-zinc-950 dark:hover:border-zinc-400'
                     : 'bg-zinc-950 hover:bg-blue-700 dark:bg-zinc-50 dark:hover:bg-blue-500 text-white dark:text-zinc-950 dark:hover:text-white'
@@ -176,7 +176,7 @@ export default async function ProjectCaseStudyPage({
                   href={project.datasetLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-950 dark:hover:border-zinc-400 text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 rounded-xl sm:rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-950 dark:hover:border-zinc-400 text-sm font-medium transition-colors"
                 >
                   <Database className="w-4 h-4" aria-hidden="true" />
                   <span>View dataset</span>
@@ -223,14 +223,17 @@ export default async function ProjectCaseStudyPage({
             </figure>
           )}
 
-          {/* Metrics Strip */}
+          {/* Metrics Strip: crisp 2x2 cards on mobile, hairline 4-col strip on desktop */}
           <section
             aria-label="Key project metrics"
-            className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-zinc-200 dark:border-zinc-800"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-6 sm:py-6 sm:border-y sm:border-zinc-200 sm:dark:border-zinc-800"
           >
             {project.metrics.map((metric) => (
-              <div key={metric.label} className="space-y-1">
-                <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-zinc-950 dark:text-zinc-50">
+              <div
+                key={metric.label}
+                className="rounded-xl sm:rounded-none border border-zinc-200/80 dark:border-zinc-800/80 sm:border-0 bg-white dark:bg-[#111114] sm:bg-transparent sm:dark:bg-transparent p-3.5 sm:p-0 space-y-1"
+              >
+                <p className="font-mono tabular-nums text-xl sm:text-3xl font-semibold text-zinc-950 dark:text-zinc-50 leading-tight">
                   {metric.value}
                   {metric.suffix && (
                     <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 ml-0.5">
@@ -238,7 +241,7 @@ export default async function ProjectCaseStudyPage({
                     </span>
                   )}
                 </p>
-                <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <p className="text-[11.5px] sm:text-xs font-medium leading-snug text-zinc-600 dark:text-zinc-400">
                   {metric.label}
                 </p>
               </div>
@@ -382,14 +385,14 @@ export default async function ProjectCaseStudyPage({
             </h2>
             <ul
               aria-label={`Technologies used in ${project.title}`}
-              className="flex flex-wrap items-center gap-x-5 gap-y-3"
+              className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-3"
             >
               {project.technologies.map((tech) => {
                 const iconMeta = getProjectTechIcon(tech);
                 return (
                   <li
                     key={tech}
-                    className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap"
+                    className="flex sm:inline-flex items-center gap-2 rounded-lg sm:rounded-none border border-zinc-200/80 dark:border-zinc-800/80 sm:border-0 bg-white dark:bg-[#111114] sm:bg-transparent sm:dark:bg-transparent px-2.5 py-2 sm:p-0 font-mono text-[11.5px] sm:text-sm font-medium text-zinc-900 dark:text-zinc-100 min-w-0"
                   >
                     {iconMeta?.logoUrl ? (
                       <img
@@ -400,7 +403,7 @@ export default async function ProjectCaseStudyPage({
                         height={17}
                         loading="lazy"
                         decoding="async"
-                        className={`w-[17px] h-[17px] object-contain shrink-0 ${
+                        className={`w-4 h-4 sm:w-[17px] sm:h-[17px] object-contain shrink-0 ${
                           iconMeta.invertOnDark
                             ? 'dark:invert dark:brightness-200'
                             : ''
@@ -409,7 +412,7 @@ export default async function ProjectCaseStudyPage({
                     ) : iconMeta?.iconKey ? (
                       <TechBrandIcon
                         name={iconMeta.iconKey}
-                        className="w-[17px] h-[17px] shrink-0"
+                        className="w-4 h-4 sm:w-[17px] sm:h-[17px] shrink-0"
                       />
                     ) : (
                       <span
@@ -417,7 +420,7 @@ export default async function ProjectCaseStudyPage({
                         className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 shrink-0"
                       />
                     )}
-                    <span>{tech}</span>
+                    <span className="truncate sm:whitespace-nowrap">{tech}</span>
                   </li>
                 );
               })}
