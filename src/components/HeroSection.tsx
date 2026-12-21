@@ -145,6 +145,13 @@ const ML_AI_SLOT: LogoSlotItem[] = [
     tileBg: 'bg-[#18181B]',
   },
   {
+    id: 'opencode',
+    label: 'OpenCode',
+    techName: 'OpenCode',
+    logoUrl: `${TECH_ICON}/opencode.svg`,
+    tileBg: 'bg-white',
+  },
+  {
     id: 'chatgpt',
     label: 'ChatGPT',
     techName: 'ChatGPT',

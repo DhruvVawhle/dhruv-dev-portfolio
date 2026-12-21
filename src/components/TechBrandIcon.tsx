@@ -438,6 +438,19 @@ export default function TechBrandIcon({
         </svg>
       );
 
+    case 'OpenCode':
+      return (
+        <svg viewBox="64 64 384 384" fill="none" className={className} aria-hidden="true">
+          <path d="M320 224V352H192V224H320Z" fill="#CFCECD" />
+          <path
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+
     case 'VS Code':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">

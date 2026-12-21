@@ -16,7 +16,7 @@
 ## Core Technical Stack
 - **Languages & Frontend:** Python, TypeScript, JavaScript, SQL, HTML5, CSS3, React.js, Next.js, Vite, Tailwind CSS, Framer Motion, WebSockets
 - **Backend, Databases & Cloud:** Node.js, Express.js, Flask, MongoDB, Firebase (Auth & Firestore), MySQL, SQLite, REST APIs, AWS, Google Cloud (GCP), Vercel, Docker
-- **AI/ML & Security:** TensorFlow/Keras, scikit-learn, pandas, NumPy, statsmodels, ARIMA Forecasting, Gemini API, ChatGPT, Claude, Claude Code, Groq LLM, Prompt Injection Defense, OWASP LLM Top 10
+- **AI/ML & Security:** TensorFlow/Keras, scikit-learn, pandas, NumPy, statsmodels, ARIMA Forecasting, Gemini API, ChatGPT, Claude, Claude Code, OpenCode, Groq LLM, Prompt Injection Defense, OWASP LLM Top 10
 - **Developer Tools:** VS Code, Antigravity, Git, GitHub, Postman
 
 ## Featured Engineering Projects

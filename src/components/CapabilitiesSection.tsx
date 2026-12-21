@@ -74,6 +74,7 @@ const ROW_THREE_TECH: RibbonTechItem[] = [
   { name: 'ChatGPT', iconKey: 'ChatGPT', logoUrl: `${TECH_ICON}/openai.svg`, invertOnDark: true },
   { name: 'Claude', iconKey: 'Claude', logoUrl: `${TECH_ICON}/claude.svg` },
   { name: 'Claude Code', iconKey: 'Claude Code', logoUrl: `${TECH_ICON}/claudecode.svg` },
+  { name: 'OpenCode', iconKey: 'OpenCode', logoUrl: `${TECH_ICON}/opencode.svg`, invertOnDark: true },
   { name: 'Groq LLM', iconKey: 'Groq', logoUrl: `${TECH_ICON}/groq.svg` },
   { name: 'Prompt Injection Defense', iconKey: 'Prompt Injection Defense' },
   { name: 'OWASP LLM Top 10', iconKey: 'OWASP LLM Top 10', logoUrl: `${TECH_ICON}/owasp.svg`, invertOnDark: true },

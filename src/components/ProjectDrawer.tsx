@@ -6,6 +6,8 @@ import ArchitectureDiagram from './ArchitectureDiagram';
 import { GitHubLogo } from './BrandMarkIcons';
 import ProjectReportNote from './ProjectReportNote';
 import { KineticArrow } from './ui/animated-icons';
+import TechBrandIcon from './TechBrandIcon';
+import { getProjectTechIcon } from '../lib/projectTechIcons';
 
 interface ProjectDrawerProps {
   project: ProjectItem | null;
@@ -376,14 +378,53 @@ export default function ProjectDrawer({
             </section>
           )}
 
-          {/* Unboxed Stack */}
-          <section className="space-y-2 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+          {/* Stack with Official Brand Icons */}
+          <section className="space-y-3 pt-6 border-t border-zinc-200 dark:border-zinc-800">
             <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Stack
             </h3>
-            <p className="font-mono text-xs sm:text-[13px] font-medium leading-relaxed text-zinc-900 dark:text-zinc-100">
-              {project.technologies.join(' · ')}
-            </p>
+            <ul
+              aria-label={`Technologies used in ${project.title}`}
+              className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2.5"
+            >
+              {project.technologies.map((tech) => {
+                const iconMeta = getProjectTechIcon(tech);
+                return (
+                  <li
+                    key={tech}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-[13px] font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap"
+                  >
+                    {iconMeta?.logoUrl ? (
+                      <img
+                        src={iconMeta.logoUrl}
+                        alt=""
+                        aria-hidden="true"
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-4 h-4 object-contain shrink-0 ${
+                          iconMeta.invertOnDark
+                            ? 'dark:invert dark:brightness-200'
+                            : ''
+                        }`}
+                      />
+                    ) : iconMeta?.iconKey ? (
+                      <TechBrandIcon
+                        name={iconMeta.iconKey}
+                        className="w-4 h-4 shrink-0"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 shrink-0"
+                      />
+                    )}
+                    <span>{tech}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         </div>
       </div>

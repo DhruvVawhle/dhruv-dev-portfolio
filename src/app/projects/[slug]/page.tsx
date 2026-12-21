@@ -8,6 +8,8 @@ import {
   buildProjectMetadata,
   buildProjectStructuredData,
 } from '../../../lib/seo';
+import TechBrandIcon from '../../../components/TechBrandIcon';
+import { getProjectTechIcon } from '../../../lib/projectTechIcons';
 
 export const dynamicParams = false;
 
@@ -374,13 +376,52 @@ export default async function ProjectCaseStudyPage({
           )}
 
           {/* Technology Stack */}
-          <section className="space-y-3 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+          <section className="space-y-3.5 pt-8 border-t border-zinc-200 dark:border-zinc-800">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
               Technology stack
             </h2>
-            <p className="font-mono text-sm font-medium leading-relaxed text-zinc-900 dark:text-zinc-100">
-              {project.technologies.join(' · ')}
-            </p>
+            <ul
+              aria-label={`Technologies used in ${project.title}`}
+              className="flex flex-wrap items-center gap-x-5 gap-y-3"
+            >
+              {project.technologies.map((tech) => {
+                const iconMeta = getProjectTechIcon(tech);
+                return (
+                  <li
+                    key={tech}
+                    className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap"
+                  >
+                    {iconMeta?.logoUrl ? (
+                      <img
+                        src={iconMeta.logoUrl}
+                        alt=""
+                        aria-hidden="true"
+                        width={17}
+                        height={17}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-[17px] h-[17px] object-contain shrink-0 ${
+                          iconMeta.invertOnDark
+                            ? 'dark:invert dark:brightness-200'
+                            : ''
+                        }`}
+                      />
+                    ) : iconMeta?.iconKey ? (
+                      <TechBrandIcon
+                        name={iconMeta.iconKey}
+                        className="w-[17px] h-[17px] shrink-0"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 shrink-0"
+                      />
+                    )}
+                    <span>{tech}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         </article>
 
