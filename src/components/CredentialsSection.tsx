@@ -100,7 +100,7 @@ function useResponsiveFolderWidth(): number {
   useEffect(() => {
     const sync = () => {
       const vw = window.innerWidth;
-      if (vw < 400) setWidth(282);
+      if (vw < 768) setWidth(Math.max(244, Math.min(308, vw - 88)));
       else if (vw < 1280) setWidth(310);
       else setWidth(320);
     };
@@ -138,8 +138,8 @@ export default function CredentialsSection({
   }, []);
 
   return (
-    <ScrollZoom className="w-full py-16 sm:py-20 lg:py-24 overflow-x-clip">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-8 sm:space-y-10">
+    <ScrollZoom className="w-full py-12 md:py-20 lg:py-24 overflow-x-clip">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 space-y-6 md:space-y-10">
         {/* Centered Editorial Header */}
         <div data-zoom-header-trigger>
           <div
@@ -171,7 +171,7 @@ export default function CredentialsSection({
           <div data-zoom-stage-enter className="will-change-transform">
             <div
               data-zoom-stage-exit
-              className="relative rounded-[28px] sm:rounded-[32px] lg:rounded-[36px] border border-zinc-200/85 dark:border-zinc-800/85 bg-zinc-50/80 dark:bg-[#0C0C10] px-4 sm:px-8 lg:px-10 pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-12 overflow-hidden transition-colors duration-200 will-change-transform"
+              className="relative rounded-[24px] md:rounded-[32px] lg:rounded-[36px] border border-zinc-200/85 dark:border-zinc-800/85 bg-zinc-50/80 dark:bg-[#0C0C10] px-5 md:px-8 lg:px-10 pt-6 pb-6 md:pt-32 lg:pt-36 md:pb-12 overflow-hidden transition-colors duration-200 will-change-transform"
             >
               {/* Dotted surface texture with subtle counter-scale optical depth */}
               <div
@@ -185,7 +185,7 @@ export default function CredentialsSection({
                 }}
               />
 
-              <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-end justify-items-center gap-x-8 lg:gap-x-10 gap-y-24 xl:gap-y-12">
+              <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-end justify-items-center gap-x-8 lg:gap-x-10 gap-y-6 md:gap-y-24 xl:gap-y-12">
                 {folders.map((folder) => {
                   const isOpen = openFolderId === folder.id;
                   return (
@@ -194,8 +194,8 @@ export default function CredentialsSection({
                       data-zoom-item
                       className={
                         isOpen
-                          ? 'relative z-20 will-change-transform'
-                          : 'relative z-0 will-change-transform'
+                          ? 'relative z-20 max-md:mt-[80px] transition-[margin] duration-300 ease-out will-change-transform'
+                          : 'relative z-0 max-md:mt-0 transition-[margin] duration-300 ease-out will-change-transform'
                       }
                     >
                       <GlassFolder

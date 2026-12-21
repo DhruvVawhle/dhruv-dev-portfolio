@@ -159,7 +159,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
   return (
     <div
       className={cn(
-        'relative w-full overflow-hidden bg-[#D9D9DC] dark:bg-[#101014] py-16 sm:py-24 lg:py-28',
+        'relative w-full overflow-hidden bg-[#D9D9DC] dark:bg-[#101014] py-10 sm:py-24 lg:py-28',
         className,
       )}
     >
@@ -208,16 +208,16 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
       </div>
 
       {/* Main 2-Column Content Container */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-end">
           {/* Left Column: Restrained Display Title */}
-          <div className="lg:col-span-6 lg:pb-8 space-y-4">
+          <div className="lg:col-span-6 lg:pb-8 space-y-1.5 sm:space-y-4">
             <TextReveal
               as="h2"
               id="contact-heading"
               duration={0.8}
               stagger={0.08}
-              className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.1] text-zinc-950 dark:text-white max-w-md"
+              className="font-display text-[1.7rem] sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.1] text-zinc-950 dark:text-white max-w-md"
             >
               {title}
             </TextReveal>
@@ -226,7 +226,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
               delay={0.12}
               stagger={0.075}
               duration={0.74}
-              className="text-sm sm:text-[15px] text-zinc-950/90 dark:text-zinc-200/90 max-w-md leading-relaxed"
+              className="text-[13px] sm:text-[15px] text-zinc-950/90 dark:text-zinc-200/90 max-w-md leading-snug sm:leading-relaxed"
             >
               Available for software engineering roles, full-stack work, and applied AI collaborations in Mumbai or remote.
             </TextReveal>
@@ -234,43 +234,43 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
 
           {/* Right Column: Elevated Floating Contact Card */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-[30px] sm:rounded-[34px] lg:rounded-[36px] bg-white/96 dark:bg-[#111114]/96 backdrop-blur-md border border-black/[0.06] dark:border-zinc-800 shadow-[0_24px_70px_rgba(0,0,0,0.16)] p-5 sm:p-7 lg:p-8 overflow-hidden">
+            <div className="relative rounded-[24px] sm:rounded-[34px] lg:rounded-[36px] bg-white/96 dark:bg-[#111114]/96 backdrop-blur-md border border-black/[0.06] dark:border-zinc-800 shadow-[0_24px_70px_rgba(0,0,0,0.16)] p-4 sm:p-7 lg:p-8 overflow-hidden">
               {/* Subtle warm blush accent inside upper-right card corner (faithful to reference) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-6 right-10 w-36 h-36 rounded-full bg-orange-200/45 dark:bg-orange-500/12 blur-xl"
               />
 
-              <div className="relative space-y-6">
+              <div className="relative space-y-4 sm:space-y-6">
                 {/* Card Header & Direct Contact Block */}
-                <div className="space-y-4">
+                <div className="space-y-2.5 sm:space-y-4">
                   <TextReveal
                     as="h3"
                     delay={0.1}
                     duration={0.74}
-                    className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50"
+                    className="font-display text-lg sm:text-2xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50"
                   >
                     {mainMessage}
                   </TextReveal>
 
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <p className="text-[11px] sm:text-xs font-medium text-zinc-600 dark:text-zinc-400">
                       Mail me at
                     </p>
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-2.5">
                       <button
                         type="button"
                         onClick={() => focusNameInput(0)}
-                        className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-zinc-950 dark:text-zinc-50 hover:text-[#E04600] dark:hover:text-[#FF7A33] transition-colors break-all sm:break-normal cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
+                        className="inline-flex items-center gap-1.5 sm:gap-2 text-[13.5px] sm:text-[15px] font-semibold text-zinc-950 dark:text-zinc-50 hover:text-[#E04600] dark:hover:text-[#FF7A33] transition-colors break-all sm:break-normal cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5500] rounded-sm"
                       >
-                        <MailIcon size={17} />
+                        <MailIcon size={16} />
                         <span>{contactEmail}</span>
                       </button>
                       {onCopyEmail && (
                         <button
                           type="button"
                           onClick={onCopyEmail}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-[8px] border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 shrink-0 min-h-[32px] sm:min-h-0 px-2.5 sm:px-2 py-1 rounded-[8px] border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
                         >
                           {copiedEmail ? (
                             <>
@@ -289,8 +289,8 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   </div>
 
                   {socialLinks.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                      <span className="text-xs text-zinc-600 dark:text-zinc-400 mr-1">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
+                      <span className="text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 mr-0.5 sm:mr-1">
                         or
                       </span>
                       {socialLinks.map((social) => {
@@ -328,7 +328,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                 <div className="h-px w-full bg-zinc-200/80 dark:bg-zinc-800/80" />
 
                 {/* Structured Message Form */}
-                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4" noValidate>
                   {/* Hidden anti-spam honeypot */}
                   <div className="sr-only" aria-hidden="true">
                     <label htmlFor="contact-website">Website</label>
@@ -343,15 +343,15 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                     />
                   </div>
 
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="hidden sm:block text-sm text-zinc-600 dark:text-zinc-400">
                     Leave a brief note or report directly to my inbox
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div className="space-y-1 sm:space-y-1.5">
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-semibold text-zinc-900 dark:text-zinc-200"
+                        className="block text-[11.5px] sm:text-xs font-semibold text-zinc-900 dark:text-zinc-200"
                       >
                         Your name
                       </label>
@@ -364,16 +364,16 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         placeholder="Your name"
                         disabled={isSubmitting}
                         className={cn(
-                          'w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-all disabled:opacity-60',
+                          'w-full min-h-[44px] sm:min-h-0 px-3 py-2 sm:px-3.5 sm:py-2.5 text-base sm:text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-all disabled:opacity-60',
                           highlightForm && 'ring-2 ring-[#FF5500]/65 border-[#FF5500] dark:border-[#FF5500]',
                         )}
                       />
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-1 sm:space-y-1.5">
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-semibold text-zinc-900 dark:text-zinc-200"
+                        className="block text-[11.5px] sm:text-xs font-semibold text-zinc-900 dark:text-zinc-200"
                       >
                         Email
                       </label>
@@ -384,15 +384,15 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
                         disabled={isSubmitting}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60"
+                        className="w-full min-h-[44px] sm:min-h-0 px-3 py-2 sm:px-3.5 sm:py-2.5 text-base sm:text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="contact-category"
-                      className="block text-xs font-semibold text-zinc-900 dark:text-zinc-200"
+                      className="block text-[11.5px] sm:text-xs font-semibold text-zinc-900 dark:text-zinc-200"
                     >
                       Category
                     </label>
@@ -401,7 +401,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                       value={category}
                       onChange={(e) => setCategory(e.target.value as NoteCategory)}
                       disabled={isSubmitting}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60 cursor-pointer"
+                      className="w-full min-h-[44px] sm:min-h-0 px-3 py-2 sm:px-3.5 sm:py-2.5 text-base sm:text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors disabled:opacity-60 cursor-pointer"
                     >
                       {NOTE_CATEGORIES.map((item) => (
                         <option key={item} value={item}>
@@ -411,21 +411,21 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                     </select>
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-semibold text-zinc-900 dark:text-zinc-200"
+                      className="block text-[11.5px] sm:text-xs font-semibold text-zinc-900 dark:text-zinc-200"
                     >
                       Note or message
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={4}
+                      rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Briefly describe your project idea, feedback, role, or issue..."
                       disabled={isSubmitting}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors resize-y disabled:opacity-60"
+                      className="w-full min-h-[82px] sm:min-h-[106px] px-3 py-2 sm:px-3.5 sm:py-2.5 text-base sm:text-sm rounded-[10px] sm:rounded-[12px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0E] text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-300 transition-colors resize-y disabled:opacity-60"
                     />
                   </div>
 
@@ -464,7 +464,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   )}
 
                   {/* Full-width Primary Dark CTA with handmade paper-plane throw animation */}
-                  <div className="space-y-2.5 pt-1">
+                  <div className="space-y-1.5 sm:space-y-2.5 pt-0.5 sm:pt-1">
                     <div className="relative overflow-visible">
                       <PaperPlaneLaunchOverlay
                         launchId={launchId}
@@ -474,7 +474,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                       <button
                         type="submit"
                         disabled={isSubmitting || isLaunching}
-                        className="group relative w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] sm:rounded-[12px] bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-medium transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-white [-webkit-tap-highlight-color:transparent]"
+                        className="group relative w-full min-h-[46px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-[10px] sm:rounded-[12px] bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-medium transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-white [-webkit-tap-highlight-color:transparent]"
                       >
                         {isLaunching ? (
                           <span>Sending note…</span>
@@ -524,7 +524,7 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                             message: message.trim(),
                           })
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+                        className="w-full min-h-[38px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 py-1 sm:py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors cursor-pointer"
                       >
                         {copiedDraft ? (
                           <>
