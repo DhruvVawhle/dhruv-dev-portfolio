@@ -331,12 +331,13 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                 <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4" noValidate>
                   {/* Hidden anti-spam honeypot */}
                   <div className="sr-only" aria-hidden="true">
-                    <label htmlFor="contact-website">Website</label>
+                    <label htmlFor="contact-website" aria-hidden="true">Website</label>
                     <input
                       id="contact-website"
                       type="text"
                       name="website"
                       tabIndex={-1}
+                      aria-hidden="true"
                       autoComplete="off"
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}

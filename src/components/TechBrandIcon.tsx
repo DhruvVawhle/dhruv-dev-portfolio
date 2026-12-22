@@ -160,6 +160,7 @@ export default function TechBrandIcon({
             y="15"
             textAnchor="middle"
             fill="#FAFAFA"
+            aria-hidden="true"
             className="font-mono font-bold"
             style={{ fontSize: '9.5px' }}
           >
@@ -292,6 +293,7 @@ export default function TechBrandIcon({
             y="19"
             textAnchor="middle"
             fill="#FFFFFF"
+            aria-hidden="true"
             className="font-mono font-bold"
             style={{ fontSize: '7.4px', letterSpacing: '0.04em' }}
           >

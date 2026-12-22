@@ -349,7 +349,7 @@ export function TextReveal({
 
   const Tag = as;
 
-  if (!isMounted) {
+  if (!isMounted || reducedMotion || isSettled) {
     return (
       <Tag
         ref={hostRef as never}
@@ -361,36 +361,40 @@ export function TextReveal({
     );
   }
 
+  const isMultiLine = activeLines.length > 1;
+
   return (
     <Tag
       ref={hostRef as never}
       id={id}
       className={cn(as === 'span' ? 'relative inline-block' : 'relative', className)}
     >
-      <span className="sr-only">{children}</span>
+      {isMultiLine && <span className="sr-only">{children}</span>}
 
-      {/* Hidden identical-typography probe for responsive visual line measurement */}
-      <span
-        ref={probeRef}
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute inset-x-0 top-0 block select-none"
-      >
-        {paragraphs.map((words, paraIdx) => (
-          <span key={paraIdx} className="block">
-            {words.map((word, wordIdx) => (
-              <React.Fragment key={`${paraIdx}-${wordIdx}`}>
-                <span data-tr-word="" data-tr-para={paraIdx} className="inline">
-                  {word}
-                </span>
-                {wordIdx < words.length - 1 ? ' ' : null}
-              </React.Fragment>
-            ))}
-          </span>
-        ))}
-      </span>
+      {/* Temporary hidden typography probe unmounted immediately after measuring visual lines */}
+      {lines === null && (
+        <span
+          ref={probeRef}
+          aria-hidden="true"
+          className="pointer-events-none invisible absolute inset-x-0 top-0 block select-none"
+        >
+          {paragraphs.map((words, paraIdx) => (
+            <span key={paraIdx} className="block">
+              {words.map((word, wordIdx) => (
+                <React.Fragment key={`${paraIdx}-${wordIdx}`}>
+                  <span data-tr-word="" data-tr-para={paraIdx} className="inline">
+                    {word}
+                  </span>
+                  {wordIdx < words.length - 1 ? ' ' : null}
+                </React.Fragment>
+              ))}
+            </span>
+          ))}
+        </span>
+      )}
 
       {/* Visible editorial line-by-line baseline mask reveal */}
-      <span aria-hidden="true" className="block">
+      <span aria-hidden={isMultiLine || undefined} className="block">
         {activeLines.map((line, index) => (
           <span
             key={`${index}-${line}`}
@@ -405,20 +409,16 @@ export function TextReveal({
                 !isSettled && !reducedMotion && 'will-change-transform',
                 lineClassName
               )}
-              style={
-                reducedMotion
-                  ? undefined
-                  : {
-                      transform: isRevealed
-                        ? 'translate3d(0, 0%, 0)'
-                        : `translate3d(0, ${yOffset}, 0)`,
-                      opacity: isRevealed ? 1 : 0.001,
-                      transitionProperty: 'transform, opacity',
-                      transitionDuration: `${duration}s, ${Math.min(duration * 0.65, 0.48)}s`,
-                      transitionTimingFunction: `${EASE_EDITORIAL}, ${EASE_EDITORIAL}`,
-                      transitionDelay: `${delay + index * stagger}s`,
-                    }
-              }
+              style={{
+                transform: isRevealed
+                  ? 'translate3d(0, 0%, 0)'
+                  : `translate3d(0, ${yOffset}, 0)`,
+                opacity: isRevealed ? 1 : 0.001,
+                transitionProperty: 'transform, opacity',
+                transitionDuration: `${duration}s, ${Math.min(duration * 0.65, 0.48)}s`,
+                transitionTimingFunction: `${EASE_EDITORIAL}, ${EASE_EDITORIAL}`,
+                transitionDelay: `${delay + index * stagger}s`,
+              }}
             >
               {line}
             </span>

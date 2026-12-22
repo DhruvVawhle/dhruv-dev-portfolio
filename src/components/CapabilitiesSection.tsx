@@ -183,7 +183,7 @@ function EditorialRibbon({
             }`}
           >
             <div className="relative flex items-center gap-3 sm:gap-4 px-4 sm:px-7 lg:px-9 py-4 sm:py-5 lg:py-6 cursor-default">
-              <span className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110">
+              <span aria-hidden="true" className="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110">
                 {showOfficial && item.logoUrl ? (
                   <img
                     src={item.logoUrl}

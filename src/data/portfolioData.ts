@@ -180,7 +180,7 @@ export const PROJECTS: ProjectItem[] = [
       'Reverse proxy sitting in front of upstream LLM APIs to catch prompt injections, credential leaks, and OWASP LLM Top 10 attacks before a single token is spent.',
     category: 'AI Security',
     filterCategory: 'AI Security',
-    duration: 'Sep 2026 – Present',
+    duration: 'Sep 2026 – Dec 2026',
     status: 'Live',
     featured: true,
     bentoWide: true,

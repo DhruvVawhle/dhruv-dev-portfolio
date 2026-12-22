@@ -695,7 +695,7 @@ export default function HeroSection({
             >
               <a
                 href="#work"
-                className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-900 active:scale-[0.98] text-white text-sm font-medium shadow-[0_8px_22px_rgba(24,8,0,0.22)] hover:shadow-[0_12px_28px_rgba(24,8,0,0.3)] md:hover:-translate-y-0.5 md:active:scale-100 md:active:translate-y-0 transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
                 <span>View work</span>
                 <KineticArrow direction="right" size={15} />
@@ -705,9 +705,9 @@ export default function HeroSection({
                 href={PROFILE.links.liveResume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-zinc-950/25 bg-white/95 hover:bg-white text-zinc-950 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-white bg-white shadow-[0_8px_20px_rgba(24,8,0,0.16)] active:scale-[0.98] active:bg-zinc-100 md:border-zinc-950/40 md:bg-zinc-950/[0.06] md:shadow-none md:hover:bg-white md:hover:border-white md:hover:shadow-[0_10px_24px_rgba(24,8,0,0.22)] md:hover:-translate-y-0.5 md:active:scale-100 md:active:translate-y-0 md:active:bg-white text-zinc-950 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:bg-white focus-visible:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
-                <FileText className="w-4 h-4" aria-hidden="true" />
+                <FileText className="w-4 h-4 transition-transform duration-200 md:group-hover:scale-105" aria-hidden="true" />
                 <span>Resume</span>
               </a>
             </MaskedLine>

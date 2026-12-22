@@ -94,7 +94,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href={PROFILE.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn"
+            aria-label="LinkedIn profile"
             className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
           >
             <Linkedin className="w-4 h-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href={PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label="GitHub profile"
             className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             <Github className="w-4 h-4" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
               href={PROFILE.links.liveResume}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full bg-zinc-950 text-white hover:bg-blue-700 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-blue-500 dark:hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full bg-zinc-950 text-white hover:bg-blue-700 hover:shadow-[0_6px_18px_rgba(29,78,216,0.28)] hover:-translate-y-0.5 active:translate-y-0 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-blue-500 dark:hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               Resume
             </a>

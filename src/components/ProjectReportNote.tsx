@@ -175,12 +175,13 @@ export default function ProjectReportNote({
       <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
         {/* Hidden anti-spam honeypot */}
         <div className="sr-only" aria-hidden="true">
-          <label htmlFor={`report-website-${project.id}`}>Website</label>
+          <label htmlFor={`report-website-${project.id}`} aria-hidden="true">Website</label>
           <input
             id={`report-website-${project.id}`}
             type="text"
             name="website"
             tabIndex={-1}
+            aria-hidden="true"
             autoComplete="off"
             value={website}
             onChange={(e) => setWebsite(e.target.value)}

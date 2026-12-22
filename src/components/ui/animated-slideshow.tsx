@@ -110,44 +110,47 @@ export const TextStaggerHover = React.forwardRef<
       onMouseEnter={handleMouse}
       onFocus={handleFocus}
     >
-      {characters.map((char, charIndex) => (
-        <span
-          key={`${char}-${charIndex}`}
-          className="relative inline-block overflow-hidden"
-        >
-          <MotionConfig
-            transition={{
-              delay: charIndex * 0.022,
-              duration: 0.3,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className="inline-block">
+        {characters.map((char, charIndex) => (
+          <span
+            key={`${char}-${charIndex}`}
+            className="relative inline-block overflow-hidden"
           >
-            <motion.span
-              className="inline-block opacity-25"
-              initial={{ y: '0%' }}
-              animate={isActive ? { y: '-110%' } : { y: '0%' }}
+            <MotionConfig
+              transition={{
+                delay: charIndex * 0.022,
+                duration: 0.3,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
             >
-              {char === ' ' && charIndex < characters.length - 1 ? (
-                <>&nbsp;</>
-              ) : (
-                char
-              )}
-            </motion.span>
+              <motion.span
+                className="inline-block opacity-25"
+                initial={{ y: '0%' }}
+                animate={isActive ? { y: '-110%' } : { y: '0%' }}
+              >
+                {char === ' ' && charIndex < characters.length - 1 ? (
+                  <>&nbsp;</>
+                ) : (
+                  char
+                )}
+              </motion.span>
 
-            <motion.span
-              className="absolute left-0 top-0 inline-block opacity-100"
-              initial={{ y: '110%' }}
-              animate={isActive ? { y: '0%' } : { y: '110%' }}
-            >
-              {char === ' ' && charIndex < characters.length - 1 ? (
-                <>&nbsp;</>
-              ) : (
-                char
-              )}
-            </motion.span>
-          </MotionConfig>
-        </span>
-      ))}
+              <motion.span
+                className="absolute left-0 top-0 inline-block opacity-100"
+                initial={{ y: '110%' }}
+                animate={isActive ? { y: '0%' } : { y: '110%' }}
+              >
+                {char === ' ' && charIndex < characters.length - 1 ? (
+                  <>&nbsp;</>
+                ) : (
+                  char
+                )}
+              </motion.span>
+            </MotionConfig>
+          </span>
+        ))}
+      </span>
     </span>
   );
 });
