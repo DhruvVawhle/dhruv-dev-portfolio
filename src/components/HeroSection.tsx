@@ -369,15 +369,17 @@ function MobbinIconSlot({
   return (
     <span
       ref={slotRef}
+      aria-hidden="true"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative inline-flex align-middle mx-1.5 sm:mx-2.5 lg:mx-3 -translate-y-[0.06em]"
     >
       <button
         type="button"
+        tabIndex={-1}
+        aria-hidden="true"
         onClick={() => setIndex((prev) => (prev + 1) % items.length)}
-        aria-label={`${current.label} logo — click to view next`}
-        className={`relative inline-flex items-center justify-center w-[1.08em] h-[1.08em] rounded-[24%] ${current.tileBg} shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-black/15 overflow-hidden transition-all duration-300 hover:scale-108 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950`}
+        className={`relative inline-flex items-center justify-center w-[1.08em] h-[1.08em] rounded-[24%] ${current.tileBg} shadow-[0_10px_28px_rgba(0,0,0,0.24)] ring-1 ring-black/15 overflow-hidden transition-all duration-300 hover:scale-108 cursor-pointer`}
       >
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
@@ -399,7 +401,8 @@ function MobbinIconSlot({
             {useOfficialLogo && current.logoUrl ? (
               <img
                 src={current.logoUrl}
-                alt={current.label}
+                alt=""
+                aria-hidden="true"
                 width={36}
                 height={36}
                 decoding="async"
@@ -719,37 +722,39 @@ export default function HeroSection({
               delay={0.5}
               duration={0.72}
               className="mt-6"
-              innerClassName="flex items-center justify-center lg:justify-start gap-2.5 py-0.5"
+              innerClassName="flex items-center justify-center lg:justify-start py-0.5"
             >
-              <a
-                href={PROFILE.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-950/25 bg-zinc-950/10 text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-              >
-                <GitHubLogo className="w-[18px] h-[18px]" />
-              </a>
-              <a
-                href={PROFILE.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-950/25 bg-zinc-950/10 text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-              >
-                <LinkedInLogo className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                aria-label="Send a direct message"
-                onClick={(e) => {
-                  e.preventDefault();
-                  triggerFocusContactForm();
-                }}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-950/25 bg-zinc-950/10 text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-              >
-                <MailLogo className="w-[18px] h-[18px]" />
-              </a>
+              <nav aria-label="Social links" className="flex items-center gap-2.5">
+                <a
+                  href={PROFILE.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] border-zinc-950/80 bg-zinc-950/[0.06] text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:bg-zinc-950 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-zinc-950"
+                >
+                  <GitHubLogo className="w-[18px] h-[18px]" />
+                </a>
+                <a
+                  href={PROFILE.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in a new tab)"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] border-zinc-950/80 bg-zinc-950/[0.06] text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:bg-zinc-950 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-zinc-950"
+                >
+                  <LinkedInLogo className="w-4 h-4" />
+                </a>
+                <a
+                  href="#contact"
+                  aria-label="Send a direct message to Dhruv Vawhle"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    triggerFocusContactForm();
+                  }}
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] border-zinc-950/80 bg-zinc-950/[0.06] text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors duration-150 focus-visible:bg-zinc-950 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-zinc-950"
+                >
+                  <MailLogo className="w-[18px] h-[18px]" />
+                </a>
+              </nav>
             </MaskedLine>
           </div>
 

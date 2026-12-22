@@ -88,6 +88,16 @@ const ROW_THREE_TECH: RibbonTechItem[] = [
   { name: 'Agile', iconKey: 'Agile' },
 ];
 
+function dedupeTechItems(list: RibbonTechItem[]): RibbonTechItem[] {
+  const seen = new Set<string>();
+  return list.filter((item) => {
+    const key = item.name.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 interface EditorialRibbonProps {
   items: RibbonTechItem[];
   direction: 1 | -1; // 1 = Left -> Right, -1 = Right -> Left
@@ -295,19 +305,19 @@ export default function CapabilitiesSection() {
       {/* Triple Unboxed Editorial Counter-Gliding Ribbons */}
       <div className="mt-8 md:mt-14 border-y border-zinc-800/80 divide-y divide-zinc-800/80">
         <EditorialRibbon
-          items={ROW_ONE_TECH}
+          items={dedupeTechItems(ROW_ONE_TECH)}
           direction={1}
           baseSpeedPercentPerSec={1.35}
           reducedMotion={shouldReduceMotion}
         />
         <EditorialRibbon
-          items={ROW_TWO_TECH}
+          items={dedupeTechItems(ROW_TWO_TECH)}
           direction={-1}
           baseSpeedPercentPerSec={1.15}
           reducedMotion={shouldReduceMotion}
         />
         <EditorialRibbon
-          items={ROW_THREE_TECH}
+          items={dedupeTechItems(ROW_THREE_TECH)}
           direction={1}
           baseSpeedPercentPerSec={1.1}
           reducedMotion={shouldReduceMotion}

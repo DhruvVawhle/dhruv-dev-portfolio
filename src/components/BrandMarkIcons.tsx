@@ -12,6 +12,7 @@ export function DVMonogram({ className = 'w-7 h-7' }: { className?: string }) {
       viewBox="0 0 64 64"
       fill="currentColor"
       aria-hidden="true"
+      focusable="false"
       className={className}
     >
       <path d="M10.50 6.00 H27.50 A26.00 26.00 0 0 1 27.50 58.00 H22.68 L30.86 48.26 A16.60 16.60 0 0 0 27.50 15.40 H19.90 V40.16 L33.14 24.38 L40.34 30.42 L17.20 58.00 H10.50 Z" />
@@ -52,6 +53,7 @@ export function PhoneLogo({ className = 'w-4 h-4' }: BrandLogoProps) {
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
+      focusable="false"
       className={className}
     >
       <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
@@ -65,6 +67,7 @@ export function ResumeLogo({ className = 'w-4 h-4' }: BrandLogoProps) {
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
+      focusable="false"
       className={className}
     >
       <path

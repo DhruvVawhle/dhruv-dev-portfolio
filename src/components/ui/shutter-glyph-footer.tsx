@@ -346,13 +346,13 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
               </button>
             </MaskedLine>
 
-            <div className="flex items-center gap-2 pt-0.5">
+            <nav aria-label="Social links" className="flex items-center gap-2 pt-0.5">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                aria-label="GitHub profile (opens in a new tab)"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
               >
                 <GitHubLogo className="w-[16px] h-[16px]" />
               </a>
@@ -361,8 +361,8 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                aria-label="LinkedIn profile (opens in a new tab)"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
               >
                 <LinkedInLogo className="w-4 h-4" />
               </a>
@@ -372,13 +372,13 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
                   href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Resume PDF"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                  aria-label="Open Resume PDF (opens in a new tab)"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 active:bg-[#FF5500] active:border-[#FF5500] active:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
                 >
                   <FileText className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
-            </div>
+            </nav>
           </div>
 
           {/* Right: Navigation Section on the right side */}
@@ -476,13 +476,13 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
           {/* Cell 3: Direct Connect Icon Links on the right side */}
           <div className="py-6 pl-6 lg:pl-10 flex flex-col justify-between gap-4">
             <p className="text-xs font-medium text-zinc-400">Connect</p>
-            <div className="flex items-center gap-2.5">
+            <nav aria-label="Social links" className="flex items-center gap-2.5">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                aria-label="GitHub profile (opens in a new tab)"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
               >
                 <GitHubLogo className="w-[17px] h-[17px]" />
               </a>
@@ -491,8 +491,8 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                aria-label="LinkedIn profile (opens in a new tab)"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
               >
                 <LinkedInLogo className="w-4 h-4" />
               </a>
@@ -502,13 +502,13 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
                   href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Resume PDF"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
+                  aria-label="Open Resume PDF (opens in a new tab)"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-[#FF5500] hover:border-[#FF5500] hover:text-zinc-950 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500]"
                 >
                   <FileText className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
-            </div>
+            </nav>
           </div>
         </div>
       </div>
@@ -571,7 +571,7 @@ export const ShutterGlyphFooter: React.FC<ShutterGlyphFooterProps> = ({
         className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-4 sm:mt-6 pt-3 flex items-center justify-between gap-3 sm:justify-start text-left text-[11px] sm:text-xs text-zinc-400"
       >
         <span className="leading-snug">
-          © 2026 {copyrightName}. All rights reserved.
+          © 2026 {copyrightName.trim()}. All rights reserved.
         </span>
 
         {onBackToTop && (

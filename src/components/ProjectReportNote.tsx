@@ -174,7 +174,10 @@ export default function ProjectReportNote({
 
       <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
         {/* Hidden anti-spam honeypot */}
-        <div className="sr-only" aria-hidden="true">
+        <div
+          className="absolute -left-[9999px] w-px h-px overflow-hidden opacity-0 pointer-events-none"
+          aria-hidden="true"
+        >
           <label htmlFor={`report-website-${project.id}`} aria-hidden="true">Website</label>
           <input
             id={`report-website-${project.id}`}

@@ -89,13 +89,13 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           Resume
         </a>
 
-        <div className="flex items-center gap-3 text-zinc-800 dark:text-zinc-200">
+        <nav aria-label="Social links" className="flex items-center gap-3 text-zinc-800 dark:text-zinc-200">
           <a
             href={PROFILE.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            aria-label="LinkedIn profile (opens in a new tab)"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
           >
             <Linkedin className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -103,12 +103,12 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href={PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+            aria-label="GitHub profile (opens in a new tab)"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             <Github className="w-4 h-4" aria-hidden="true" />
           </a>
-        </div>
+        </nav>
       </div>
     </div>
   );
@@ -120,7 +120,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           {/* Zone 1: Geometric DV Monogram Logo */}
           <a
             href="#top"
-            aria-label="Dhruv Vawhle — Home"
+            aria-label="Dhruv Vawhle — Back to top"
             onClick={() => setMobileOpen(false)}
             className="group inline-flex items-center justify-center shrink-0 p-1 text-zinc-950 dark:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-md"
           >

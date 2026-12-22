@@ -274,12 +274,12 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                         >
                           {copiedEmail ? (
                             <>
-                              <Check className="w-3 h-3 text-[#E04600] dark:text-[#FF7A33]" />
+                              <Check className="w-3 h-3 text-[#E04600] dark:text-[#FF7A33]" aria-hidden="true" />
                               <span>Copied</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3 h-3" />
+                              <Copy className="w-3 h-3" aria-hidden="true" />
                               <span>Copy</span>
                             </>
                           )}
@@ -330,7 +330,10 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                 {/* Structured Message Form */}
                 <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4" noValidate>
                   {/* Hidden anti-spam honeypot */}
-                  <div className="sr-only" aria-hidden="true">
+                  <div
+                    className="absolute -left-[9999px] w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                    aria-hidden="true"
+                  >
                     <label htmlFor="contact-website" aria-hidden="true">Website</label>
                     <input
                       id="contact-website"
@@ -442,6 +445,8 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                   {statusMessage && !isLaunching && !isSubmitting && (
                     <motion.div
                       role="status"
+                      aria-live="polite"
+                      aria-atomic="true"
                       initial={reducedMotion ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -529,17 +534,33 @@ export const ContactCardSection: React.FC<ContactCardSectionProps> = ({
                       >
                         {copiedDraft ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#E04600] dark:text-[#FF7A33]" />
+                            <Check className="w-3.5 h-3.5 text-[#E04600] dark:text-[#FF7A33]" aria-hidden="true" />
                             <span>Formatted message copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" />
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Or copy formatted message to clipboard</span>
                           </>
                         )}
                       </button>
                     )}
+
+                    {/* Persistent live region for screen reader submission and copy announcements */}
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      aria-atomic="true"
+                      className="sr-only"
+                    >
+                      {isSubmitting || isLaunching
+                        ? 'Sending your note…'
+                        : copiedEmail
+                          ? 'Email address copied to clipboard.'
+                          : copiedDraft
+                            ? 'Formatted message copied to clipboard.'
+                            : statusMessage || activeError || ''}
+                    </p>
                   </div>
                 </form>
               </div>
